@@ -1,9 +1,12 @@
-> zengaz-indonesia-v3@3.1.0 test:db
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> zengaz-indonesia-v4@4.0.0 test:db
 > bash tests/local-db.sh
 
 PASS migrations/001_schema.sql
 PASS seed.sql
 PASS migrations/002_v3.sql
+PASS migrations/003_v4.sql
 PASS role OWNER
 PASS role WAREHOUSE_OPERATOR
 PASS role CATALOGUE_ADMIN
@@ -15,5 +18,10 @@ PASS product persistence, draft isolation, price audit, stale edit, batch rollba
 PASS concurrent debits, duplicate retries, mismatched UUID, reserve/fulfill, rollback and reversal
 PASS independent stocktake, stale rejection, approval and duplicate review guard
 PASS live SQL role grant and revocation, price approval and opposite transfers
+PASS owner verification, role denials, approval requirement, guarded SEO, scheduling
+PASS racing orders, customer price ignored, duplicate submission, protected holds, duplicate payment, mismatch, delivery and refund
+PASS multi-SKU RFQ, net price, acceptance, rollback, single conversion, hold expiry, cancellation, approval invalidation
+PASS private quotation print PDF (synthetic), SEO control persistence
 PASS browser edit, SEO, opening stock, reload and logout with local identity/REST adapters and real SQL
-PASS public catalogue RPC to Worker to Chromium reflects admin edits at unchanged URL
+PASS public catalogue RPC to Worker to Chromium suppresses unreviewed edits at unchanged URL
+PASS browser cart persistence, postcode denial, checkout, cancellation and RFQ receipt with local test bindings

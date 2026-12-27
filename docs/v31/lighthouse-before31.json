@@ -1,0 +1,92 @@
+{
+  "home": {
+    "version": "13.9.1",
+    "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "form": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1061.002,
+      "largest-contentful-paint": 2188.7525,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 59.24950000000001,
+      "total-byte-weight": 941965
+    },
+    "warnings": [],
+    "failures": [
+      "max-potential-fid",
+      "unsized-images",
+      "unminified-javascript",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "collections": {
+    "version": "13.9.1",
+    "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "form": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1060.176,
+      "largest-contentful-paint": 1810.176,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 29.5,
+      "total-byte-weight": 486051
+    },
+    "warnings": [],
+    "failures": [
+      "unminified-javascript",
+      "unused-css-rules",
+      "cache-insight",
+      "document-latency-insight",
+      "forced-reflow-insight",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "product": {
+    "version": "13.9.1",
+    "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "form": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 909.24,
+      "largest-contentful-paint": 1659.2400000000002,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 0,
+      "total-byte-weight": 244168
+    },
+    "warnings": [],
+    "failures": [
+      "unminified-javascript",
+      "unused-css-rules",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+}

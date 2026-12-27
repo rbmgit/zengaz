@@ -1,3 +1,6 @@
+import { commerce, flags } from "../src/commerce.mjs";
+import { routes } from "../src/render.mjs";
+import { privatePaths } from "../src/basket.mjs";
 import { render, sitemap, layout } from "../src/render.mjs";
 import { gateway, media, json, limited, bounded } from "../src/gateway.mjs";
 const defaults = {
@@ -19,6 +22,20 @@ export async function onRequest(ctx) {
     ...defaults,
     ...(index ? {} : { "X-Robots-Tag": "noindex, nofollow" }),
   };
+  if (
+    ["www.zengaz.id", "zengaz.id"].includes(u.hostname) &&
+    u.origin !== "https://zengaz.id"
+  ) {
+    u.protocol = "https:";
+    u.host = "zengaz.id";
+    u.port = "";
+    if (!p.startsWith("/assets/") && !p.startsWith("/api/") && !p.includes("."))
+      u.pathname = p === "/" ? "/" : p + "/";
+    return Response.redirect(u.href, 308);
+  }
+  if (p.startsWith("/api/trade/")) return commerce(request, env, p.slice(11));
+  if (u.search || privatePaths.includes(p))
+    security["X-Robots-Tag"] = "noindex, follow";
   if (p === "/api/config")
     return json({
       configured,
@@ -144,13 +161,13 @@ export async function onRequest(ctx) {
   if (p === "/robots.txt")
     return new Response(
       index
-        ? "User-agent: *\nDisallow: /admin/\nDisallow: /api/\nSitemap: https://zengaz.id/sitemap.xml\n"
+        ? "User-agent: *\nAllow: /\nSitemap: https://zengaz.id/sitemap.xml\n"
         : "User-agent: *\nDisallow: /\n",
       { headers: { "Content-Type": "text/plain" } },
     );
   if (!configured) return json({ error: "Configuration required" }, 503);
   try {
-    const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/public_catalogue", {
+    const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/site_v4", {
       method: "POST",
       headers: {
         apikey: env.SUPABASE_PUBLISHABLE_KEY,
@@ -159,7 +176,54 @@ export async function onRequest(ctx) {
       body: "{}",
     });
     if (!r.ok) throw Error();
-    const ps = await r.json();
+    const data = await r.json(),
+      ps = Array.isArray(data) ? data : data.products;
+    if (!Array.isArray(ps)) throw Error();
+    ps.flags = flags(env, u);
+    for (const x of ps)
+      x.retail = !!(ps.flags.retail && x.available && x.checked && x.price);
+    ps.meta = {};
+    ps.articles = [];
+    for (const x of data.pages || [])
+      if (x.kind === "article")
+        ps.articles.push({
+          ...x.data,
+          slug: x.id.split("/")[2],
+          updated: x.updated,
+        });
+    const valid = new Set(
+      routes(ps).map((path) => (path === "/" ? path : path + "/")),
+    );
+    for (const a of ps.articles) a.links = a.links.filter((l) => valid.has(l));
+    const here = p === "/" ? "/" : p + "/";
+    for (const x of data.pages || []) {
+      if (
+        x.kind === "seo" &&
+        valid.has(x.id) &&
+        (!x.data.canonical || valid.has(x.data.canonical))
+      )
+        ps.meta[x.id] = x.data;
+      if (
+        x.kind === "redirect" &&
+        x.id === here &&
+        !valid.has(here) &&
+        !privatePaths.includes(p) &&
+        valid.has(x.data.target)
+      )
+        return Response.redirect(u.origin + x.data.target, 308);
+    }
+    for (const [k, v] of Object.entries(ps.meta))
+      if (
+        v.canonical &&
+        v.canonical !== k &&
+        (ps.meta[v.canonical]?.canonical || ps.meta[v.canonical]?.noindex)
+      )
+        delete v.canonical;
+    const alias = here
+      .replace(/^\/produk\//, "/product/")
+      .replace(/^\/koleksi\//, "/collections/");
+    if (alias !== here && valid.has(alias))
+      return Response.redirect(u.origin + alias + u.search, 308);
     if (!Array.isArray(ps)) throw Error();
     if (p === "/sitemap.xml")
       return new Response(sitemap(ps), {
@@ -176,8 +240,8 @@ export async function onRequest(ctx) {
         ),
         { status: 404, headers: security },
       );
-    if (p !== "/" && !u.pathname.endsWith("/")) {
-      u.pathname += "/";
+    if (p !== "/" && u.pathname !== p + "/") {
+      u.pathname = p + "/";
       return Response.redirect(u.href, 308);
     }
     if (/^[\w-]{10,160}$/.test(env.SEARCH_CONSOLE_VERIFICATION || ""))

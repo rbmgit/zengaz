@@ -5,21 +5,42 @@ import fs from "node:fs";
 import { randomUUID } from "node:crypto";
 // Isolated fixture. Only used by db.mjs, with the PostgreSQL authenticated role already set.
 // Substitute Supabase network endpoints, exercise the real Pages handler and SQL RPCs.
-export async function integration(owner, uid) {
+export async function integration(owner, uid, service) {
   const access = randomUUID(),
     secret = randomUUID(),
     origin = "http://127.0.0.1:5441";
   const env = {
     SUPABASE_URL: "https://invalid.test",
     SUPABASE_PUBLISHABLE_KEY: "local",
+    TEST_HOST: "127.0.0.1",
+    TEST_POSTCODE: "12345",
+    TEST_FREIGHT_IDR: "100",
+    TRADE_ACTOR: uid,
+    TEST_ELIGIBLE: "true",
+    PAYMENT_MODE: "sandbox",
+    MIDTRANS_SANDBOX_KEY: "SB-Mid-server-fixture",
+    PRIVACY_APPROVED: "true",
+    RFQ_ENABLED: "true",
+    TURNSTILE_SECRET_KEY: "local",
+    TURNSTILE_SITE_KEY: "local",
+    SUPABASE_SERVICE_ROLE_KEY: "fixture",
   };
   const res = (d, status = 200) => new Response(JSON.stringify(d), { status });
   globalThis.fetch = async (url, opt) => {
     const path = new URL(url).pathname;
-    if (path === "/rest/v1/rpc/public_catalogue")
-      return res(
-        (await owner("select public_catalogue() as results"))[0].results,
-      );
+    if (path === "/turnstile/v0/siteverify")
+      return res({ success: true, hostname: "127.0.0.1" });
+    if (path === "/rest/v1/rpc/service_trade") {
+      const client = await service();
+      try {
+        return res(await client(JSON.parse(opt.body).d));
+      } catch (e) {
+        console.log(e.message);
+        return res({}, 409);
+      }
+    }
+    if (path === "/rest/v1/rpc/site_v4")
+      return res((await owner("select site_v4() as results"))[0].results);
     if (path === "/auth/v1/token")
       return JSON.parse(opt.body).password === secret
         ? res({ access_token: access, refresh_token: randomUUID() })
@@ -27,6 +48,16 @@ export async function integration(owner, uid) {
     if (opt.headers.authorization !== "Bearer " + access) return res({}, 401);
     if (path === "/auth/v1/user") return res({ id: uid });
     if (path === "/auth/v1/logout") return res({});
+    if (path.endsWith("/manage_trade") || path.endsWith("/manage_site")) {
+      const routine = path.endsWith("/manage_trade")
+        ? "manage_trade"
+        : "manage_site";
+      return res(
+        (
+          await owner("select " + routine + "($1) as x", JSON.parse(opt.body).d)
+        )[0].x,
+      );
+    }
     if (path === "/rest/v1/rpc/save_product") {
       let { item, price_reason } = JSON.parse(opt.body);
       try {
@@ -75,7 +106,15 @@ export async function integration(owner, uid) {
       const url = new URL(req.url, origin);
       if (
         url.pathname.startsWith("/api/") ||
-        ["/", "/collections/", "/product/neon-symmetry/"].includes(url.pathname)
+        [
+          "/",
+          "/collections/",
+          "/product/floral-pop/",
+          "/checkout/",
+          "/keranjang/",
+          "/penawaran/",
+          "/product/neon-symmetry/",
+        ].includes(url.pathname)
       ) {
         const parts = [];
         for await (let b of req) parts.push(b);

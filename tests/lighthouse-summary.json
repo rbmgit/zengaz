@@ -11,11 +11,11 @@
       "seo": 100
     },
     "metrics": {
-      "first-contentful-paint": 1059.04,
-      "largest-contentful-paint": 2411.3,
+      "first-contentful-paint": 1061.53,
+      "largest-contentful-paint": 2339.4125,
       "cumulative-layout-shift": 0,
-      "total-blocking-time": 13,
-      "total-byte-weight": 631113
+      "total-blocking-time": 30,
+      "total-byte-weight": 638100
     },
     "warnings": [],
     "failures": [
@@ -41,17 +41,19 @@
       "seo": 100
     },
     "metrics": {
-      "first-contentful-paint": 1055.516,
-      "largest-contentful-paint": 1805.516,
+      "first-contentful-paint": 1061.794,
+      "largest-contentful-paint": 1811.7940000000003,
       "cumulative-layout-shift": 0,
-      "total-blocking-time": 8.120999999999981,
-      "total-byte-weight": 482279
+      "total-blocking-time": 44.5,
+      "total-byte-weight": 492770
     },
     "warnings": [],
     "failures": [
+      "max-potential-fid",
       "unused-css-rules",
       "cache-insight",
       "document-latency-insight",
+      "forced-reflow-insight",
       "lcp-discovery-insight",
       "network-dependency-tree-insight",
       "render-blocking-insight"
@@ -69,11 +71,11 @@
       "seo": 100
     },
     "metrics": {
-      "first-contentful-paint": 907.454,
-      "largest-contentful-paint": 1657.4540000000002,
+      "first-contentful-paint": 911.838,
+      "largest-contentful-paint": 1811.8380000000002,
       "cumulative-layout-shift": 0,
       "total-blocking-time": 0,
-      "total-byte-weight": 240396
+      "total-byte-weight": 247207
     },
     "warnings": [],
     "failures": [

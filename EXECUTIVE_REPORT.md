@@ -1,0 +1,8 @@
+# ZENGAZ Indonesia V4.0 • 27 December 2026
+**Decision — controlled staging only.** The campaign and visual arrangement remain approved V3.1. All 449 compared files covering original assets, existing public image sources, seed, earlier SQL, catalogue and mappings matched V3.1 byte for byte. The new release replaces provisional storefront text and numbers with specific visual descriptions, Instagram enquiries and a multi-design wholesale list. No supplied price was promoted to a confirmed sale price.
+
+Search research found global brand content mixed with Indonesian reseller pages. One reseller page contained both zero stock and an available message. This supports a focus on dependable photo-to-SKU matching, local brand navigation and private business enquiries. The 22-query sample, 13 opportunity groups, 55 mapped canonical URLs and all 857 link pairs are in seo. Demand, ranking difficulty and live visibility are unknown.
+
+The local release passed 18 Node tests, 465 browser checks and 24 automated accessibility scans. The generated sitemap includes 74 original product views under descriptive aliases. Desktop hero geometry matched the original and mobile retained the approved reduction. Disposable PostgreSQL and browser tests exercised approvals, stock races, order state changes, RFQs, printable quotations and refund records. See TEST_REPORT.md.
+
+Hosted gateway acceptance, carrier eligibility, commercial evidence, hosted integration tests, privacy and regulatory sign-off remain open. The adapter only targets a sandbox. No live processor, automatic refund or carrier integration was activated. Confirm owner evidence first, rehearse staging and recovery second, and authorize catalogue, RFQ and retail release separately.

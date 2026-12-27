@@ -1,0 +1,4 @@
+# SEO results
+The local HTTP crawl read 55 canonical destinations with one H1 each, distinct titles and descriptions, 857 distinct non-self canonical source to destination pairs and 74 image sitemap entries. Every URL was reachable from the homepage. The test requested 165 unique image destinations including derivatives. No failing canonical link, orphan or duplicate metadata was detected in this build. See tests/crawl.json and tests/crawl.py. The link workbook records each pair and target inbound count.
+
+Node tests exercise public HTML parity with the Pages handler on a controlled projection, query isolation, staging, private tags, metadata escaping, alias resolution, owner redirects, missing products and sitemap changes. Local tests do not measure Google coverage or validate the live domain. See TEST_REPORT.md for performance and remaining test gates.

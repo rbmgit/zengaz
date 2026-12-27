@@ -1,0 +1,94 @@
+{
+  "home": {
+    "version": "13.9.1",
+    "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "form": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1081.878,
+      "largest-contentful-paint": 2589.8475,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 47.56099999999992,
+      "total-byte-weight": 824577
+    },
+    "warnings": [
+      "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about [calibrating an appropriate CPU slowdown multiplier](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md#cpu-throttling)."
+    ],
+    "failures": [
+      "largest-contentful-paint",
+      "max-potential-fid",
+      "unused-css-rules",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "collections": {
+    "version": "13.9.1",
+    "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "form": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1063.8,
+      "largest-contentful-paint": 1813.7999999999997,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 135,
+      "total-byte-weight": 482279
+    },
+    "warnings": [],
+    "failures": [
+      "max-potential-fid",
+      "unused-css-rules",
+      "cache-insight",
+      "document-latency-insight",
+      "forced-reflow-insight",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "product": {
+    "version": "13.9.1",
+    "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "form": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 910.229,
+      "largest-contentful-paint": 1585.2290000000003,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 184.0000000000001,
+      "total-byte-weight": 240396
+    },
+    "warnings": [],
+    "failures": [
+      "max-potential-fid",
+      "unused-css-rules",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+}

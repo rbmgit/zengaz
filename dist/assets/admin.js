@@ -13,6 +13,13 @@ const $ = (s) => document.querySelector(s),
     ),
   rp = (n) => "Rp" + Number(n).toLocaleString("id-ID");
 const pages = {
+  verification: "Verifikasi",
+  quotes: "Penawaran",
+  orders: "Pesanan",
+  payments: "Pembayaran",
+  customers: "Pelanggan",
+  editorial: "Redaksi",
+  seo: "SEO",
   "": "Ringkasan",
   products: "Produk",
   collections: "Koleksi",
@@ -109,6 +116,20 @@ function render() {
     let k = a.getAttribute("href").split("/")[2];
     a.hidden = !!k && role !== "OWNER" && !access[k]?.includes(role);
   }
+  if (
+    [
+      "verification",
+      "quotes",
+      "orders",
+      "payments",
+      "customers",
+      "editorial",
+      "seo",
+    ].includes(key)
+  ) {
+    if (allow(["OWNER"])) workspace().catch(err);
+    return;
+  }
   switch (key) {
     case "":
       overview();
@@ -165,7 +186,7 @@ function editProduct(p) {
     field = (k, l, type = "text", extra = "") =>
       `<label>${l}<input name="${k}" type="${type}" value="${val(k)}" ${extra}></label>`;
   modal(
-    `<h2>${p ? "Edit produk" : "Produk baru"}</h2><form id="productform"><div class="formgrid">${field("sku", "SKU permanen", "text", p ? "readonly" : 'required pattern="(ZG|CL)-[0-9]{4,}"')}${field("name", "Nama desain", "text", "required")}${field("brand", "Merek", "text", "required")}${field("collection", "Kategori internal", "text", "required")}${field("price", "Harga (Rp)", "number", role === "OWNER" ? 'required min="1"' : "readonly")}${field("seo_title", "Judul SEO", "text", 'maxlength="90"')}${field("seo_description", "Deskripsi SEO", "text", 'maxlength="220"')}${field("minimum_stock", "Batas stok rendah", "number", 'min="0"')}<label>Persetujuan harga<select name="price_status" ${role !== "OWNER" ? "disabled" : ""}><option>preliminary</option><option ${p?.price_status === "approved" ? "selected" : ""}>approved</option></select></label><label class="wide">Spesifikasi (JSON, hanya data terverifikasi)<textarea name="specifications">${E(JSON.stringify(p?.specifications || {}, null, 2))}</textarea></label>${field("official_model", "Model resmi")}${field("official_code", "Kode pabrikan")}${field("reference_page", "Halaman referensi", "number")}${field("model_candidate", "Model kandidat")}${field("verification_notes", "Catatan verifikasi")}${field("price_reason", "Alasan perubahan harga")}<label>Status<select name="status">${["draft", "published", "archived"].map((x) => `<option ${x === (p?.status || "draft") ? "selected" : ""}>${x}</option>`).join("")}</select></label><label>Verifikasi<select name="verification">${["unverified", "probable", "verified"].map((x) => `<option ${x === p?.verification ? "selected" : ""}>${x}</option>`).join("")}</select></label><label>Unggulan<select name="featured"><option value="false">Tidak</option><option value="true" ${p?.featured ? "selected" : ""}>Ya</option></select></label><label class="wide">Deskripsi<textarea name="description">${val("description")}</textarea></label></div><div class="actions"><button class="primary">Simpan</button></div></form>`,
+    `<h2>${p ? "Edit produk" : "Produk baru"}</h2><form id="productform"><div class="formgrid">${field("sku", "SKU permanen", "text", p ? "readonly" : 'required pattern="(ZG|CL)-[0-9]{4,}"')}${field("name", "Nama desain", "text", "required")}${field("brand", "Merek", "text", "required")}${field("collection", "Kategori internal", "text", "required")}${field("price", "Harga (Rp)", "number", role === "OWNER" ? 'required min="1"' : "readonly")}${field("seo_title", "Judul SEO", "text", 'maxlength="90"')}${field("seo_description", "Deskripsi SEO", "text", 'maxlength="220"')}${field("minimum_stock", "Batas stok rendah", "number", 'min="0"')}<label>Persetujuan harga<select name="price_status" ${role !== "OWNER" ? "disabled" : ""}><option>preliminary</option><option ${p?.price_status === "approved" ? "selected" : ""}>approved</option></select></label><label class="wide">Spesifikasi (JSON, hanya data terverifikasi)<textarea name="specifications">${E(JSON.stringify(p?.specifications || {}, null, 2))}</textarea></label>${field("official_model", "Model resmi")}${field("official_code", "Kode pabrikan")}${field("reference_page", "Halaman referensi", "number")}${field("model_candidate", "Model kandidat")}${field("verification_notes", "Catatan verifikasi")}${field("price_reason", "Alasan perubahan harga")}<label>Status<select name="status">${["draft", "published", "pending", "archived"].map((x) => `<option ${x === (p?.status || "draft") ? "selected" : ""}>${x}</option>`).join("")}</select></label><label>Verifikasi<select name="verification">${["unverified", "probable", "verified"].map((x) => `<option ${x === p?.verification ? "selected" : ""}>${x}</option>`).join("")}</select></label><label>Unggulan<select name="featured"><option value="false">Tidak</option><option value="true" ${p?.featured ? "selected" : ""}>Ya</option></select></label><label class="wide">Deskripsi<textarea name="description">${val("description")}</textarea></label></div><div class="actions"><button class="primary">Simpan</button></div></form>`,
   );
   $("#productform").onsubmit = async (e) => {
     e.preventDefault();
@@ -727,7 +748,7 @@ function productList() {
   content.innerHTML =
     panel(
       "Daftar produk",
-      `<div class="toolbar"><input id="search" type="search" aria-label="Cari nama atau SKU" placeholder="Cari nama atau SKU"><select id="filter" aria-label="Status"><option value="">Semua status</option>${opts(["published", "draft", "archived"])}</select><select id="cat" aria-label="Koleksi"><option value="">Semua koleksi</option>${opts(collections)}</select><select id="order" aria-label="Urutkan"><option>SKU</option><option>Nama</option><option>Harga</option></select>${role === "OWNER" ? '<button id="add" class="primary">+ Produk</button>' : ""}</div><div class="toolbar">${edit ? '<button id="bulk">Edit terpilih</button><button id="import">Impor CSV</button>' : ""}<button id="export">Ekspor CSV</button></div><div id="rows"></div><div class="actions"><button id="prior">Sebelumnya</button><span id="page"></span><button id="after">Berikutnya</button></div>`,
+      `<div class="toolbar"><input id="search" type="search" aria-label="Cari nama atau SKU" placeholder="Cari nama atau SKU"><select id="filter" aria-label="Status"><option value="">Semua status</option>${opts(["published", "draft", "pending", "archived"])}</select><select id="cat" aria-label="Koleksi"><option value="">Semua koleksi</option>${opts(collections)}</select><select id="order" aria-label="Urutkan"><option>SKU</option><option>Nama</option><option>Harga</option></select>${role === "OWNER" ? '<button id="add" class="primary">+ Produk</button>' : ""}</div><div class="toolbar">${edit ? '<button id="bulk">Edit terpilih</button><button id="import">Impor CSV</button>' : ""}<button id="export">Ekspor CSV</button></div><div id="rows"></div><div class="actions"><button id="prior">Sebelumnya</button><span id="page"></span><button id="after">Berikutnya</button></div>`,
     ) +
     (role === "OWNER"
       ? panel(
@@ -837,7 +858,7 @@ function productList() {
     $("#bulk").onclick = () => {
       if (!selected.size) return err(Error("Pilih minimal satu produk."));
       modal(
-        `<h2>Edit ${selected.size} produk</h2><form id="batch"><label>Status<select name="status"><option value="">Tetap</option>${opts(["published", "draft", "archived"])}</select></label><label>Koleksi<select name="collection"><option value="">Tetap</option>${opts(collections)}</select></label><button>Pratinjau</button></form>`,
+        `<h2>Edit ${selected.size} produk</h2><form id="batch"><label>Status<select name="status"><option value="">Tetap</option>${opts(["published", "draft", "pending", "archived"])}</select></label><label>Koleksi<select name="collection"><option value="">Tetap</option>${opts(collections)}</select></label><button>Pratinjau</button></form>`,
       );
       $("#batch").onsubmit = run((ev) => {
         let v = formData(ev.target);
@@ -921,7 +942,7 @@ function previewChanges(changes) {
     }
     if (
       (d.status &&
-        (!["draft", "published", "archived"].includes(d.status) ||
+        (!["draft", "published", "pending", "archived"].includes(d.status) ||
           (d.status === "published" && !p.images.length))) ||
       d.name?.length > 120 ||
       d.collection?.length > 80 ||
@@ -1259,3 +1280,395 @@ document.querySelector("#toggle").onclick = (e) =>
     "aria-expanded",
     document.querySelector("#nav").classList.toggle("expanded"),
   );
+
+// V4 owner workspace. All writes use authenticated RPCs.
+function quotePaper(t) {
+  return `<section id="paper"><img width="180" alt="ZENGAZ" src="/assets/images/brand/logo.png"><h2>Penawaran / Q-${E(t.number)}</h2><p>${E(t.contact.company)} · ${E(t.contact.name)}<br>${E(t.contact.address)}</p>${table(
+    ["SKU", "Jumlah", "Min.", "Harga", "Diskon", "Neto", "Subtotal"],
+    t.lines.map((l) => [
+      E(l.sku),
+      l.qty,
+      l.minimum,
+      rp(l.price),
+      l.discount + "%",
+      rp(l.unit),
+      rp(l.qty * l.unit),
+    ]),
+  )}<p>Pengiriman ${rp(t.shipping)}</p><h2>Total ${rp(t.total)}</h2><p>Berlaku sampai ${E(t.deadline)}</p><p>${E(t.terms)}</p></section>`;
+}
+async function workspace() {
+  const trade = ["orders", "customers", "quotes", "payments"].includes(key);
+  const send = (d) => rpc(trade ? "manage_trade" : "manage_site", { d });
+  const fetchData = demo ? {} : await send({ kind: "read", op: "list" });
+  const {
+    approvals = {},
+    pages: docs = [],
+    trades: records = [],
+    events = [],
+    history = [],
+  } = Object.fromEntries(Object.entries(fetchData).filter(([, v]) => v));
+  const field = (n, label, v = "", type = "text", attrs = "") =>
+    `<label>${E(label)}<input name="${E(n)}" type="${type}" value="${E(v)}" ${attrs}></label>`;
+  const form = (title, body, save) => {
+    modal(
+      `<h2>${E(title)}</h2><form id="work"><div class="formgrid">${body}</div><button type="submit" ${demo ? "disabled" : ""}>${demo ? "Pratinjau · tanpa penyimpanan" : "Simpan"}</button></form>`,
+    );
+    $("#work").onsubmit = run(async (ev) => {
+      if (
+        demo ||
+        !confirm(
+          "Periksa data. Perubahan dapat memengaruhi publikasi atau persediaan. Lanjutkan?",
+        )
+      )
+        return;
+      await save(formData(ev.target));
+      $("#modal").close();
+      await workspace();
+    });
+  };
+  if (key === "verification") {
+    const checks = [
+      "name",
+      "sku",
+      "images",
+      "collection",
+      "specs",
+      "price",
+      "availability",
+    ];
+    content.innerHTML = panel(
+      "Bukti per desain",
+      table(
+        [
+          "SKU",
+          "Status",
+          "Nama",
+          "SKU",
+          "Foto",
+          "Koleksi",
+          "Spesifikasi",
+          "Harga",
+          "Stok",
+          "Persetujuan",
+        ],
+        products.map((p, i) => [
+          E(p.sku),
+          E(p.status),
+          ...checks.map((k) => (approvals[p.sku]?.checks[k] ? "✓" : "—")),
+          `<button data-review="${i}">Periksa</button>`,
+        ]),
+      ),
+    );
+    content.querySelectorAll("[data-review]").forEach(
+      (btn) =>
+        (btn.onclick = () => {
+          const p = products[btn.dataset.review],
+            a = approvals[p.sku];
+          form(
+            p.sku + " · " + p.name,
+            `<p>${E(p.collection)} · ${rp(p.price)} · ${E(p.price_status)} · ${E(p.verification)}</p><div>${p.images.map((i) => `<img width="80" src="${E(i.thumb || i.src)}" alt="${E(i.label)}">`).join("")}</div>` +
+              checks
+                .map((k) =>
+                  field(k, k, "on", "checkbox", a?.checks[k] ? "checked" : ""),
+                )
+                .join("") +
+              field(
+                "evidence",
+                "Sumber / nomor dokumen",
+                a?.evidence,
+                "text",
+                "required minlength=4",
+              ),
+            (v) =>
+              send({
+                kind: "verify",
+                id: p.sku,
+                version: p.updated_at,
+                evidence: v.evidence,
+                data: Object.fromEntries(checks.map((k) => [k, !!v[k]])),
+              }),
+          );
+        }),
+    );
+    return;
+  }
+  if (trade) {
+    const list = records.filter(
+      (x) =>
+        key === "customers" ||
+        x.kind === (key === "quotes" ? "quote" : "order"),
+    );
+    content.innerHTML = panel(
+      pages[key],
+      (key === "orders"
+        ? '<button id="sweep">Periksa kedaluwarsa</button>'
+        : "") +
+        (list.length
+          ? table(
+              ["No.", "Kontak", "Nilai", "Status", "Detail"],
+              list.map((t, i) => [
+                E(t.number),
+                E(t.contact.name),
+                t.total ? rp(t.total) : "—",
+                E(t.status),
+                `<button data-open="${i}">Buka</button>`,
+              ]),
+            )
+          : "<p>Belum ada catatan.</p>"),
+    );
+    if ($("#sweep"))
+      $("#sweep").onclick = run(async () => {
+        if (!demo) {
+          await send({ op: "sweep" });
+          await workspace();
+        }
+      });
+    content.querySelectorAll("[data-open]").forEach(
+      (btn) =>
+        (btn.onclick = () => {
+          const t = list[btn.dataset.open];
+          const actions =
+            {
+              new: ["review", "reject"],
+              under_review: ["offer", "reject"],
+              quoted: ["accept", "reject"],
+              accepted: ["convert"],
+              pending_payment: t.claimed ? ["reconcile", "expire"] : ["cancel"],
+              paid: ["processing", "refund"],
+              processing: ["ready_to_ship", "refund"],
+              ready_to_ship: ["shipped", "refund"],
+              shipped: ["delivered", "refund"],
+              delivered: ["refund"],
+            }[t.status] || [];
+          modal(
+            `<h2>${E(t.kind)} #${E(t.number)} · ${E(t.status)}</h2><p>${Object.values(t.contact).map(E).join(" · ")}</p>${table(
+              ["SKU", "Qty", "Neto"],
+              t.lines.map((l) => [E(l.sku), l.qty, l.unit ? rp(l.unit) : "—"]),
+            )}${actions.map((op) => `<button data-op="${op}">${op}</button>`).join("")}${t.kind === "quote" && t.total ? '<button id="pdf">Cetak / PDF</button>' + quotePaper(t) : ""}<h3>Riwayat</h3>${events
+              .filter((x) => x.trade === t.id)
+              .map(
+                (x) =>
+                  `<p>${E(x.created)} · ${E(x.action)} ${E(JSON.stringify(x.detail))}</p>`,
+              )
+              .join("")}`,
+          );
+          if ($("#pdf")) $("#pdf").onclick = () => window.print();
+          document.querySelectorAll("[data-op]").forEach(
+            (b) =>
+              (b.onclick = () => {
+                let op = b.dataset.op;
+                $("#modal").close();
+                let body =
+                  op === "offer"
+                    ? t.lines
+                        .map(
+                          (l) =>
+                            field(
+                              l.sku,
+                              "Harga " + l.sku,
+                              "",
+                              "number",
+                              "required min=1",
+                            ) +
+                            field(
+                              l.sku + "D",
+                              "Diskon %",
+                              0,
+                              "number",
+                              "required min=0 max=99",
+                            ) +
+                            field(
+                              l.sku + "M",
+                              "MOQ",
+                              1,
+                              "number",
+                              "required min=1 max=" + l.qty,
+                            ),
+                        )
+                        .join("") +
+                      field(
+                        "shipping",
+                        "Pengiriman",
+                        0,
+                        "number",
+                        "required min=0",
+                      ) +
+                      field(
+                        "deadline",
+                        "Berlaku hingga (waktu perangkat)",
+                        "",
+                        "datetime-local",
+                        "required",
+                      ) +
+                      field("terms", "Syarat", "", "text", "required")
+                    : op === "shipped"
+                      ? field("tracking", "Resi")
+                      : op === "refund"
+                        ? field("proof", "Nomor bukti pengembalian dana") +
+                          field("amount", "Rupiah", t.total, "number") +
+                          field(
+                            "restock",
+                            "Barang kembali layak jual",
+                            "yes",
+                            "checkbox",
+                          )
+                        : op === "accept"
+                          ? field("proof", "Bukti persetujuan")
+                          : "<p>" + E(t.number) + " · " + E(op) + "</p>";
+                form(op, body, async (v) => {
+                  if (["convert", "reconcile", "expire"].includes(op)) {
+                    const r = await post("trade/" + op, { id: t.id });
+                    if (r.url) prompt("Kode akses privat · sandbox", r.url);
+                    return;
+                  }
+                  let d = { id: t.id, op, ...v };
+                  if (op === "offer") {
+                    d.deadline = new Date(v.deadline).toISOString();
+                    d.offers = Object.fromEntries(
+                      t.lines.map((l) => [
+                        l.sku,
+                        {
+                          price: v[l.sku],
+                          discount: v[l.sku + "D"],
+                          minimum: v[l.sku + "M"],
+                        },
+                      ]),
+                    );
+                  }
+                  await send(d);
+                });
+              }),
+          );
+        }),
+    );
+    return;
+  }
+  const editorial = key === "editorial",
+    list = docs.filter((x) => (x.kind === "article") === editorial);
+  content.innerHTML = panel(
+    pages[key],
+    `<button id="newdoc">${editorial ? "Tulis artikel" : "Atur halaman"}</button>${editorial ? "" : '<button id="redirect">Alihkan URL lama</button> <button id="scan">Periksa sitemap</button><p id="health" role="status"></p>'}${table(
+      ["URL", "Status", "Judul", ""],
+      list.map((d, i) => [
+        E(d.id),
+        E(d.state),
+        E(d.payload.title || d.payload.target),
+        `<button data-doc="${i}">Edit</button>`,
+      ]),
+    )}<details><summary>Riwayat revisi</summary>${history
+      .filter((x) => (x.kind === "article") === editorial)
+      .map(
+        (x) =>
+          `<details><summary>${E(x.id + " · " + x.updated)}</summary><pre>${E(JSON.stringify(x.payload, null, 2))}</pre></details>`,
+      )
+      .join("")}</details>`,
+  );
+  function editor(r) {
+    const k = r.kind,
+      x = r.payload || {},
+      art = k === "article";
+    form(
+      k,
+      field(
+        "id",
+        art ? "URL /panduan/slug/ (permanen)" : "URL /path/",
+        r.id || "",
+        "text",
+        r.id ? "readonly" : "required",
+      ) +
+        (k === "redirect"
+          ? field("target", "Tujuan /path/", x.target)
+          : field("title", "Judul", x.title) +
+            field("description", "Deskripsi", x.description) +
+            field("alt", "Alt foto", x.alt) +
+            (art
+              ? field("image", "Foto /assets/images/…", x.image) +
+                field("author", "Penulis", x.author) +
+                field("source", "Sumber HTTPS", x.source) +
+                field(
+                  "links",
+                  "Tautan internal, pisahkan koma",
+                  x.links?.join(","),
+                ) +
+                `<label>Artikel<textarea rows="10" name="body">${E(x.body)}</textarea></label>`
+              : field(
+                  "canonical",
+                  "Kanonis lokal (kosong = otomatis)",
+                  x.canonical,
+                ) +
+                field(
+                  "noindex",
+                  "Keluarkan dari indeks",
+                  "yes",
+                  "checkbox",
+                  x.noindex ? "checked" : "",
+                ))) +
+        field("due", "Terbit (waktu perangkat)", "", "datetime-local") +
+        `<label>Status<select name="state">${["draft", "review", "published"].map((s) => `<option ${s === r.state ? "selected" : ""}>${s}</option>`).join("")}</select></label>`,
+      ({ id, state, due, ...data }) => {
+        if (art)
+          data.links = data.links
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+        if (k === "seo") data.noindex = !!data.noindex;
+        return send({
+          id,
+          kind: k,
+          version: r.updated,
+          state,
+          due: due ? new Date(due).toISOString() : r.due,
+          data,
+        });
+      },
+    );
+  }
+  $("#newdoc").onclick = () => editor({ kind: editorial ? "article" : "seo" });
+  content
+    .querySelectorAll("[data-doc]")
+    .forEach((b) => (b.onclick = () => editor(list[b.dataset.doc])));
+  if (!editorial) {
+    $("#redirect").onclick = () => editor({ kind: "redirect" });
+    $("#scan").onclick = run(async () => {
+      if (window.previewPath)
+        throw Error("Periksa melalui server lokal atau staging.");
+      const xml = new DOMParser().parseFromString(
+        await (await fetch("/sitemap.xml")).text(),
+        "application/xml",
+      );
+      const urls = Array.from(
+          xml.getElementsByTagName("loc"),
+          (n) => new URL(n.textContent).pathname,
+        ),
+        titles = new Set(),
+        inbound = new Set(),
+        issues = [];
+      for (let u of urls) {
+        $("#health").textContent = u;
+        const res = await fetch(u),
+          doc = new DOMParser().parseFromString(await res.text(), "text/html");
+        if (
+          !res.ok ||
+          res.redirected ||
+          !doc.title ||
+          titles.has(doc.title) ||
+          !doc.querySelector("meta[name=description]")?.content
+        )
+          issues.push(u);
+        titles.add(doc.title);
+        doc.querySelectorAll("a[href^='/']").forEach((a) => {
+          const dest = new URL(a.href).pathname;
+          if (u !== dest) inbound.add(dest);
+        });
+      }
+      $("#health").textContent =
+        urls.length +
+        " URL · HTTP / metadata: " +
+        (issues.join(", ") || "OK") +
+        " · Tanpa tautan masuk: " +
+        (urls.filter((u) => u !== "/" && !inbound.has(u)).join(", ") || "—") +
+        " · Periksa tujuan di luar sitemap: " +
+        [...inbound].filter((u) => !urls.includes(u)).join(", ");
+    });
+  }
+}

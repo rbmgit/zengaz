@@ -74,10 +74,10 @@ const tables =
     " ",
   );
 const commands =
-  "save_product batch_products manage_access add_collection add_warehouse record_movement promote_image submit_count review_count reverse_move".split(
+  "manage_trade manage_site save_product batch_products manage_access add_collection add_warehouse record_movement promote_image submit_count review_count reverse_move".split(
     " ",
   );
-function session(request, env) {
+export function session(request, env) {
   const url = env.SUPABASE_URL,
     key = env.SUPABASE_PUBLISHABLE_KEY;
   const get = (n) =>

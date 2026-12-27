@@ -1,0 +1,15 @@
+# Indonesian search sample • 27 December 2026
+
+These URLs appeared in web results. Examples describe page content and snippets, without asserting a fixed ranking. The first five destinations were also opened for inspection.
+
+|Observed destination|What the visitor encounters|Opportunity and limits|
+|---|---|---|
+|[Living With Style](https://livingwithstyle.myolsera.com/catalog/home-essentials/living-with-style-zengaz-jet-frame-lighter-refillable-windproof-long-lasting-korek-api-mancis-isi-ulang-tahan-angin-refill-bisa-isi-ulang/127983754)|Long ZENGAZ attribute title, price, colour selector and contradictory inventory labels. The page showed zero stock alongside an in-stock message.|Make SKU and two images the identity. Keep one approved availability rule. Never transfer this listing’s price, weight or technical promises.|
+|[ZENGAZ global FAQ](https://zengaz.com/pages/faq)|Navigation connects range, wholesale and contact. Wholesale and safety questions have short answers.|Use local route, terminology and verified evidence. A global statement does not establish Indonesian certification or local distribution rights.|
+|[KorekApi.ID](https://korekapi.id/)|Wholesale assortment, print options and a business portal appear near catalogue navigation.|Compete on precise motif selection and real enquiries. Do not imply customization.|
+|[Tokai Indonesia](https://tokai.co.id/about)|Business profile, named company, manufacturing and regional sales context with contact navigation.|A manufacturer has strong first-party evidence for its own story. Publish only documented ZENGAZ relationships.|
+|[Cricket FAQ](https://korekcricket.com/tanya-jawab-korek-cricket/)|Question-led answers link to factory information and contact.|Link to verified packaging and model-specific sources when available. Avoid adapting operating instructions from another brand.|
+|[Shopee wholesale](https://shopee.co.id/-GROSIR-KOREK-API-TOKAI-ASLI-100-ORIGINAL-1-BOX-ISI-50-KOREK-GAS-RODA-1-DUS-i.1080514276.41154431489) and [Blibli category](https://www.blibli.com/c3/rokok-dan-korek/RO-1000046)|Retail listings and category pages surface pack terms and broad comparison choices.|Compete on identification and private terms, without unsupported price comparisons.|
+|[RRI safety coverage](https://rri.co.id/pekanbaru/iptek/2361179/bahaya-simpan-korek-api-gas-di-kantong)|A risk-led article answers a specific storage concern.|Use manufacturer review and cite a reliable safety source before adding situational advice.|
+
+Authority here means direct knowledge of the maker, product or transaction. Marketplace breadth is a different advantage. The result extracts did not reliably expose competitor JSON-LD, rendering performance, backlink metrics or special search features. These remain unmeasured. For a repeatable comparison, sample the same Indonesian queries by device after launch, record the visible feature and exact URL, run public rich-result checks and PSI where permitted and compare templates separately. No competitor assets or technical descriptions were imported.

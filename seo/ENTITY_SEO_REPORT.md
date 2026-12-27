@@ -1,0 +1,4 @@
+# Local identity checklist
+Use ZENGAZ Indonesia, https://zengaz.id/ and the supplied brand logo across visible pages and metadata. Preserve CLIC by ZENGAZ as supplied in the product mapping. The catalogue references @zengaz.id. Verify account control, reciprocal website link and approved display spelling. Obtain permission for logos, photographs and artwork. Check current brand owner, Indonesian legal operator and authorized service contact before publishing legal details.
+
+Record documentary evidence and review date per profile. Distinguish ZENGAZ global from the Indonesian contact point. Do not add a storefront location, reseller designation, warranty, trademark number or corporate relationship based solely on a directory snippet. Ask genuine business partners to correct inaccurate citations after approval. No profile changes were sent.

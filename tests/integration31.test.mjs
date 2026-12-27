@@ -30,7 +30,7 @@ test("production pages are identical to Worker output for the same projection", 
   assert.equal(await (await visit("/sitemap.xml")).text(), sitemap(ps));
   assert.match(
     await (await visit("/robots.txt")).text(),
-    /Disallow: \/admin\//,
+    /Allow: \//,
   );
   assert.match(
     (await visit("/api/config")).headers.get("x-robots-tag"),

@@ -1,0 +1,8 @@
+# Search Console rollout
+1. Sign in under the owner organization and add Domain property zengaz.id, without protocol or path. Copy the property-specific TXT challenge into DNS at the apex. Keep existing records, wait for propagation and verify. Retain the TXT record. An optional HTML token binding is only an alternative for a compatible URL-prefix property.
+2. After launch approval verify HTTPS, www, real response HTML, robots and headers. Submit https://zengaz.id/sitemap.xml once and check read time, errors and discovered URL count.
+3. Inspect home, Shark, one product, an article and a filtered URL. Compare user and Google canonicals, rendered content, response, robots and last crawl. Check a draft, admin and checkout for exclusion. Request a recrawl only after a material fix.
+4. Weekly review Pages indexing, sitemap processing, Core Web Vitals by device, HTTPS, Manual Actions and Security Issues. Enable owner alerts, assign incident responsibility and record fixes. Escalate unexpected mass exclusions or 5xx immediately.
+5. Export Performance for Indonesia, Web then Image. Compare full 28-day periods by device, query and landing page. Separate brand and non-brand. Save impressions, clicks, CTR and position with export date and filter definitions. Compare indexed eligible URLs against the current sitemap, not all discovered URLs. Missing reports or low samples stay unavailable. The project had no authorized Search Console connection.
+
+[DNS verification](https://support.google.com/webmasters/answer/9008080?hl=en) • [Sitemaps](https://support.google.com/webmasters/answer/7451001?hl=en) • [Index coverage](https://support.google.com/webmasters/answer/7440203?hl=en)

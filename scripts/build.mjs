@@ -1,3 +1,4 @@
+import {display} from "../src/content.mjs";import {privatePaths} from "../src/basket.mjs";
 import { transformSync } from "esbuild";
 import fs from "node:fs";
 import path from "node:path";
@@ -26,7 +27,8 @@ fs.writeFileSync(
     charset: "utf8",
   }).code,
 );
-for (const p of routes(ps)) {
+for(const p of ps)display(p).images.forEach((x,i)=>fs.copyFileSync("public"+p.images[i].src,"dist"+x.src));
+for (const p of [...routes(ps),...privatePaths]) {
   const f = path.join("dist", p, "index.html");
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, render(p, ps));
@@ -34,7 +36,7 @@ for (const p of routes(ps)) {
 fs.writeFileSync("dist/sitemap.xml", sitemap(ps));
 fs.writeFileSync(
   "dist/robots.txt",
-  "User-agent: *\nDisallow: /admin/\nDisallow: /api/\nSitemap: https://zengaz.id/sitemap.xml\n",
+  "User-agent: *\nAllow: /\nSitemap: https://zengaz.id/sitemap.xml\n",
 );
 fs.writeFileSync(
   "dist/404.html",
@@ -59,7 +61,7 @@ for (const r of [
   "users",
   "settings",
   "audit-logs",
-  "stocktake",
+  "stocktake","verification","seo","editorial","orders","payments","quotes","customers",
 ]) {
   let dir = path.join("dist/admin", r);
   fs.mkdirSync(dir, { recursive: true });

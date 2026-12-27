@@ -1,0 +1,6 @@
+# Containment and restoration
+Disable all intake and checkout flags first. Freeze writes during incident analysis. Record deployment ID, database version, queue, holds, provider references and timestamps. Retain audit evidence. Reconcile any provider payments before releasing reservations. Never roll back stock by editing movement history.
+
+Use the last compatible Pages deployment only after confirming it respects the new projection. V3.1 expects raw names and preliminary prices, so do not pair an unmodified V3.1 renderer with V4 SQL. Prefer a private maintenance response with HTTP 503 and a reviewed forward patch. Keep new tables and events intact.
+
+Before migration export an encrypted backup or managed point-in-time snapshot, role grants and a separate object export. Retain key versions securely. Restore to a separate project, re-establish Auth and private Storage, compare SKU, media, movement totals, reservation floors, orders, refunds and event IDs. Reconcile changes since the snapshot and replay only approved idempotent operations under supervision. Smoke test as all roles and verify the canonical and privacy gates before a controlled cutover. Do not overwrite the primary database. Hosted restore drill remains outstanding.

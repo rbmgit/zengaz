@@ -31,6 +31,7 @@ for (const f of [
   "migrations/001_schema.sql",
   "seed.sql",
   "migrations/002_v3.sql",
+  "migrations/003_v4.sql",
 ]) {
   try {
     await sql(fs.readFileSync("supabase/" + f, "utf8"));
@@ -91,7 +92,10 @@ for (let p of (await owner("select public_catalogue() data"))[0].data) {
     "price_status",
     "stock",
   ])
-    assert.equal(p[k], match[k]);
+    assert.equal(
+      p[k],
+      ["name", "price", "stock"].includes(k) ? undefined : match[k],
+    );
   assert.deepEqual(
     p.images.map((i) => i.src),
     match.images.map((i) => i.src),
@@ -321,8 +325,36 @@ assert.equal((await balance("second")).sellable, 2);
 console.log(
   "PASS live SQL role grant and revocation, price approval and opposite transfers",
 );
+await (
+  await import("./transactions.mjs")
+).exercise({ sql, users, owner, op, cat, connect, action, session });
+await sql("update products set price=185000 where sku='ZG-0006'");
+await owner("select manage_site($1)", {
+  kind: "verify",
+  version: (
+    await sql("select to_jsonb(p) x from products p where sku='ZG-0006'")
+  )[0].x.updated_at,
+  id: "ZG-0006",
+  evidence: "fixture",
+  data: {
+    name: true,
+    images: true,
+    collection: true,
+    sku: true,
+    price: true,
+    availability: true,
+    specs: true,
+  },
+});
+const worker = await session();
+await worker.query("set role service_role");
 if (process.env.BROWSER_DB === "1")
   await (
     await import("./admin-integration.mjs")
-  ).integration(owner, users.OWNER);
+  ).integration(
+    owner,
+    users.OWNER,
+    async () => async (d) =>
+      (await worker.query("select service_trade($1) as x", [d])).rows[0].x,
+  );
 process.exit(0);

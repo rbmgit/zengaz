@@ -2,9 +2,9 @@
   "name": "zengaz-indonesia",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-12-01",
-  "vars": { "INDEX_PUBLIC": "false", "B2B_ENABLED": "false" },
+  "vars": { "INDEX_PUBLIC": "false", "B2B_ENABLED": "false", "PAYMENT_MODE": "off", "RFQ_ENABLED": "false", "PRIVACY_APPROVED":"false" },
   "env": {
-    "preview": { "vars": { "INDEX_PUBLIC": "false", "B2B_ENABLED": "false" } },
-    "production": { "vars": { "INDEX_PUBLIC": "true", "B2B_ENABLED": "false" } }
+    "preview": { "vars": { "INDEX_PUBLIC": "false", "B2B_ENABLED": "false", "PAYMENT_MODE": "off", "RFQ_ENABLED": "false", "PRIVACY_APPROVED":"false" } },
+    "production": { "vars": { "INDEX_PUBLIC": "true", "B2B_ENABLED": "false", "PAYMENT_MODE": "off", "RFQ_ENABLED": "false", "PRIVACY_APPROVED":"false" } }
   }
 }

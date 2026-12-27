@@ -30,7 +30,7 @@ try:
   page=b.new_page(has_touch=True);page.set_default_timeout(5500)
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.on('dialog',lambda d:d.accept())
-  routes=['/','/collections/','/product/blue-astronaut/','/partnership/','/lookbook/','/about/','/contact/','/terms/','/privacy/','/safety/']+['/admin/'+(x+'/' if x else '') for x in ['','products','collections','inventory','stock-movements','stocktake','media','partnerships','analytics','users','audit-logs','settings']]
+  routes=['/','/collections/','/product/blue-astronaut/','/partnership/','/lookbook/','/about/','/contact/','/terms/','/privacy/','/safety/','/penawaran/','/checkout/','/keranjang/','/akun/','/pesanan/','/panduan/','/panduan/membaca-motif/','/faq/']+['/admin/'+(x+'/' if x else '') for x in ['','products','collections','inventory','stock-movements','stocktake','media','partnerships','analytics','users','audit-logs','settings','verification','editorial','seo','orders','quotes','customers','payments']]
   for path in routes:
    visit(path)
    for w in widths:
@@ -47,7 +47,7 @@ try:
    print('checked',path,flush=True)
   for w,label in [(1440,'desktop'),(390,'mobile')]:
    page.set_viewport_size({'width':w,'height':844 if w<600 else 960})
-   for path,name in [('/','homepage'),('/collections/','catalogue'),('/product/blue-astronaut/','product'),('/lookbook/','lookbook'),('/about/','about'),('/safety/','safety'),('/partnership/','partnership'),('/admin/','admin'),('/admin/products/','admin-products')]:
+   for path,name in [('/','homepage'),('/collections/','catalogue'),('/product/blue-astronaut/','product'),('/lookbook/','lookbook'),('/about/','about'),('/safety/','safety'),('/partnership/','partnership'),('/penawaran/','rfq'),('/panduan/','guide'),('/admin/','admin'),('/admin/verification/','verification'),('/admin/products/','admin-products')]:
     visit(path)
     page.evaluate('''async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.src&&i.getBoundingClientRect().width).map(i=>{i.loading="eager";return i.decode()}))}''')
     snap(name+'-'+label)
@@ -61,7 +61,7 @@ try:
   page.click('.cats [data-group="CLIC by ZENGAZ"]')
   check('CLIC mapping',page.locator('.product:visible').get_attribute('data-sku')=='CL-0037')
   page.click('#clear');page.evaluate('window.scrollTo(0,0)');page.wait_for_timeout(450)
-  page.click('.pose-18');check('campaign Shark',page.inner_text('#name')=='Shark Cyan')
+  page.click('.pose-18');check('campaign Shark',page.inner_text('#name')=='Hiu sian')
   page.click('#flip');check('quick alternate',page.get_attribute('#quick img','src').endswith('36.webp'))
   page.keyboard.press('Escape')
   page.click('#menu');check('navigation',page.locator('#nav').is_visible());page.keyboard.press('Escape');check('menu escape',not page.locator('#nav').is_visible())
@@ -71,7 +71,7 @@ try:
   page.click('#clear')
   page.click('.seek');page.fill('#q','ZG-0014');page.click('#apply');check('homepage search',page.locator('.product:visible').count()==1)
   visit('/lookbook/')
-  for i,name in enumerate(['Shark Cyan','Orange Pop','Blue Astronaut','Floral Pop']):
+  for i,name in enumerate(['Hiu sian','Pop oranye','Astronaut biru','Bunga merah']):
    page.locator('.story').nth(i).click()
    check('lookbook '+name,page.inner_text('#name')==name)
    page.keyboard.press('Escape')
@@ -80,23 +80,24 @@ try:
   check('37 designs',n()==37)
   for term,size in [('astronaut',2),('ZG-0001',1),('ZG-001',1),('xxxxxx',0),('',37)]:
    page.fill('#q',term);check('search '+term,n()==size)
-  page.click('#showfilters');page.select_option('#price','175000');page.click('#apply');check('price',n()==4)
-  page.reload();check('shareable price',n()==4 and 'price=175000' in page.url)
+  check('unapproved prices withheld',not page.is_visible('#price') and not page.locator('[data-price]:not([data-price=""])').count())
+  page.fill('#q','zg-0001');page.reload();check('shareable query',n()==1)
   page.click('#showfilters');page.click('#reset');page.select_option('#collection','Shark');page.click('#apply');check('collection',n()==4)
-  page.click('#showfilters');page.click('#reset');page.select_option('#sort','high');page.click('#apply')
-  check('sort',page.locator('.product').first.get_attribute('data-price')=='225000')
+  page.click('#showfilters');page.click('#reset');page.select_option('#sort','name');page.click('#apply')
+  check('sort',page.locator('.product').first.get_attribute('data-title').startswith('Alien'))
   page.fill('#q','Blue Astronaut');page.click('.product:visible .switch');page.wait_for_selector('.product.ready.on');check('switch image',page.locator('.product.on').count()==1)
   page.click('.product:visible a');page.wait_for_selector('#mainPhoto')
   check('detail',page.url.endswith('/product/blue-astronaut/'))
-  page.click('#next');check('next',page.get_attribute('#mainPhoto','src').endswith('/06.webp'))
-  page.locator('.stage').focus();page.keyboard.press('ArrowLeft');check('keyboard',page.get_attribute('#mainPhoto','src').endswith('/05.webp'))
+  page.click('#next');check('next',page.get_attribute('#mainPhoto','src').endswith('-06.webp'))
+  page.locator('.stage').focus();page.keyboard.press('ArrowLeft');check('keyboard',page.get_attribute('#mainPhoto','src').endswith('-05.webp'))
   cdp=page.context.new_cdp_session(page)
   for typ,x in [('touchStart',280),('touchMove',180),('touchEnd',0)]:
    cdp.send('Input.dispatchTouchEvent',{'type':typ,'touchPoints':([{'x':x,'y':215}] if x else [])})
-  page.wait_for_timeout(200);check('touch swipe',page.get_attribute('#mainPhoto','src').endswith('/06.webp'))
+  page.wait_for_timeout(200);check('touch swipe',page.get_attribute('#mainPhoto','src').endswith('-06.webp'))
   page.click('#zoom');page.locator('#lightbox img').evaluate('img=>img.decode()')
   check('zoom',page.locator('#lightbox img').evaluate('img=>img.naturalWidth')==1262)
   page.keyboard.press('Escape');check('zoom escape',not page.locator('#lightbox').is_visible())
+  page.fill('#qty','3');page.click('[data-rfq]');page.wait_for_selector('.line:visible');page.reload();check('RFQ saved',page.input_value('.line:visible input')=='3');page.click('.line:visible button');check('RFQ removed',not page.is_visible('.line:visible'))
   visit('/admin/products/');page.click('#after');check('pagination','2 / 4' in page.inner_text('#page'));page.fill('#search','Blue Astronaut')
   page.click('[data-edit]');page.fill('[name=name]','Changed demo name');page.click('#productform button')
   check('demo edit','Changed demo name' in page.inner_text('tbody'))
@@ -124,6 +125,7 @@ try:
     check('offline search',f.locator('.product:visible').count()==1)
     f.locator('.product:visible .switch').click();f.locator('.product.ready.on').wait_for();f.locator('.product:visible a').click();f.locator('#next').click()
     check('offline alternate',f.locator('#mainPhoto').get_attribute('src').startswith('data:'))
+    f.locator('[data-rfq]').click();f.locator('.line:visible').wait_for();check('offline RFQ shortlist',f.locator('.line:visible').count()==1)
    else:
     f.locator('#toggle').click();f.locator('nav a[href="/admin/products/"]').click();f.locator('#search').fill('shark')
     check('offline admin',f.locator('tbody tr').count()==4)

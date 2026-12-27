@@ -1,0 +1,4 @@
+# Answer quality
+Answer the useful question in ordinary visible text. For “which design has a moving jaw?”, point to the Shark collection and its paired original photographs. For store buyers, distinguish a request from a confirmed quote. For fuel or shipping, direct readers to confirmed restrictions and avoid an unsupported universal answer.
+
+Keep stable canonical links, source references, natural headings, descriptive media and machine-readable identity. Match each answer to its actual SKU or collection. Test by reading the HTML without interaction and manually reviewing sample answers in relevant search experiences after release. Record the exact query, engine, language, date, cited URL, claim and any correction needed. No AI placement was measured. No hidden instructions or special crawler bait were added. See [Google guidance](https://developers.google.com/search/docs/appearance/ai-features).
