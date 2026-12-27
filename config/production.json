@@ -1,0 +1,7 @@
+{
+  "environment": "production",
+  "canonical": "https://zengaz.id",
+  "build": "npm run build",
+  "directory": "dist",
+  "releaseAfterApproval": {"INDEX_PUBLIC":"true","B2B_ENABLED":"false"}
+}

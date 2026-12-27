@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+node scripts/serve.mjs &
+server=$!
+trap 'kill "$server"' EXIT
+folder=$(mktemp -d)
+for p in home collections product;do
+ url=http://127.0.0.1:8080/
+ if [ "$p" = collections ];then url=$url'collections/';fi
+ if [ "$p" = product ];then url=$url'product/blue-astronaut/';fi
+ node_modules/.bin/lighthouse "$url" --chrome-flags="--no-sandbox --headless --disable-dev-shm-usage --disable-gpu" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="$folder/$p.json" --quiet
+done
+node tests/metrics.cjs "$folder"
+rm -rf "$folder"

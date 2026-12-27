@@ -1,0 +1,110 @@
+{
+  "results": [
+    [
+      "homepage heading",
+      true
+    ],
+    [
+      "homepage overflow 320",
+      true
+    ],
+    [
+      "homepage overflow 360",
+      true
+    ],
+    [
+      "homepage overflow 375",
+      true
+    ],
+    [
+      "homepage overflow 390",
+      true
+    ],
+    [
+      "homepage overflow 414",
+      true
+    ],
+    [
+      "homepage overflow 768",
+      true
+    ],
+    [
+      "homepage overflow 1024",
+      true
+    ],
+    [
+      "homepage overflow 1280",
+      true
+    ],
+    [
+      "homepage overflow 1440",
+      true
+    ],
+    [
+      "homepage overflow 1920",
+      true
+    ],
+    [
+      "mobile nav",
+      true
+    ],
+    [
+      "37 products",
+      true
+    ],
+    [
+      "partial search",
+      true
+    ],
+    [
+      "empty state",
+      true
+    ],
+    [
+      "price filter",
+      true
+    ],
+    [
+      "price sort",
+      true
+    ],
+    [
+      "gallery switch",
+      true
+    ],
+    [
+      "zoom dialog",
+      true
+    ],
+    [
+      "escape close",
+      true
+    ],
+    [
+      "admin demo overview",
+      true
+    ],
+    [
+      "admin product search",
+      true
+    ],
+    [
+      "admin demo edit",
+      true
+    ],
+    [
+      "demo opening stock",
+      true
+    ],
+    [
+      "demo negative stock rejected",
+      true
+    ],
+    [
+      "no JS errors",
+      true
+    ]
+  ],
+  "errors": [],
+  "method": "Chromium offline preview srcdoc, not deployed HTTP"
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "original": "75.png",
+    "retained": "/assets/images/products/75-excluded.webp",
+    "reason": "available WebP is entirely white; original PNG verified pure white in V3"
+  }
+]

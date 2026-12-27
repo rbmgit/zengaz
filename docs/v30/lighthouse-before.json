@@ -1,0 +1,87 @@
+{
+  "home": {
+    "version": "13.9.1",
+    "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "form": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1063.992,
+      "largest-contentful-paint": 2563.992,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 55.00400000000013,
+      "total-byte-weight": 734852
+    },
+    "warnings": [],
+    "failures": [
+      "largest-contentful-paint",
+      "unminified-css",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "collections": {
+    "version": "13.9.1",
+    "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "form": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1054.76,
+      "largest-contentful-paint": 1879.7600000000002,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 129.5,
+      "total-byte-weight": 708420
+    },
+    "warnings": [],
+    "failures": [
+      "unminified-css",
+      "cache-insight",
+      "document-latency-insight",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "product": {
+    "version": "13.9.1",
+    "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "form": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 907.3530000000001,
+      "largest-contentful-paint": 1657.353,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 25.5,
+      "total-byte-weight": 259003
+    },
+    "warnings": [],
+    "failures": [
+      "unminified-css",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+}

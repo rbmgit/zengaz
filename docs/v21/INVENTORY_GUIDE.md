@@ -1,0 +1,6 @@
+# Inventory operations
+- Opening: first verified sellable count (0 allowed); absence of row = unconfirmed.
+- Incoming/customer_return increase sellable; outgoing/supplier_return decrease; reserve/release change reserved; fulfill reduces both; damage moves sellable to damaged; adjustment is signed delta with reason; stocktake sets counted sellable with reason; transfer decreases source and increases destination in same transaction.
+- Never count damaged as sellable. Available = sellable − reserved. Database rejects negative/reserved > sellable. All stock writes via `record_movement` with unique request_id, authenticated actor and prior/new balances. Retry same request ID with same payload; a different payload is rejected.
+- Stocktake currently per-SKU owner adjustment, not session approval workflow; count damaged separately and verify with owner. Aggregate reservations are not linked to individual order/reservation records. No initial stock invented. Transfer and concurrency implementation need staging tests.
+- For reconciliation, export movements and inventory; compare beginning, movements and ending per SKU/warehouse. Escalate discrepancies to owner and create traceable adjustment. Never delete ledger rows.

@@ -1,0 +1,98 @@
+{
+  "results": [
+    [
+      "legacy hero magenta",
+      true
+    ],
+    [
+      "legacy 15 initial",
+      true
+    ],
+    [
+      "homepage overflow 320",
+      true
+    ],
+    [
+      "homepage overflow 360",
+      true
+    ],
+    [
+      "homepage overflow 375",
+      true
+    ],
+    [
+      "homepage overflow 390",
+      true
+    ],
+    [
+      "homepage overflow 414",
+      true
+    ],
+    [
+      "homepage overflow 768",
+      true
+    ],
+    [
+      "homepage overflow 1024",
+      true
+    ],
+    [
+      "homepage overflow 1280",
+      true
+    ],
+    [
+      "homepage overflow 1440",
+      true
+    ],
+    [
+      "homepage overflow 1920",
+      true
+    ],
+    [
+      "mobile nav",
+      true
+    ],
+    [
+      "partial search",
+      true
+    ],
+    [
+      "SKU search",
+      true
+    ],
+    [
+      "price filter",
+      true
+    ],
+    [
+      "price sort",
+      true
+    ],
+    [
+      "image switch",
+      true
+    ],
+    [
+      "all catalogue",
+      true
+    ],
+    [
+      "gallery switch",
+      true
+    ],
+    [
+      "zoom dialog",
+      true
+    ],
+    [
+      "escape close",
+      true
+    ],
+    [
+      "no JS errors",
+      true
+    ]
+  ],
+  "errors": [],
+  "method": "Chromium offline preview srcdoc, not deployed HTTP"
+}

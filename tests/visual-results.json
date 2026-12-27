@@ -1,0 +1,25 @@
+{
+  "desktop": {
+    "approvedHero": {
+      "top": 76,
+      "height": 511
+    },
+    "releaseHero": {
+      "top": 76,
+      "height": 511
+    },
+    "heightReductionPercent": 0,
+    "heroMeanAbsoluteChannelError": 2.351
+  },
+  "mobile": {
+    "approvedHero": {
+      "top": 62,
+      "height": 429
+    },
+    "releaseHero": {
+      "top": 62,
+      "height": 385
+    },
+    "heightReductionPercent": 10.26
+  }
+}

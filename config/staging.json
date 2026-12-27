@@ -1,0 +1,8 @@
+{
+  "environment":"preview",
+  "branch":"staging",
+  "access":"Restrict with Cloudflare Access",
+  "build":"npm run build",
+  "directory":"dist",
+  "vars":{"INDEX_PUBLIC":"false","B2B_ENABLED":"false"}
+}

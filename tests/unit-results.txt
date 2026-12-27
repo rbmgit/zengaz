@@ -1,0 +1,27 @@
+> zengaz-indonesia-v3@3.1.0 test
+> node --test tests/*.test.mjs
+
+✔ 37 unique SKUs and slugs, 74 unique images (1.826051ms)
+✔ unconfirmed stock and preliminary prices retained (0.201272ms)
+✔ all published routes render and draft hidden (32.29969ms)
+✔ unsafe product name escaped (0.833581ms)
+✔ B2B fails closed without config, cross-origin rejected (6.333427ms)
+✔ production pages are identical to Worker output for the same projection (80.371042ms)
+✔ withdrawing a design removes catalogue, campaign, links, detail and sitemap entry (1.912691ms)
+✔ original order of the eight approved highlights, no duplicate cards (1.799692ms)
+✔ canonical robots, CSS revalidation and protected admin responses (1.135119ms)
+51 routes, 323 distinct local destinations
+✔ all canonical routes, JSON-LD, unique metadata, local assets and internal links (57.953241ms)
+✔ strict routing and inline structured data escaping (60.548055ms)
+✔ credentials, methods, origin, invalid media, no bearer and denied routes (39.600365ms)
+✔ simulated auth responses set HttpOnly cookies, refresh, and clear on signout (9.137862ms)
+✔ worker SSR, staging noindex, canonical redirects and fail-closed outage (18.134899ms)
+✔ per-isolate fallback limiter (1.43634ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 549.587919

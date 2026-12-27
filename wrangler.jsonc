@@ -1,21 +1,10 @@
 {
-  "name": "zengaz",
-  "compatibility_date": "2026-12-27",
-  "workers_dev": true,
-  "preview_urls": false,
-  "assets": {
-    "directory": "./public"
-  },
-  "routes": [
-    {
-      "pattern": "zengaz.id",
-      "zone_name": "zengaz.id",
-      "custom_domain": true
-    },
-    {
-      "pattern": "www.zengaz.id",
-      "zone_name": "zengaz.id",
-      "custom_domain": true
-    }
-  ]
+  "name": "zengaz-indonesia",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-01",
+  "vars": { "INDEX_PUBLIC": "false", "B2B_ENABLED": "false" },
+  "env": {
+    "preview": { "vars": { "INDEX_PUBLIC": "false", "B2B_ENABLED": "false" } },
+    "production": { "vars": { "INDEX_PUBLIC": "true", "B2B_ENABLED": "false" } }
+  }
 }

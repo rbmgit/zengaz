@@ -1,0 +1,19 @@
+> zengaz-indonesia-v3@3.1.0 test:db
+> bash tests/local-db.sh
+
+PASS migrations/001_schema.sql
+PASS seed.sql
+PASS migrations/002_v3.sql
+PASS role OWNER
+PASS role WAREHOUSE_OPERATOR
+PASS role CATALOGUE_ADMIN
+PASS role READ_ONLY
+PASS role B2B_ADMIN
+PASS role UNASSIGNED
+PASS anonymous projection and source mapping
+PASS product persistence, draft isolation, price audit, stale edit, batch rollback and media order
+PASS concurrent debits, duplicate retries, mismatched UUID, reserve/fulfill, rollback and reversal
+PASS independent stocktake, stale rejection, approval and duplicate review guard
+PASS live SQL role grant and revocation, price approval and opposite transfers
+PASS browser edit, SEO, opening stock, reload and logout with local identity/REST adapters and real SQL
+PASS public catalogue RPC to Worker to Chromium reflects admin edits at unchanged URL

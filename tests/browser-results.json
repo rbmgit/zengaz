@@ -1,0 +1,1213 @@
+{
+  "checks": [
+    [
+      "/ width 320",
+      true
+    ],
+    [
+      "hero lead designs visible and clear of headline 320",
+      true
+    ],
+    [
+      "/ width 360",
+      true
+    ],
+    [
+      "hero lead designs visible and clear of headline 360",
+      true
+    ],
+    [
+      "/ width 375",
+      true
+    ],
+    [
+      "hero lead designs visible and clear of headline 375",
+      true
+    ],
+    [
+      "/ width 390",
+      true
+    ],
+    [
+      "hero lead designs visible and clear of headline 390",
+      true
+    ],
+    [
+      "/ width 414",
+      true
+    ],
+    [
+      "hero lead designs visible and clear of headline 414",
+      true
+    ],
+    [
+      "/ width 430",
+      true
+    ],
+    [
+      "hero lead designs visible and clear of headline 430",
+      true
+    ],
+    [
+      "/ width 768",
+      true
+    ],
+    [
+      "hero lead designs visible and clear of headline 768",
+      true
+    ],
+    [
+      "/ width 1024",
+      true
+    ],
+    [
+      "hero lead designs visible and clear of headline 1024",
+      true
+    ],
+    [
+      "/ width 1280",
+      true
+    ],
+    [
+      "hero lead designs visible and clear of headline 1280",
+      true
+    ],
+    [
+      "/ width 1440",
+      true
+    ],
+    [
+      "hero lead designs visible and clear of headline 1440",
+      true
+    ],
+    [
+      "/ width 1920",
+      true
+    ],
+    [
+      "hero lead designs visible and clear of headline 1920",
+      true
+    ],
+    [
+      "/collections/ width 320",
+      true
+    ],
+    [
+      "/collections/ width 360",
+      true
+    ],
+    [
+      "/collections/ width 375",
+      true
+    ],
+    [
+      "/collections/ width 390",
+      true
+    ],
+    [
+      "/collections/ width 414",
+      true
+    ],
+    [
+      "/collections/ width 430",
+      true
+    ],
+    [
+      "/collections/ width 768",
+      true
+    ],
+    [
+      "/collections/ width 1024",
+      true
+    ],
+    [
+      "/collections/ width 1280",
+      true
+    ],
+    [
+      "/collections/ width 1440",
+      true
+    ],
+    [
+      "/collections/ width 1920",
+      true
+    ],
+    [
+      "/product/blue-astronaut/ width 320",
+      true
+    ],
+    [
+      "/product/blue-astronaut/ width 360",
+      true
+    ],
+    [
+      "/product/blue-astronaut/ width 375",
+      true
+    ],
+    [
+      "/product/blue-astronaut/ width 390",
+      true
+    ],
+    [
+      "/product/blue-astronaut/ width 414",
+      true
+    ],
+    [
+      "/product/blue-astronaut/ width 430",
+      true
+    ],
+    [
+      "/product/blue-astronaut/ width 768",
+      true
+    ],
+    [
+      "/product/blue-astronaut/ width 1024",
+      true
+    ],
+    [
+      "/product/blue-astronaut/ width 1280",
+      true
+    ],
+    [
+      "/product/blue-astronaut/ width 1440",
+      true
+    ],
+    [
+      "/product/blue-astronaut/ width 1920",
+      true
+    ],
+    [
+      "/partnership/ width 320",
+      true
+    ],
+    [
+      "/partnership/ width 360",
+      true
+    ],
+    [
+      "/partnership/ width 375",
+      true
+    ],
+    [
+      "/partnership/ width 390",
+      true
+    ],
+    [
+      "/partnership/ width 414",
+      true
+    ],
+    [
+      "/partnership/ width 430",
+      true
+    ],
+    [
+      "/partnership/ width 768",
+      true
+    ],
+    [
+      "/partnership/ width 1024",
+      true
+    ],
+    [
+      "/partnership/ width 1280",
+      true
+    ],
+    [
+      "/partnership/ width 1440",
+      true
+    ],
+    [
+      "/partnership/ width 1920",
+      true
+    ],
+    [
+      "/lookbook/ width 320",
+      true
+    ],
+    [
+      "/lookbook/ width 360",
+      true
+    ],
+    [
+      "/lookbook/ width 375",
+      true
+    ],
+    [
+      "/lookbook/ width 390",
+      true
+    ],
+    [
+      "/lookbook/ width 414",
+      true
+    ],
+    [
+      "/lookbook/ width 430",
+      true
+    ],
+    [
+      "/lookbook/ width 768",
+      true
+    ],
+    [
+      "/lookbook/ width 1024",
+      true
+    ],
+    [
+      "/lookbook/ width 1280",
+      true
+    ],
+    [
+      "/lookbook/ width 1440",
+      true
+    ],
+    [
+      "/lookbook/ width 1920",
+      true
+    ],
+    [
+      "/about/ width 320",
+      true
+    ],
+    [
+      "/about/ width 360",
+      true
+    ],
+    [
+      "/about/ width 375",
+      true
+    ],
+    [
+      "/about/ width 390",
+      true
+    ],
+    [
+      "/about/ width 414",
+      true
+    ],
+    [
+      "/about/ width 430",
+      true
+    ],
+    [
+      "/about/ width 768",
+      true
+    ],
+    [
+      "/about/ width 1024",
+      true
+    ],
+    [
+      "/about/ width 1280",
+      true
+    ],
+    [
+      "/about/ width 1440",
+      true
+    ],
+    [
+      "/about/ width 1920",
+      true
+    ],
+    [
+      "/contact/ width 320",
+      true
+    ],
+    [
+      "/contact/ width 360",
+      true
+    ],
+    [
+      "/contact/ width 375",
+      true
+    ],
+    [
+      "/contact/ width 390",
+      true
+    ],
+    [
+      "/contact/ width 414",
+      true
+    ],
+    [
+      "/contact/ width 430",
+      true
+    ],
+    [
+      "/contact/ width 768",
+      true
+    ],
+    [
+      "/contact/ width 1024",
+      true
+    ],
+    [
+      "/contact/ width 1280",
+      true
+    ],
+    [
+      "/contact/ width 1440",
+      true
+    ],
+    [
+      "/contact/ width 1920",
+      true
+    ],
+    [
+      "/terms/ width 320",
+      true
+    ],
+    [
+      "/terms/ width 360",
+      true
+    ],
+    [
+      "/terms/ width 375",
+      true
+    ],
+    [
+      "/terms/ width 390",
+      true
+    ],
+    [
+      "/terms/ width 414",
+      true
+    ],
+    [
+      "/terms/ width 430",
+      true
+    ],
+    [
+      "/terms/ width 768",
+      true
+    ],
+    [
+      "/terms/ width 1024",
+      true
+    ],
+    [
+      "/terms/ width 1280",
+      true
+    ],
+    [
+      "/terms/ width 1440",
+      true
+    ],
+    [
+      "/terms/ width 1920",
+      true
+    ],
+    [
+      "/privacy/ width 320",
+      true
+    ],
+    [
+      "/privacy/ width 360",
+      true
+    ],
+    [
+      "/privacy/ width 375",
+      true
+    ],
+    [
+      "/privacy/ width 390",
+      true
+    ],
+    [
+      "/privacy/ width 414",
+      true
+    ],
+    [
+      "/privacy/ width 430",
+      true
+    ],
+    [
+      "/privacy/ width 768",
+      true
+    ],
+    [
+      "/privacy/ width 1024",
+      true
+    ],
+    [
+      "/privacy/ width 1280",
+      true
+    ],
+    [
+      "/privacy/ width 1440",
+      true
+    ],
+    [
+      "/privacy/ width 1920",
+      true
+    ],
+    [
+      "/safety/ width 320",
+      true
+    ],
+    [
+      "/safety/ width 360",
+      true
+    ],
+    [
+      "/safety/ width 375",
+      true
+    ],
+    [
+      "/safety/ width 390",
+      true
+    ],
+    [
+      "/safety/ width 414",
+      true
+    ],
+    [
+      "/safety/ width 430",
+      true
+    ],
+    [
+      "/safety/ width 768",
+      true
+    ],
+    [
+      "/safety/ width 1024",
+      true
+    ],
+    [
+      "/safety/ width 1280",
+      true
+    ],
+    [
+      "/safety/ width 1440",
+      true
+    ],
+    [
+      "/safety/ width 1920",
+      true
+    ],
+    [
+      "/admin/ width 320",
+      true
+    ],
+    [
+      "/admin/ width 360",
+      true
+    ],
+    [
+      "/admin/ width 375",
+      true
+    ],
+    [
+      "/admin/ width 390",
+      true
+    ],
+    [
+      "/admin/ width 414",
+      true
+    ],
+    [
+      "/admin/ width 430",
+      true
+    ],
+    [
+      "/admin/ width 768",
+      true
+    ],
+    [
+      "/admin/ width 1024",
+      true
+    ],
+    [
+      "/admin/ width 1280",
+      true
+    ],
+    [
+      "/admin/ width 1440",
+      true
+    ],
+    [
+      "/admin/ width 1920",
+      true
+    ],
+    [
+      "/admin/products/ width 320",
+      true
+    ],
+    [
+      "/admin/products/ width 360",
+      true
+    ],
+    [
+      "/admin/products/ width 375",
+      true
+    ],
+    [
+      "/admin/products/ width 390",
+      true
+    ],
+    [
+      "/admin/products/ width 414",
+      true
+    ],
+    [
+      "/admin/products/ width 430",
+      true
+    ],
+    [
+      "/admin/products/ width 768",
+      true
+    ],
+    [
+      "/admin/products/ width 1024",
+      true
+    ],
+    [
+      "/admin/products/ width 1280",
+      true
+    ],
+    [
+      "/admin/products/ width 1440",
+      true
+    ],
+    [
+      "/admin/products/ width 1920",
+      true
+    ],
+    [
+      "/admin/collections/ width 320",
+      true
+    ],
+    [
+      "/admin/collections/ width 360",
+      true
+    ],
+    [
+      "/admin/collections/ width 375",
+      true
+    ],
+    [
+      "/admin/collections/ width 390",
+      true
+    ],
+    [
+      "/admin/collections/ width 414",
+      true
+    ],
+    [
+      "/admin/collections/ width 430",
+      true
+    ],
+    [
+      "/admin/collections/ width 768",
+      true
+    ],
+    [
+      "/admin/collections/ width 1024",
+      true
+    ],
+    [
+      "/admin/collections/ width 1280",
+      true
+    ],
+    [
+      "/admin/collections/ width 1440",
+      true
+    ],
+    [
+      "/admin/collections/ width 1920",
+      true
+    ],
+    [
+      "/admin/inventory/ width 320",
+      true
+    ],
+    [
+      "/admin/inventory/ width 360",
+      true
+    ],
+    [
+      "/admin/inventory/ width 375",
+      true
+    ],
+    [
+      "/admin/inventory/ width 390",
+      true
+    ],
+    [
+      "/admin/inventory/ width 414",
+      true
+    ],
+    [
+      "/admin/inventory/ width 430",
+      true
+    ],
+    [
+      "/admin/inventory/ width 768",
+      true
+    ],
+    [
+      "/admin/inventory/ width 1024",
+      true
+    ],
+    [
+      "/admin/inventory/ width 1280",
+      true
+    ],
+    [
+      "/admin/inventory/ width 1440",
+      true
+    ],
+    [
+      "/admin/inventory/ width 1920",
+      true
+    ],
+    [
+      "/admin/stock-movements/ width 320",
+      true
+    ],
+    [
+      "/admin/stock-movements/ width 360",
+      true
+    ],
+    [
+      "/admin/stock-movements/ width 375",
+      true
+    ],
+    [
+      "/admin/stock-movements/ width 390",
+      true
+    ],
+    [
+      "/admin/stock-movements/ width 414",
+      true
+    ],
+    [
+      "/admin/stock-movements/ width 430",
+      true
+    ],
+    [
+      "/admin/stock-movements/ width 768",
+      true
+    ],
+    [
+      "/admin/stock-movements/ width 1024",
+      true
+    ],
+    [
+      "/admin/stock-movements/ width 1280",
+      true
+    ],
+    [
+      "/admin/stock-movements/ width 1440",
+      true
+    ],
+    [
+      "/admin/stock-movements/ width 1920",
+      true
+    ],
+    [
+      "/admin/stocktake/ width 320",
+      true
+    ],
+    [
+      "/admin/stocktake/ width 360",
+      true
+    ],
+    [
+      "/admin/stocktake/ width 375",
+      true
+    ],
+    [
+      "/admin/stocktake/ width 390",
+      true
+    ],
+    [
+      "/admin/stocktake/ width 414",
+      true
+    ],
+    [
+      "/admin/stocktake/ width 430",
+      true
+    ],
+    [
+      "/admin/stocktake/ width 768",
+      true
+    ],
+    [
+      "/admin/stocktake/ width 1024",
+      true
+    ],
+    [
+      "/admin/stocktake/ width 1280",
+      true
+    ],
+    [
+      "/admin/stocktake/ width 1440",
+      true
+    ],
+    [
+      "/admin/stocktake/ width 1920",
+      true
+    ],
+    [
+      "/admin/media/ width 320",
+      true
+    ],
+    [
+      "/admin/media/ width 360",
+      true
+    ],
+    [
+      "/admin/media/ width 375",
+      true
+    ],
+    [
+      "/admin/media/ width 390",
+      true
+    ],
+    [
+      "/admin/media/ width 414",
+      true
+    ],
+    [
+      "/admin/media/ width 430",
+      true
+    ],
+    [
+      "/admin/media/ width 768",
+      true
+    ],
+    [
+      "/admin/media/ width 1024",
+      true
+    ],
+    [
+      "/admin/media/ width 1280",
+      true
+    ],
+    [
+      "/admin/media/ width 1440",
+      true
+    ],
+    [
+      "/admin/media/ width 1920",
+      true
+    ],
+    [
+      "/admin/partnerships/ width 320",
+      true
+    ],
+    [
+      "/admin/partnerships/ width 360",
+      true
+    ],
+    [
+      "/admin/partnerships/ width 375",
+      true
+    ],
+    [
+      "/admin/partnerships/ width 390",
+      true
+    ],
+    [
+      "/admin/partnerships/ width 414",
+      true
+    ],
+    [
+      "/admin/partnerships/ width 430",
+      true
+    ],
+    [
+      "/admin/partnerships/ width 768",
+      true
+    ],
+    [
+      "/admin/partnerships/ width 1024",
+      true
+    ],
+    [
+      "/admin/partnerships/ width 1280",
+      true
+    ],
+    [
+      "/admin/partnerships/ width 1440",
+      true
+    ],
+    [
+      "/admin/partnerships/ width 1920",
+      true
+    ],
+    [
+      "/admin/analytics/ width 320",
+      true
+    ],
+    [
+      "/admin/analytics/ width 360",
+      true
+    ],
+    [
+      "/admin/analytics/ width 375",
+      true
+    ],
+    [
+      "/admin/analytics/ width 390",
+      true
+    ],
+    [
+      "/admin/analytics/ width 414",
+      true
+    ],
+    [
+      "/admin/analytics/ width 430",
+      true
+    ],
+    [
+      "/admin/analytics/ width 768",
+      true
+    ],
+    [
+      "/admin/analytics/ width 1024",
+      true
+    ],
+    [
+      "/admin/analytics/ width 1280",
+      true
+    ],
+    [
+      "/admin/analytics/ width 1440",
+      true
+    ],
+    [
+      "/admin/analytics/ width 1920",
+      true
+    ],
+    [
+      "/admin/users/ width 320",
+      true
+    ],
+    [
+      "/admin/users/ width 360",
+      true
+    ],
+    [
+      "/admin/users/ width 375",
+      true
+    ],
+    [
+      "/admin/users/ width 390",
+      true
+    ],
+    [
+      "/admin/users/ width 414",
+      true
+    ],
+    [
+      "/admin/users/ width 430",
+      true
+    ],
+    [
+      "/admin/users/ width 768",
+      true
+    ],
+    [
+      "/admin/users/ width 1024",
+      true
+    ],
+    [
+      "/admin/users/ width 1280",
+      true
+    ],
+    [
+      "/admin/users/ width 1440",
+      true
+    ],
+    [
+      "/admin/users/ width 1920",
+      true
+    ],
+    [
+      "/admin/audit-logs/ width 320",
+      true
+    ],
+    [
+      "/admin/audit-logs/ width 360",
+      true
+    ],
+    [
+      "/admin/audit-logs/ width 375",
+      true
+    ],
+    [
+      "/admin/audit-logs/ width 390",
+      true
+    ],
+    [
+      "/admin/audit-logs/ width 414",
+      true
+    ],
+    [
+      "/admin/audit-logs/ width 430",
+      true
+    ],
+    [
+      "/admin/audit-logs/ width 768",
+      true
+    ],
+    [
+      "/admin/audit-logs/ width 1024",
+      true
+    ],
+    [
+      "/admin/audit-logs/ width 1280",
+      true
+    ],
+    [
+      "/admin/audit-logs/ width 1440",
+      true
+    ],
+    [
+      "/admin/audit-logs/ width 1920",
+      true
+    ],
+    [
+      "/admin/settings/ width 320",
+      true
+    ],
+    [
+      "/admin/settings/ width 360",
+      true
+    ],
+    [
+      "/admin/settings/ width 375",
+      true
+    ],
+    [
+      "/admin/settings/ width 390",
+      true
+    ],
+    [
+      "/admin/settings/ width 414",
+      true
+    ],
+    [
+      "/admin/settings/ width 430",
+      true
+    ],
+    [
+      "/admin/settings/ width 768",
+      true
+    ],
+    [
+      "/admin/settings/ width 1024",
+      true
+    ],
+    [
+      "/admin/settings/ width 1280",
+      true
+    ],
+    [
+      "/admin/settings/ width 1440",
+      true
+    ],
+    [
+      "/admin/settings/ width 1920",
+      true
+    ],
+    [
+      "mobile hero contains only six visible designs",
+      true
+    ],
+    [
+      "category scroll",
+      true
+    ],
+    [
+      "CLIC mapping",
+      true
+    ],
+    [
+      "campaign Shark",
+      true
+    ],
+    [
+      "quick alternate",
+      true
+    ],
+    [
+      "navigation",
+      true
+    ],
+    [
+      "menu escape",
+      true
+    ],
+    [
+      "8 curated designs",
+      true
+    ],
+    [
+      "load all",
+      true
+    ],
+    [
+      "filter tab",
+      true
+    ],
+    [
+      "homepage search",
+      true
+    ],
+    [
+      "lookbook Shark Cyan",
+      true
+    ],
+    [
+      "lookbook Orange Pop",
+      true
+    ],
+    [
+      "lookbook Blue Astronaut",
+      true
+    ],
+    [
+      "lookbook Floral Pop",
+      true
+    ],
+    [
+      "37 designs",
+      true
+    ],
+    [
+      "search astronaut",
+      true
+    ],
+    [
+      "search ZG-0001",
+      true
+    ],
+    [
+      "search ZG-001",
+      true
+    ],
+    [
+      "search xxxxxx",
+      true
+    ],
+    [
+      "search ",
+      true
+    ],
+    [
+      "price",
+      true
+    ],
+    [
+      "shareable price",
+      true
+    ],
+    [
+      "collection",
+      true
+    ],
+    [
+      "sort",
+      true
+    ],
+    [
+      "switch image",
+      true
+    ],
+    [
+      "detail",
+      true
+    ],
+    [
+      "next",
+      true
+    ],
+    [
+      "keyboard",
+      true
+    ],
+    [
+      "touch swipe",
+      true
+    ],
+    [
+      "zoom",
+      true
+    ],
+    [
+      "zoom escape",
+      true
+    ],
+    [
+      "pagination",
+      true
+    ],
+    [
+      "demo edit",
+      true
+    ],
+    [
+      "bulk edit",
+      true
+    ],
+    [
+      "CSV duplicates rejected",
+      true
+    ],
+    [
+      "CSV preview and commit",
+      true
+    ],
+    [
+      "export",
+      true
+    ],
+    [
+      "demo opening",
+      true
+    ],
+    [
+      "negative blocked",
+      true
+    ],
+    [
+      "offline hero",
+      true
+    ],
+    [
+      "offline search",
+      true
+    ],
+    [
+      "offline alternate",
+      true
+    ],
+    [
+      "offline admin",
+      true
+    ]
+  ],
+  "errors": [],
+  "axe": {
+    "homepage-desktop": [],
+    "catalogue-desktop": [],
+    "product-desktop": [],
+    "lookbook-desktop": [],
+    "about-desktop": [],
+    "safety-desktop": [],
+    "partnership-desktop": [],
+    "admin-desktop": [],
+    "admin-products-desktop": [],
+    "homepage-mobile": [],
+    "catalogue-mobile": [],
+    "product-mobile": [],
+    "lookbook-mobile": [],
+    "about-mobile": [],
+    "safety-mobile": [],
+    "partnership-mobile": [],
+    "admin-mobile": [],
+    "admin-products-mobile": []
+  }
+}

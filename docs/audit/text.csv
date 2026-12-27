@@ -1,0 +1,130 @@
+base/.env.example,395,11,,0
+base/ADMIN_GUIDE.md,1454,8,,0
+base/CHANGELOG.md,834,10,,0
+base/DATABASE.md,1757,9,,0
+base/DEPLOYMENT.md,3727,11,,0
+base/INVENTORY_GUIDE.md,1228,6,,0
+base/MIGRATION_REPORT.md,1874,8,,0
+base/PRODUCT_MAPPING.csv,16634,38,,0
+base/PRODUCT_VERIFICATION.csv,1846,38,,0
+base/README.md,1857,19,,0
+base/SECURITY.md,1447,5,,0
+base/TEST_REPORT.md,4358,24,,0
+base/data/catalogue-reference.json,3582,140,,0
+base/data/excluded-assets.json,172,7,,0
+base/data/legacy-mapping.csv,4264,39,,0
+base/data/legacy-products.json,28385,1001,,0
+base/data/products.json,41026,1334,,0
+base/dist/404.html,1997,1,Halaman tidak ditemukan | ZENGAZ Indonesia,1
+base/dist/_headers,558,9,,1
+base/dist/about/index.html,2254,1,Tentang ZENGAZ | ZENGAZ Indonesia,0
+base/dist/admin/analytics/index.html,953,1,Admin | ZENGAZ Indonesia,1
+base/dist/admin/audit-logs/index.html,953,1,Admin | ZENGAZ Indonesia,1
+base/dist/admin/collections/index.html,953,1,Admin | ZENGAZ Indonesia,1
+base/dist/admin/index.html,953,1,Admin | ZENGAZ Indonesia,1
+base/dist/admin/inventory/index.html,953,1,Admin | ZENGAZ Indonesia,1
+base/dist/admin/media/index.html,953,1,Admin | ZENGAZ Indonesia,1
+base/dist/admin/partnerships/index.html,953,1,Admin | ZENGAZ Indonesia,1
+base/dist/admin/products/index.html,953,1,Admin | ZENGAZ Indonesia,1
+base/dist/admin/settings/index.html,953,1,Admin | ZENGAZ Indonesia,1
+base/dist/admin/stock-movements/index.html,953,1,Admin | ZENGAZ Indonesia,1
+base/dist/admin/stocktake/index.html,953,1,Admin | ZENGAZ Indonesia,1
+base/dist/admin/users/index.html,953,1,Admin | ZENGAZ Indonesia,1
+base/dist/assets/admin.css,4417,1,,0
+base/dist/assets/admin.js,21172,17,,0
+base/dist/assets/legacy.css,16296,10,,0
+base/dist/assets/legacy.js,3061,8,,0
+base/dist/assets/seed.json,31664,1,,0
+base/dist/assets/site.css,10903,4,,0
+base/dist/assets/site.js,3408,4,,0
+base/dist/collections/clic-by-zengaz/index.html,6474,18,CLIC by ZENGAZ | ZENGAZ Indonesia,0
+base/dist/collections/graphic/index.html,32254,18,Graphic | ZENGAZ Indonesia,0
+base/dist/collections/index.html,49142,18,Koleksi | ZENGAZ Indonesia,0
+base/dist/collections/metal-texture/index.html,12624,18,Metal &amp; Texture | ZENGAZ Indonesia,0
+base/dist/collections/shark/index.html,9823,18,Shark | ZENGAZ Indonesia,0
+base/dist/collections/slim/index.html,8625,18,Slim | ZENGAZ Indonesia,0
+base/dist/contact/index.html,2147,1,Kontak | ZENGAZ Indonesia,0
+base/dist/favicon.svg,4458,1,,0
+base/dist/index.html,51537,18,ZENGAZ Indonesia — #NeverBurnOut,0
+base/dist/partnership/index.html,3416,1,Kemitraan | ZENGAZ Indonesia,0
+base/dist/privacy/index.html,2456,1,Kebijakan privasi | ZENGAZ Indonesia,0
+base/dist/product/alien-signals/index.html,8579,1,Alien Signals | ZENGAZ Indonesia,0
+base/dist/product/black-geometry/index.html,8802,1,Black Geometry | ZENGAZ Indonesia,0
+base/dist/product/blue-alien/index.html,8549,1,Blue Alien | ZENGAZ Indonesia,0
+base/dist/product/blue-astronaut/index.html,8561,1,Blue Astronaut | ZENGAZ Indonesia,0
+base/dist/product/blue-cat/index.html,5482,1,Blue Cat | ZENGAZ Indonesia,0
+base/dist/product/blue-doodles/index.html,8555,1,Blue Doodles | ZENGAZ Indonesia,0
+base/dist/product/cherry-pop/index.html,8549,1,Cherry Pop | ZENGAZ Indonesia,0
+base/dist/product/city-sunset/index.html,8559,1,City Sunset | ZENGAZ Indonesia,0
+base/dist/product/color-maze/index.html,5488,1,Color Maze | ZENGAZ Indonesia,0
+base/dist/product/cosmic-friends/index.html,8589,1,Cosmic Friends | ZENGAZ Indonesia,0
+base/dist/product/cosmic-octopus/index.html,8589,1,Cosmic Octopus | ZENGAZ Indonesia,0
+base/dist/product/floral-pop/index.html,8549,1,Floral Pop | ZENGAZ Indonesia,0
+base/dist/product/green-astronaut/index.html,8564,1,Green Astronaut | ZENGAZ Indonesia,0
+base/dist/product/green-eyes/index.html,3593,1,Green Eyes | ZENGAZ Indonesia,0
+base/dist/product/ice-geometry/index.html,8796,1,Ice Geometry | ZENGAZ Indonesia,0
+base/dist/product/iridescent-geometry/index.html,8817,1,Iridescent Geometry | ZENGAZ Indonesia,0
+base/dist/product/midnight-portrait/index.html,8619,1,Midnight Portrait | ZENGAZ Indonesia,0
+base/dist/product/mountain-wave/index.html,8579,1,Mountain Wave | ZENGAZ Indonesia,0
+base/dist/product/neon-maze/index.html,5485,1,Neon Maze | ZENGAZ Indonesia,0
+base/dist/product/neon-symmetry/index.html,8558,1,Neon Symmetry | ZENGAZ Indonesia,0
+base/dist/product/neon-visor/index.html,8549,1,Neon Visor | ZENGAZ Indonesia,0
+base/dist/product/ocean-lime/index.html,8790,1,Ocean Lime | ZENGAZ Indonesia,0
+base/dist/product/orange-cats/index.html,8559,1,Orange Cats | ZENGAZ Indonesia,0
+base/dist/product/orange-pop/index.html,8549,1,Orange Pop | ZENGAZ Indonesia,0
+base/dist/product/pixel-arcade/index.html,8569,1,Pixel Arcade | ZENGAZ Indonesia,0
+base/dist/product/purple-street-art/index.html,8619,1,Purple Street Art | ZENGAZ Indonesia,0
+base/dist/product/red-alien/index.html,8539,1,Red Alien | ZENGAZ Indonesia,0
+base/dist/product/shark-black/index.html,6496,1,Shark Black | ZENGAZ Indonesia,0
+base/dist/product/shark-cyan/index.html,6493,1,Shark Cyan | ZENGAZ Indonesia,0
+base/dist/product/shark-red/index.html,6490,1,Shark Red | ZENGAZ Indonesia,0
+base/dist/product/shark-white/index.html,6496,1,Shark White | ZENGAZ Indonesia,0
+base/dist/product/silver-texture/index.html,8802,1,Silver Texture | ZENGAZ Indonesia,0
+base/dist/product/space-voyage/index.html,8569,1,Space Voyage | ZENGAZ Indonesia,0
+base/dist/product/sunny-landscape/index.html,8599,1,Sunny Landscape | ZENGAZ Indonesia,0
+base/dist/product/sunset-fade/index.html,8793,1,Sunset Fade | ZENGAZ Indonesia,0
+base/dist/product/tokyo-pop/index.html,8546,1,Tokyo Pop | ZENGAZ Indonesia,0
+base/dist/product/vinyl-silhouette/index.html,8609,1,Vinyl Silhouette | ZENGAZ Indonesia,0
+base/dist/robots.txt,71,3,,0
+base/dist/safety/index.html,2359,1,Keselamatan produk | ZENGAZ Indonesia,0
+base/dist/sitemap.xml,3052,1,,0
+base/dist/terms/index.html,2322,1,Ketentuan penggunaan | ZENGAZ Indonesia,0
+base/docs/LEGACY_AUDIT.md,2905,22,,0
+base/functions/[[path]].js,3828,6,,1
+base/package.json,275,14,,0
+base/previews/admin-preview.html,5018021,1,ZENGAZ V2 — admin preview,12
+base/previews/public-preview.html,5998169,1,ZENGAZ V2 — public preview,0
+base/public/_headers,558,9,,1
+base/public/assets/admin.css,4417,1,,0
+base/public/assets/admin.js,21172,17,,0
+base/public/assets/legacy.css,16296,10,,0
+base/public/assets/legacy.js,3061,8,,0
+base/public/assets/site.css,10903,4,,0
+base/public/assets/site.js,3408,4,,0
+base/public/favicon.svg,4458,1,,0
+base/scripts/build.mjs,1279,1,,1
+base/scripts/migrate.py,2133,19,,0
+base/scripts/preview.py,5405,43,ZENGAZ V2 — '+mode+' preview,0
+base/scripts/serve.mjs,926,1,,0
+base/src/admin.html,953,1,Admin | ZENGAZ Indonesia,1
+base/src/legacy-template.mjs,7878,1,ZENGAZ Indonesia — #NeverBurnOut,0
+base/src/legacy.mjs,3559,11,ZENGAZ Indonesia — #NeverBurnOut,0
+base/src/render.mjs,13233,24,${esc(title)} | ZENGAZ Indonesia,2
+base/supabase/migrations/001_schema.sql,16621,59,,0
+base/supabase/seed.sql,38190,113,,0
+base/tests/browser-results.json,1434,110,,0
+base/tests/browser.py,4002,15,,0
+base/tests/catalogue.test.mjs,1825,2,,0
+base/tests/preview_browser.py,4017,17,,0
+base/tests/v21-browser-results.json,1265,98,,0
+base/tests/v21_browser.py,3007,13,,0
+deploy/README.md,2905,22,,0
+deploy/assets/css/style.css,15476,7,,0
+deploy/assets/js/app.js,7601,16,,0
+deploy/data/catalogue-reference.json,3582,140,,0
+deploy/data/product-mapping.csv,4264,39,,0
+deploy/data/products.json,28385,1001,,0
+deploy/favicon.svg,4458,1,,0
+deploy/index.html,8147,18,ZENGAZ Indonesia — #NeverBurnOut,0
+deploy/robots.txt,62,3,,0
+deploy/sitemap.xml,149,2,,0
