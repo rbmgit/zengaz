@@ -1,0 +1,38 @@
+sku,name_before,name_after,price_before,price_after,sku_unchanged,name_unchanged,price_unchanged,images_unchanged,collection_before,collection_after,discrepancy_count,audit_status
+ZG-0001,Green Astronaut,Green Astronaut,195000,195000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0002,Neon Symmetry,Neon Symmetry,195000,195000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0003,Blue Astronaut,Blue Astronaut,195000,195000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0004,Blue Doodles,Blue Doodles,185000,185000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0005,Tokyo Pop,Tokyo Pop,185000,185000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0006,Floral Pop,Floral Pop,185000,185000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0007,Vinyl Silhouette,Vinyl Silhouette,195000,195000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0008,Cosmic Octopus,Cosmic Octopus,195000,195000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0009,Midnight Portrait,Midnight Portrait,195000,195000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0010,Sunny Landscape,Sunny Landscape,185000,185000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0011,Blue Alien,Blue Alien,195000,195000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0012,Orange Pop,Orange Pop,185000,185000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0013,Cosmic Friends,Cosmic Friends,195000,195000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0014,Neon Visor,Neon Visor,205000,205000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0015,Pixel Arcade,Pixel Arcade,195000,195000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0016,Space Voyage,Space Voyage,195000,195000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0017,Alien Signals,Alien Signals,195000,195000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0018,Shark Cyan,Shark Cyan,185000,185000,true,true,true,true,Shark,Shark,0,PASS
+ZG-0019,Shark Red,Shark Red,185000,185000,true,true,true,true,Shark,Shark,0,PASS
+ZG-0020,Orange Cats,Orange Cats,185000,185000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0021,Shark Black,Shark Black,185000,185000,true,true,true,true,Shark,Shark,0,PASS
+ZG-0022,Shark White,Shark White,185000,185000,true,true,true,true,Shark,Shark,0,PASS
+ZG-0023,Mountain Wave,Mountain Wave,185000,185000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0024,City Sunset,City Sunset,195000,195000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0025,Black Geometry,Black Geometry,225000,225000,true,true,true,true,Metal & Texture,Metal & Texture,0,PASS
+ZG-0026,Ice Geometry,Ice Geometry,225000,225000,true,true,true,true,Metal & Texture,Metal & Texture,0,PASS
+ZG-0027,Red Alien,Red Alien,205000,205000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0028,Blue Cat,Blue Cat,175000,175000,true,true,true,true,Slim,Slim,0,PASS
+ZG-0029,Neon Maze,Neon Maze,175000,175000,true,true,true,true,Slim,Slim,0,PASS
+ZG-0030,Color Maze,Color Maze,175000,175000,true,true,true,true,Slim,Slim,0,PASS
+ZG-0031,Cherry Pop,Cherry Pop,185000,185000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0032,Purple Street Art,Purple Street Art,205000,205000,true,true,true,true,Graphic,Graphic,0,PASS
+ZG-0033,Iridescent Geometry,Iridescent Geometry,225000,225000,true,true,true,true,Metal & Texture,Metal & Texture,0,PASS
+ZG-0034,Ocean Lime,Ocean Lime,215000,215000,true,true,true,true,Metal & Texture,Metal & Texture,0,PASS
+ZG-0035,Silver Texture,Silver Texture,225000,225000,true,true,true,true,Metal & Texture,Metal & Texture,0,PASS
+ZG-0036,Sunset Fade,Sunset Fade,215000,215000,true,true,true,true,Metal & Texture,Metal & Texture,0,PASS
+CL-0037,Green Eyes,Green Eyes,175000,175000,true,true,true,true,CLIC by ZENGAZ,CLIC by ZENGAZ,0,PASS

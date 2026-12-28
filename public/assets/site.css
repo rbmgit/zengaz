@@ -327,11 +327,13 @@ h2 span {
   transform: translate(-50%, -50%);
 }
 .names {
-  display: flex;
-  align-items: baseline;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   justify-content: space-between;
+  min-height: 2.5em;
   margin-top: 14px;
-  gap: 6px;
+  gap: 6px 12px;
 }
 .productName {
   font-size: 18px;
@@ -343,6 +345,10 @@ h2 span {
   font-weight: 560;
 }
 .tile small {
+  display: block;
+  min-height: 18px;
+  margin-top: 6px;
+  width: auto;
   font-size: 13px;
   color: var(--muted);
 }
@@ -639,9 +645,6 @@ body:has(dialog[open]) {
   .names span {
     display: block;
     margin-top: 4px;
-  }
-  .tile small {
-    display: none;
   }
 }
 @media (max-width: 900px) {
@@ -1277,8 +1280,9 @@ h2.productName {
 }
 .tile > small {
   display: block;
-  margin-top: -11px;
-  width: 52%;
+  min-height: 18px;
+  margin-top: 6px;
+  width: auto;
   overflow-wrap: anywhere;
 }
 .switch {
@@ -1636,9 +1640,7 @@ details p {
 @media (max-width: 1150px) {
   .names {
     display: block;
-  }
-  .tile > small {
-    display: none;
+    min-height: 63px;
   }
   .names span {
     margin-top: 5px;

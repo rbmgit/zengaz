@@ -127,6 +127,110 @@ Pilih Minta penawaran grosir di halaman produk. Kembali ke koleksi untuk menamba
 
 Saat menerima penawaran, periksa jumlah minimum per desain, harga satuan, potongan, masa berlaku dan biaya yang termasuk. Minta konfirmasi tertulis tentang rute pengiriman sebelum menyepakati pesanan. Jangan mengirim data kartu atau kode pembayaran melalui pesan.`,
   },
+  {
+    slug: "sejarah-zengaz",
+    title: "Sejarah ZENGAZ: membaca rekam jejak yang tersedia",
+    description:
+      "Pisahkan catatan merek publik, pernyataan resmi global dan informasi yang belum terverifikasi sebelum menulis sejarah ZENGAZ.",
+    links: ["/about/", "/panduan/"],
+    source: "https://furm.com/trademarks/zengaz-86289636",
+    body: `Riwayat ZENGAZ yang dapat diverifikasi publik perlu dibaca sebagai rekam jejak sumber, bukan sebagai cerita pendiri yang belum dikonfirmasi. Catatan merek publik untuk ZENGAZ dengan serial 86289636 menunjukkan pengajuan pada 22 Mei 2014 dan pendaftaran pada 22 September 2015. Catatan tersebut juga menampilkan riwayat entitas yang terkait dengan dokumen merek.
+
+Sumber publik yang tersedia belum memberi dasar yang cukup untuk menyimpulkan nama pendiri, lokasi pendirian, negara manufaktur, atau struktur perusahaan di Indonesia. Situs regional ZENGAZ dan situs global dapat digunakan untuk membaca katalog dan bahasa merek, tetapi klaim sejarah tetap harus diberi atribusi, tanggal, dan cakupan geografis.
+
+Karena itu, halaman ini membedakan tiga lapisan: fakta dokumen merek, pernyataan resmi dari situs global, dan informasi yang masih menunggu sumber primer. Jangan mengubah informasi yang belum terverifikasi menjadi klaim korporat atau lokal.`,
+  },
+  {
+    slug: "zengaz-worldwide",
+    title: "ZENGAZ Worldwide dan jejak internasional",
+    description:
+      "Memahami pernyataan jangkauan global ZENGAZ tanpa mengubah materi pemasaran menjadi klaim distribusi Indonesia.",
+    links: ["/about/", "/contact/"],
+    source: "https://zengaz.com/",
+    body: `Situs global ZENGAZ memuat pernyataan mengenai aktivitas internasional, jumlah desain, kolaborasi dan jangkauan geografis. Angka seperti lebih dari 70 negara, enam benua, lebih dari 1.000 desain dan lebih dari 100 kolaborasi harus dibaca sebagai pernyataan resmi merek global pada sumber dan waktu yang dirujuk.
+
+Pernyataan global tidak otomatis membuktikan ketersediaan produk di Indonesia, status distributor, cakupan garansi, stok, atau hak eksklusif penjualan lokal. Untuk pertanyaan tersebut, gunakan informasi yang diterbitkan oleh ZENGAZ Indonesia dan konfirmasi melalui kanal kontak yang tersedia.
+
+Halaman ini memakai istilah ZENGAZ Worldwide untuk membedakan referensi global dari katalog komersial Indonesia. Produk global yang belum dipetakan secara resmi tetap berada di bagian referensi, bukan di keranjang atau inventori lokal.`,
+  },
+  {
+    slug: "filosofi-desain",
+    title: "Filosofi desain ZENGAZ: motif sebagai identitas",
+    description:
+      "Panduan membaca desain ZENGAZ melalui komposisi, sambungan tutup dan bahasa visual yang terlihat pada katalog.",
+    links: ["/collections/", "/lookbook/"],
+    source: "https://zengaz.com/pages/range",
+    body: `Situs global ZENGAZ menempatkan desain dan pilihan koleksi sebagai bagian penting dari identitas produknya. Di katalog Indonesia, pendekatan tersebut paling mudah dibaca melalui dua foto: satu saat tutup tertutup dan satu saat tutup terbuka.
+
+Perhatikan garis sambungan, arah pola, kontras warna dan elemen yang berpindah ke tutup. Pada Graphic, ilustrasi dapat dibaca sebagai satu bidang. Pada Shark, sambungan tutup membantu membentuk kesan rahang. Pengamatan ini menjelaskan tampilan desain tanpa mengklaim bahan, proses cetak, atau spesifikasi teknis yang tidak tercantum.
+
+Gunakan nama, SKU, koleksi dan pasangan foto secara bersamaan ketika menyimpan atau membagikan sebuah desain. Motif adalah penanda visual; identitas model tetap membutuhkan rujukan resmi.`,
+  },
+  {
+    slug: "inovasi-teknologi",
+    title: "Inovasi dan teknologi: apa yang boleh disimpulkan",
+    description:
+      "Membedakan keluarga produk global dan atribut yang benar-benar terverifikasi dari data komersial Indonesia.",
+    links: ["/collections/", "/safety/"],
+    source: "https://zengaz.com/pages/range",
+    body: `Halaman range resmi ZENGAZ mengelompokkan produk global ke dalam keluarga seperti Jet Lighters, Jet Torches dan gas refill. Pengelompokan tersebut berguna sebagai referensi, tetapi tidak boleh dipakai untuk menebak model setiap produk Indonesia.
+
+Atribut seperti dapat diisi ulang, jenis api atau konstruksi hanya boleh ditulis pada halaman produk bila sumber resmi untuk model tersebut menyatakannya secara jelas. Tiga puluh tujuh produk lokal dipertahankan dengan nama, harga, foto dan status verifikasi yang ada. Kandidat model tidak diperlakukan sebagai model resmi.
+
+Untuk penggunaan sehari-hari, ikuti petunjuk pada kemasan dan halaman keselamatan. Jangan membongkar, memodifikasi, mengisi ulang, atau menyimpulkan kemampuan produk hanya dari bentuk foto.`,
+  },
+  {
+    slug: "koleksi-desain",
+    title: "Koleksi desain ZENGAZ Indonesia",
+    description:
+      "Kenali lima kelompok katalog Indonesia dan gunakan foto berpasangan untuk membandingkan motif secara akurat.",
+    links: ["/collections/", "/panduan/membaca-motif/"],
+    source: "https://zengaz.id/collections/",
+    body: `Katalog ZENGAZ Indonesia saat ini mengelompokkan desain ke dalam Graphic, Shark, Slim, Metal & Texture dan CLIC by ZENGAZ. Kelompok tersebut adalah taksonomi katalog Indonesia yang membantu pencarian dan perbandingan; kelompok ini tidak otomatis sama dengan keluarga produk global.
+
+Graphic menampilkan ilustrasi, potret dan pola. Shark menonjolkan empat variasi motif hiu. Slim berisi desain pada bidang yang lebih sempit. Metal & Texture memperlihatkan permukaan bertekstur atau perubahan warna. CLIC by ZENGAZ dipisahkan sebagai satu kelompok lokal karena identitas desainnya tercatat demikian di katalog.
+
+Gunakan halaman koleksi untuk memeriksa nama, SKU, harga ritel yang disetujui dan foto. Ketersediaan online atau detail model tidak boleh diasumsikan dari nama koleksi saja.`,
+  },
+  {
+    slug: "identifikasi-model",
+    title: "Cara mengidentifikasi model ZENGAZ",
+    description:
+      "Langkah praktis mencocokkan SKU, foto, koleksi dan rujukan resmi tanpa memaksakan padanan model yang belum dikonfirmasi.",
+    links: ["/collections/", "/contact/"],
+    source: "https://zengaz.id/collections/",
+    body: `Mulai dari SKU yang tampil di halaman produk dan cocokkan dengan kode pada kemasan. Setelah itu, bandingkan kedua foto: bentuk badan, posisi sambungan tutup, warna, motif dan detail pada bagian atas. Nama desain dan koleksi membantu pencarian, tetapi bukan pengganti kode.
+
+Jika model resmi tercatat dan status verifikasinya sudah jelas, gunakan model tersebut. Jika data hanya menyebut kandidat, pertahankan sebagai kandidat. Kemiripan visual dengan halaman global tidak cukup untuk mengubah identitas, spesifikasi, harga atau ketersediaan produk Indonesia.
+
+Saat menghubungi ZENGAZ Indonesia, kirim nama desain, SKU, koleksi dan foto yang relevan. Jangan mengirim data kartu, kode pembayaran atau dokumen identitas melalui pesan katalog.`,
+  },
+  {
+    slug: "kolaborasi-internasional",
+    title: "Kolaborasi internasional dan standar pembuktian",
+    description:
+      "Cara membaca referensi kolaborasi ZENGAZ secara hati-hati tanpa menyimpulkan eksklusivitas atau hubungan dagang lokal.",
+    links: ["/about/", "/partnership/"],
+    source: "https://zengaz.com/pages/wholesale",
+    body: `Situs global ZENGAZ menyediakan rujukan koleksi dan kanal wholesale untuk konteks internasional. Nama kolaborator, lisensi, periode kampanye dan wilayah penjualan harus dikonfirmasi dari halaman resmi yang menyebutkannya secara langsung.
+
+Sebuah logo, gambar produk atau penyebutan di katalog tidak dengan sendirinya membuktikan eksklusivitas, distributor resmi di Indonesia, hak penggunaan merek, atau keberlanjutan kerja sama. Karena itu, halaman Indonesia hanya menyebut kolaborasi ketika sumber primer, tanggal dan cakupan geografisnya dapat ditunjukkan.
+
+Untuk calon mitra toko, fokuskan permintaan pada SKU, jumlah, tujuan pengiriman dan ketentuan penawaran. Jangan menjanjikan hak eksklusif atau ketersediaan produk global sebelum ada konfirmasi tertulis.`,
+  },
+  {
+    slug: "sustainability-zengaz",
+    title: "Sustainability ZENGAZ: klaim dan batas bukti",
+    description:
+      "Membedakan atribut produk yang dapat mengurangi pemakaian sekali pakai dari klaim sustainability yang memerlukan bukti program.",
+    links: ["/safety/", "/contact/"],
+    source: "https://zengaz.eu/",
+    body: `Atribut seperti dapat diisi ulang hanya boleh diterapkan pada model yang menyatakannya secara resmi. Secara prinsip, produk yang dapat diisi ulang dapat mengurangi kebutuhan membuang unit sekali pakai, tetapi hubungan tersebut bukan sertifikasi lingkungan dan bukan bukti program sustainability perusahaan.
+
+Sumber publik yang dibuka untuk proyek ini belum cukup untuk menerbitkan klaim tentang target emisi, material daur ulang, sertifikasi, program penanaman pohon, atau dampak terukur ZENGAZ Indonesia. Jika sumber baru tersedia, catat URL, tanggal, pemilik klaim dan wilayah program sebelum memasukkannya ke halaman publik.
+
+Di sisi pengguna, simpan produk dengan aman, ikuti petunjuk model dan jangan mengisi ulang produk yang tidak dinyatakan dapat diisi ulang. Keselamatan penggunaan tetap lebih penting daripada asumsi ramah lingkungan.`,
+  },
 ];
 export function article(a) {
   return (

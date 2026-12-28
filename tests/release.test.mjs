@@ -60,8 +60,8 @@ test("all canonical routes, JSON-LD, unique metadata, local assets and internal 
     links.size,
     "distinct local destinations",
   );
-  assert.equal(titles.size, 56);
-  assert.equal(descriptions.size, 56);
+  assert.equal(titles.size, paths.length);
+  assert.equal(descriptions.size, paths.length);
   assert.ok(!sitemap(ps).includes("/admin/"));
   for (let f of fs
     .readdirSync("dist/admin", { recursive: true })
