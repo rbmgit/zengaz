@@ -22,3 +22,10 @@ test("SEO editor persists keyword mapping fields", () => {
 test("generated admin route includes Search Console", () => {
   assert.match(build, /["']gsc["']/);
 });
+
+test("admin labels trade contacts and catalogue coverage truthfully", () => {
+  assert.match(admin, /customers:\s*["']Kontak trade["']/);
+  assert.match(admin, /Belum ada model customer/);
+  assert.match(admin, /analytics:\s*["']Kualitas katalog["']/);
+  assert.match(admin, /Bukan business analytics/);
+});

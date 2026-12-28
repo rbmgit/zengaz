@@ -19,13 +19,16 @@ Worker: `zengaz`
 4. Added SEO page-record fields for `primary_keyword`, `keyword_cluster`, and `search_intent`, with the primary keyword visible in the SEO workspace table.
 5. Added `docs/SEO_GSC_OWNER_SETUP.md` with exact owner actions and evidence requirements.
 6. Added `docs/SEO_PRIORITY_MAP_V44.csv` for the six requested commercial priorities without fabricated volume, difficulty or rank values.
+7. Fail-closed production and sandbox trade flags when `PRIVACY_APPROVED` is false; this closes the previously identified latent payment/RFQ flag gap.
+8. Renamed unsupported admin views to **Kontak trade** and **Kualitas katalog**, with explicit notices that no deduplicated customer model or business analytics data exists.
+9. Replaced clipped support-page meta descriptions with word-safe, punctuation-terminated excerpts and removed UI arrows from metadata.
 
 ## Verification
 
 | Check | Result |
 |---|---|
-| `node --test tests/admin-v44.test.mjs` | PASS — 3/3 |
-| `npm test` | PASS — 33/33 |
+| `node --test tests/admin-v44.test.mjs` | PASS — 4/4 |
+| `npm test` | PASS — 36/36 |
 | `npm run build` | PASS — 64 public routes + admin |
 | `npm run check:edge` | PASS — Worker compiled |
 | `node --check public/assets/admin.js` | PASS |
@@ -71,7 +74,7 @@ Therefore the keyword master is a planning dataset, not ranking evidence. No sea
 | Commerce/order lifecycle | PARTIAL | Code paths and fail-closed gates are present; production payment/shipping E2E is intentionally not run. |
 | Live payments | BLOCKED | `PAYMENT_MODE=off`; merchant approval, product eligibility, stock accuracy and owner authorization are absent. |
 | GitHub source synchronization | BLOCKED | Local `main` is one commit ahead of remote `ca24166`; `GIT_TERMINAL_PROMPT=0 git push origin main` timed out after 300 seconds and the remote ref remained `ca24166`. No force-push or fabricated push claim. |
-| Cloudflare production deploy | PASS | Wrangler deployed `zengaz`; latest Worker version `d91460bc-8a90-4e34-aa7e-1038c63b4955`. Browser verification confirmed the live CSS scopes catalogue spacing to `.grid`, preserves the editorial gap, keeps image → collection → name → price order, and renders 37 mobile cards without overflow. |
+| Cloudflare production deploy | PASS | Wrangler deployed `zengaz`; latest Worker version `dded6186-fb68-4e19-aa1c-2abfd9b5b874`. Browser verification confirmed the live metadata cleanup, truthful admin labels, 64 sitemap URLs, robots policy, catalogue spacing, and commerce-off product controls. |
 
 ## Explicit non-claims
 

@@ -223,6 +223,43 @@ test("Live commerce requires every release gate, distinct host and live lanes", 
   ])
     assert.equal(flags({ ...live, [key]: "" }, url).retail, false);
 });
+test("Privacy approval fail-closes every production trade flag", () => {
+  const live = {
+    ...env,
+    PAYMENT_MODE: "production",
+    MIDTRANS_PRODUCTION_KEY: "Mid-server-fixture",
+    MERCHANT_APPROVED: "true",
+    CATEGORY_APPROVED: "true",
+    SHIPPING_APPROVED: "true",
+    LEGAL_APPROVED: "true",
+    OWNER_LIVE_APPROVAL: "true",
+    SHIPPING_LANES: env.SHIPPING_LANES.replace("sandbox", "production"),
+    PRIVACY_APPROVED: "false",
+  };
+  const result = flags(live, new URL("https://zengaz.id/"));
+  assert.equal(result.live, false);
+  assert.equal(result.payments, false);
+  assert.equal(result.retail, false);
+  assert.equal(result.rfq, false);
+});
+test("support-page descriptions do not end mid-sentence", async () => {
+  const { render } = await import("../src/render.mjs");
+  const ps = JSON.parse(fs.readFileSync("data/products.json"));
+  for (const path of [
+    "/about/",
+    "/partnership/",
+    "/contact/",
+    "/safety/",
+    "/faq/",
+    "/privacy/",
+    "/terms/",
+  ]) {
+    const html = render(path, ps);
+    const description = html.match(/name="description" content="([^"]+)"/)[1];
+    assert.match(description, /[.!?…]$/, `${path} description is clipped`);
+    assert.doesNotMatch(description, /[↗→]/, `${path} description contains a UI icon`);
+  }
+});
 test("Only active freight rules for every SKU, location and permitted quantity qualify", () => {
   const b = {
     ticket: id,

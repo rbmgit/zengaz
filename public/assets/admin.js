@@ -17,7 +17,7 @@ const pages = {
   quotes: "Penawaran",
   orders: "Pesanan",
   payments: "Pembayaran",
-  customers: "Pelanggan",
+  customers: "Kontak trade",
   editorial: "Redaksi",
   seo: "SEO",
   gsc: "Search Console",
@@ -29,7 +29,7 @@ const pages = {
   stocktake: "Stok opname",
   media: "Media",
   partnerships: "Kemitraan",
-  analytics: "Analitik",
+  analytics: "Kualitas katalog",
   users: "Pengguna",
   settings: "Pengaturan",
   "audit-logs": "Audit log",
@@ -1249,11 +1249,12 @@ function analytics() {
     ];
   });
   content.innerHTML = panel(
-    "Cakupan katalog",
+    "Kualitas katalog",
     table(
       ["Koleksi", "Total", "Terbit", "Harga disetujui", "Dua foto atau lebih"],
       rows,
-    ) + "<p>Data pengunjung dan penjualan tidak terhubung.</p>",
+    ) +
+      '<p class="muted">Bukan business analytics. Data pengunjung, penjualan, revenue dan conversion tidak terhubung.</p>',
   );
 }
 function searchConsole() {
@@ -1478,6 +1479,11 @@ async function workspace() {
     );
     content.innerHTML = panel(
       pages[key],
+      (key === "customers"
+        ? '<p class="muted">Belum ada model customer terpisah. Data di bawah adalah kontak trade dari quote/order dan bukan daftar customer deduplicated.</p>'
+        : key === "payments"
+          ? '<p class="muted">Belum ada payment ledger terpisah. Data di bawah berasal dari trade/order; payment tetap disabled di production.</p>'
+          : "") +
       (key === "orders"
         ? '<button id="sweep">Periksa kedaluwarsa</button>'
         : "") +

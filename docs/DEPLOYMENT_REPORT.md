@@ -1,6 +1,6 @@
 # Deployment Report
 
-**Release:** ZENGAZ Indonesia V4.3.1 — Premium Catalogue Layout Correction
+**Release:** ZENGAZ Indonesia V4.4 — Production audit hardening
 **Prepared:** 2026-12-28
 **Worker:** `zengaz`
 **Config:** `wrangler.workers.jsonc`
@@ -35,7 +35,7 @@
 
 ## Deployment status
 
-Deployed successfully on 2026-12-28. New Worker version: `6cd93fa2-67f7-49fd-9eb9-2944712279c2`.
+Deployed successfully on 2026-12-28. New Worker version: `dded6186-fb68-4e19-aa1c-2abfd9b5b874`.
 
 - Worker preview: `https://zengaz.ninjagrain.workers.dev/`
 - Existing Worker name preserved: `zengaz`.
@@ -57,6 +57,9 @@ Deployed successfully on 2026-12-28. New Worker version: `6cd93fa2-67f7-49fd-9eb
 - Production quick view: verified opens the existing `#quick` dialog.
 - Secret names preserved; values were not exposed.
 - Commerce gates preserved: `PAYMENT_MODE=off`, `B2B_ENABLED=false`, `RFQ_ENABLED=false`.
+- `PRIVACY_APPROVED=false` now fail-closes production and sandbox trade flags even if other payment credentials are present.
+- Support-page descriptions end at a word-safe boundary, include terminal punctuation, and omit UI arrow glyphs.
+- Admin navigation labels unsupported customer/analytics functionality as `Kontak trade` and `Kualitas katalog` rather than implying unavailable models or metrics.
 
 ## Evidence
 

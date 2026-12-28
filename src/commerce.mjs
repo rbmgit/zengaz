@@ -13,8 +13,10 @@ export function flags(env, url) {
     env.PRIVACY_APPROVED === "true"
   );
   const methods = enabled(env);
-  const production = live(env) && url.origin === "https://zengaz.id";
+  const production =
+    permitted && live(env) && url.origin === "https://zengaz.id";
   const sandbox =
+    permitted &&
     url.hostname === env.TEST_HOST &&
     !["zengaz.id", "www.zengaz.id"].includes(url.hostname) &&
     env.INDEX_PUBLIC !== "true" &&
@@ -23,8 +25,6 @@ export function flags(env, url) {
     !!env.MIDTRANS_SANDBOX_KEY?.startsWith("SB-Mid-server-");
   const payments = !!(
     (production || sandbox) &&
-    env.SUPABASE_URL &&
-    env.SUPABASE_SERVICE_ROLE_KEY &&
     env.TRADE_ACTOR
   );
   return {

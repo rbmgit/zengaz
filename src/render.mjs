@@ -72,6 +72,16 @@ export function layout(title, body, path = "/", o = {}) {
 const groups = (ps) => [...new Set(ps.map((p) => p.collection))];
 const groupPath = (c) => "/collections/" + slug(c) + "/",
   prod = (p) => "/product/" + p.slug + "/";
+const excerpt = (html, max = 155) => {
+  const text = html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/[↗→]/g, "")
+    .trim();
+  if (text.length < max)
+    return /[.!?]$/.test(text) ? text : text + ".";
+  return text.slice(0, max - 1).replace(/\s+\S*$/, "").trim() + "…";
+};
 const visible = (ps) =>
   ps.filter((p) => p.status === "published" && p.images?.length).map(display);
 function detail(p, ps) {
@@ -295,11 +305,7 @@ function page(path, all) {
     [title, body] = [p[0], textPage(p[0], p[1])];
   }
   return layout(title, body, path + "/", {
-    desc: body
-      .replace(/<[^>]+>/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 152),
+    desc: excerpt(body),
   });
 }
 export const routes = (ps) => [
