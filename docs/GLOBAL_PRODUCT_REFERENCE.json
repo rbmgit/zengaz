@@ -1,200 +1,354 @@
 {
   "retrieved_at": "2026-12-28",
-  "source_policy": "Only family names and identifiers directly visible in official range references are included; no local commercial fields are assigned.",
+  "source_policy": "Only family names, identifiers and display/refill names directly visible in the official range reference are included; no local commercial fields are assigned.",
   "records": [
     {
-      "global_model_identifier": "FAMILY-JET-LIGHTERS",
-      "official_product_name": "Jet Lighters",
+      "global_model_identifier": "ZL-1",
+      "official_product_name": "ZL-1",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
-        "official range family listing"
+        "official range listing"
       ],
       "official_reference_url": "https://zengaz.com/pages/range",
       "reference_image_url": null,
-      "verification_status": "verified_official_family",
+      "verification_status": "verified_official_range_listing",
       "indonesian_catalogue_mapping": null,
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "FAMILY-JET-TORCHES",
-      "official_product_name": "Jet Torches",
+      "global_model_identifier": "ZL-2",
+      "official_product_name": "ZL-2",
+      "product_family": "Jet Lighters",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZL-3",
+      "official_product_name": "ZL-3",
+      "product_family": "Jet Lighters",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZL-5",
+      "official_product_name": "ZL-5",
+      "product_family": "Jet Lighters",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZL-7",
+      "official_product_name": "ZL-7",
+      "product_family": "Jet Lighters",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZL-9",
+      "official_product_name": "ZL-9",
+      "product_family": "Jet Lighters",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZL-12",
+      "official_product_name": "ZL-12",
+      "product_family": "Jet Lighters",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZL-13",
+      "official_product_name": "ZL-13",
+      "product_family": "Jet Lighters",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZL-15",
+      "official_product_name": "ZL-15",
+      "product_family": "Jet Lighters",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZL-17",
+      "official_product_name": "ZL-17",
+      "product_family": "Jet Lighters",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZL-19",
+      "official_product_name": "ZL-19",
+      "product_family": "Jet Lighters",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZL-30",
+      "official_product_name": "ZL-30",
+      "product_family": "Jet Lighters",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZL-33",
+      "official_product_name": "ZL-33",
+      "product_family": "Jet Lighters",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZT-1",
+      "official_product_name": "ZT-1",
       "product_family": "Jet Torches",
       "collection": null,
       "verified_attributes": [
-        "official range family listing"
+        "official range listing"
       ],
       "official_reference_url": "https://zengaz.com/pages/range",
       "reference_image_url": null,
-      "verification_status": "verified_official_family",
+      "verification_status": "verified_official_range_listing",
       "indonesian_catalogue_mapping": null,
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "FAMILY-GAS-REFILLS",
-      "official_product_name": "Gas Refills",
+      "global_model_identifier": "ZT-2",
+      "official_product_name": "ZT-2",
+      "product_family": "Jet Torches",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZT-3",
+      "official_product_name": "ZT-3",
+      "product_family": "Jet Torches",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "ZT-4",
+      "official_product_name": "ZT-4",
+      "product_family": "Jet Torches",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "90ml",
+      "official_product_name": "90ml",
       "product_family": "Gas Refills",
       "collection": null,
       "verified_attributes": [
-        "official range family listing"
+        "official range listing"
       ],
       "official_reference_url": "https://zengaz.com/pages/range",
       "reference_image_url": null,
-      "verification_status": "verified_official_family",
+      "verification_status": "verified_official_range_listing",
       "indonesian_catalogue_mapping": null,
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "FAMILY-DISPLAYS",
-      "official_product_name": "Displays",
+      "global_model_identifier": "300ml",
+      "official_product_name": "300ml",
+      "product_family": "Gas Refills",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "400ml",
+      "official_product_name": "400ml",
+      "product_family": "Gas Refills",
+      "collection": null,
+      "verified_attributes": [
+        "official range listing"
+      ],
+      "official_reference_url": "https://zengaz.com/pages/range",
+      "reference_image_url": null,
+      "verification_status": "verified_official_range_listing",
+      "indonesian_catalogue_mapping": null,
+      "last_verification_date": "2026-12-28"
+    },
+    {
+      "global_model_identifier": "3 Tier Display",
+      "official_product_name": "3 Tier Display",
       "product_family": "Displays",
       "collection": null,
       "verified_attributes": [
-        "official range family listing"
+        "official range listing"
       ],
       "official_reference_url": "https://zengaz.com/pages/range",
       "reference_image_url": null,
-      "verification_status": "verified_official_family",
+      "verification_status": "verified_official_range_listing",
       "indonesian_catalogue_mapping": null,
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "ZL16",
-      "official_product_name": "ZL16",
-      "product_family": "Jet Lighters",
+      "global_model_identifier": "5 Tier Display",
+      "official_product_name": "5 Tier Display",
+      "product_family": "Displays",
       "collection": null,
       "verified_attributes": [
-        "identifier visible in official range listing; expanded product name not assumed"
+        "official range listing"
       ],
       "official_reference_url": "https://zengaz.com/pages/range",
       "reference_image_url": null,
-      "verification_status": "verified_official_identifier",
+      "verification_status": "verified_official_range_listing",
       "indonesian_catalogue_mapping": null,
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "ZL12",
-      "official_product_name": "ZL12",
-      "product_family": "Jet Lighters",
+      "global_model_identifier": "6 Tier Display",
+      "official_product_name": "6 Tier Display",
+      "product_family": "Displays",
       "collection": null,
       "verified_attributes": [
-        "identifier visible in official range listing; expanded product name not assumed"
+        "official range listing"
       ],
       "official_reference_url": "https://zengaz.com/pages/range",
       "reference_image_url": null,
-      "verification_status": "verified_official_identifier",
+      "verification_status": "verified_official_range_listing",
       "indonesian_catalogue_mapping": null,
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "ZL9",
-      "official_product_name": "ZL9",
-      "product_family": "Jet Lighters",
+      "global_model_identifier": "7 Tier Display",
+      "official_product_name": "7 Tier Display",
+      "product_family": "Displays",
       "collection": null,
       "verified_attributes": [
-        "identifier visible in official range listing; expanded product name not assumed"
+        "official range listing"
       ],
       "official_reference_url": "https://zengaz.com/pages/range",
       "reference_image_url": null,
-      "verification_status": "verified_official_identifier",
+      "verification_status": "verified_official_range_listing",
       "indonesian_catalogue_mapping": null,
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "ZL8",
-      "official_product_name": "ZL8",
-      "product_family": "Jet Lighters",
+      "global_model_identifier": "8 Tier Display",
+      "official_product_name": "8 Tier Display",
+      "product_family": "Displays",
       "collection": null,
       "verified_attributes": [
-        "identifier visible in official range listing; expanded product name not assumed"
+        "official range listing"
       ],
       "official_reference_url": "https://zengaz.com/pages/range",
       "reference_image_url": null,
-      "verification_status": "verified_official_identifier",
-      "indonesian_catalogue_mapping": null,
-      "last_verification_date": "2026-12-28"
-    },
-    {
-      "global_model_identifier": "ZL7",
-      "official_product_name": "ZL7",
-      "product_family": "Jet Lighters",
-      "collection": null,
-      "verified_attributes": [
-        "identifier visible in official range listing; expanded product name not assumed"
-      ],
-      "official_reference_url": "https://zengaz.com/pages/range",
-      "reference_image_url": null,
-      "verification_status": "verified_official_identifier",
-      "indonesian_catalogue_mapping": null,
-      "last_verification_date": "2026-12-28"
-    },
-    {
-      "global_model_identifier": "ZL6",
-      "official_product_name": "ZL6",
-      "product_family": "Jet Lighters",
-      "collection": null,
-      "verified_attributes": [
-        "identifier visible in official range listing; expanded product name not assumed"
-      ],
-      "official_reference_url": "https://zengaz.com/pages/range",
-      "reference_image_url": null,
-      "verification_status": "verified_official_identifier",
-      "indonesian_catalogue_mapping": null,
-      "last_verification_date": "2026-12-28"
-    },
-    {
-      "global_model_identifier": "ZL5",
-      "official_product_name": "ZL5",
-      "product_family": "Jet Lighters",
-      "collection": null,
-      "verified_attributes": [
-        "identifier visible in official range listing; expanded product name not assumed"
-      ],
-      "official_reference_url": "https://zengaz.com/pages/range",
-      "reference_image_url": null,
-      "verification_status": "verified_official_identifier",
-      "indonesian_catalogue_mapping": null,
-      "last_verification_date": "2026-12-28"
-    },
-    {
-      "global_model_identifier": "ZL3",
-      "official_product_name": "ZL3",
-      "product_family": "Jet Lighters",
-      "collection": null,
-      "verified_attributes": [
-        "identifier visible in official range listing; expanded product name not assumed"
-      ],
-      "official_reference_url": "https://zengaz.com/pages/range",
-      "reference_image_url": null,
-      "verification_status": "verified_official_identifier",
-      "indonesian_catalogue_mapping": null,
-      "last_verification_date": "2026-12-28"
-    },
-    {
-      "global_model_identifier": "ZL2",
-      "official_product_name": "ZL2",
-      "product_family": "Jet Lighters",
-      "collection": null,
-      "verified_attributes": [
-        "identifier visible in official range listing; expanded product name not assumed"
-      ],
-      "official_reference_url": "https://zengaz.com/pages/range",
-      "reference_image_url": null,
-      "verification_status": "verified_official_identifier",
-      "indonesian_catalogue_mapping": null,
-      "last_verification_date": "2026-12-28"
-    },
-    {
-      "global_model_identifier": "ZL1",
-      "official_product_name": "ZL1",
-      "product_family": "Jet Lighters",
-      "collection": null,
-      "verified_attributes": [
-        "identifier visible in official range listing; expanded product name not assumed"
-      ],
-      "official_reference_url": "https://zengaz.com/pages/range",
-      "reference_image_url": null,
-      "verification_status": "verified_official_identifier",
+      "verification_status": "verified_official_range_listing",
       "indonesian_catalogue_mapping": null,
       "last_verification_date": "2026-12-28"
     }
