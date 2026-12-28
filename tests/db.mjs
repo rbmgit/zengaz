@@ -32,6 +32,7 @@ for (const f of [
   "seed.sql",
   "migrations/002_v3.sql",
   "migrations/003_v4.sql",
+  "migrations/004_retail.sql","migrations/005_seo.sql",
 ]) {
   try {
     await sql(fs.readFileSync("supabase/" + f, "utf8"));
@@ -92,10 +93,7 @@ for (let p of (await owner("select public_catalogue() data"))[0].data) {
     "price_status",
     "stock",
   ])
-    assert.equal(
-      p[k],
-      ["name", "price", "stock"].includes(k) ? undefined : match[k],
-    );
+    assert.equal(p[k], ["stock"].includes(k) ? undefined : match[k]);
   assert.deepEqual(
     p.images.map((i) => i.src),
     match.images.map((i) => i.src),
@@ -146,7 +144,7 @@ for (let role in users) {
         "select batch_products($1,'test')",
         JSON.stringify([{ sku: "ZG-0001", price: 2 }]),
       ),
-      /Invalid batch|Price permission/,
+      /Invalid batch|Price permission|Owner price approval required/,
     );
   }
   if (!["OWNER", "CATALOGUE_ADMIN"].includes(role))
@@ -157,6 +155,7 @@ for (let role in users) {
 }
 const anon = await session();
 await anon.query("set role anon");
+await (await import("./edge-evidence.mjs")).capture(anon)
 await assert.rejects(anon.query("select * from products"), /permission denied/);
 await assert.rejects(
   anon.query("select record_movement('{}')"),

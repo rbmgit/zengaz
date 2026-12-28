@@ -1,33 +1,44 @@
-# Local release evidence • 27 December 2026
+# V4.2 test record · 28 December 2026
 
-|Area|Result|Evidence|
+## Verified locally
+
+| Test | Outcome | File |
 |---|---|---|
-|Build and preview|PASS. 55 canonical pages, five private routes, 19 admin paths, 404, two standalone previews and compiled Pages Function.|dist, previews, build/functions|
-|Node|PASS. 18/18. Includes mappings, role and origin checks, metadata, response parity, sandbox payload and webhook verification.|tests/unit-results.txt|
-|Chromium|PASS. 465/465 checks with zero recorded page exceptions. 407 width checks on 37 routes across 11 widths. Tests include navigation, quick view, gallery, offline shortlist, filters, sorting, CSV, pagination and admin validation.|tests/browser-results.json|
-|Accessibility|24 axe scans on 12 templates at 1440 and 390 with no reported WCAG 2.0/2.1 A or AA violations in those scans.|tests/browser.py|
-|Crawl|55 reachable canonical pages, 857 unique internal non-self page pairs, 165 image destinations fetched, 74 sitemap photographs, no orphan or broken canonical link detected.|tests/crawl.json|
-|Regression|Actual screenshot comparisons and manual inspection of campaign, catalogue, detail, RFQ, guide and admin. 36 captures and two comparison sheets.|tests/visual-results.json and screenshots|
-|Pages|Wrangler compile and nine unconfigured local requests passed. Expected 503 without bindings. Admin and API noindex confirmed.|tests/wrangler-local.txt|
-|Database|All three migrations and seed applied in a disposable local PostgreSQL instance. Real roles and RLS with simulated Supabase identity and storage schemas.|tests/db-results.txt|
-|End to end|Browser, Pages handler, local Auth, REST and Turnstile stand-ins, real SQL. Persisted product edits, withheld unreviewed fields, opening balance, SEO control and logout. Rendered a private quotation to PDF and checked extracted text. Rejected an unsupported postcode, accepted a synthetic eligible order, cancelled it and submitted RFQ.|tests/admin-integration.py and .mjs|
-|Payment|Local adapter tests used synthetic IDs, key and HTTP responses. Checked signature tampering, amount and currency, status recheck, duplicate delivery, fraud challenge and production denial. Separate SQL tests cover duplicate events.|tests/v4.test.mjs and tests/transactions.mjs|
+| Production build and Pages Functions compilation | Passed, 56 public routes plus private and admin | dist/ and build/functions/ |
+| Price and photo reconciliation | 37/37 exact names, SKUs, IDs, 222 price comparisons and 74 exact standard WebP files. Zero discrepancies. One each Rp7.205.000 | PRICE_RECONCILIATION.csv |
+| Node unit and contract tests | 25 passed, 0 failed | tests/unit-results.txt |
+| Playwright | 465/465 checks, no script errors, 24 axe runs with no reported violations under the configured rules | tests/browser-results.json |
+| Browser commerce | 37 Quick Views matched, two-product bag and controls, six checkout widths and offline region search and reset | tests/retail.txt |
+| Separate layout acceptance run | 12 widths from 320 to 1920px. No document overflow. Desktop alignment and sticky positioning, mobile summary, action height and payment lock passed | evidence/checkout-review.json |
+| Page renders | 120 V4.1 renders and 122 V4.2 renders. Final captures cover all 56 public and 5 private pages at 390 and 1440px | screenshots/audit/ |
+| SQL, roles, transactions and browser integration | 29 PASS lines including migrations 001–005, owner and non-owner access, webhook replay, refunds, product, stock and SEO controls | tests/db-results.txt |
+| API responses | 71 local responses including non-indexable, staging, error and redirect cases | evidence/headers.json |
+| Unconfigured Pages | Closed safely. Wrangler used a loopback network interface shim because interface enumeration was unavailable | tests/wrangler-local.txt |
+| Structured address data | All 38 province files checked by hash and parent ancestry, 514 cities/regencies, 7,285 districts, 83,762 villages. Invalid parent and postcode combinations rejected | tests/v42.test.mjs |
+| Public HTML | All 56 routes rendered with JS disabled, 56 unique titles and descriptions, matching static and Worker metadata and destination sets | evidence/SEO_URLS.csv |
 
-Widths in CSS pixels were 320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440 and 1920. The desktop hero starts at 76 and measures 511 in both frames. Mean absolute channel difference in that region was 2.351 on a scale of 255. Mobile starts at 62 and measures 385 versus the Reset reference of 429. This is the approved V3.1 refinement of 10.26%. Source images and lookbook were preserved. The intentional card changes show visual labels and a price enquiry. The first guide rendering had crowded headings. Reduced guide heading size and increased separation. Initial crawl revealed weak inbound coverage on FAQ and motif guide. Added contextual links and reran checks.
+## Measured performance
 
-SQL tests cover owner, catalogue, warehouse, B2B, read-only, unassigned and anonymous boundaries. Tested conflicting debits, competing reservations, stale edits, stocktake, opposing transfers, batch rollback, media order, review invalidation, premature publication, scheduling, duplicate submissions, payment mismatch, hold protection, dispatch, returns, expiry, cancellation and quote conversion. All activity used test records. No migration was applied to any remote project.
+Single simulated mobile run on the local production build, Lighthouse 13.9.1 and Chromium 158. Full raw results in evidence/lighthouse. Performance, accessibility, best practices and SEO appear in that order.
 
-## Lighthouse 13.9.1, simulated mobile on loopback
-|Template|Performance|Accessibility|Best practices|SEO|LCP|CLS|TBT|
-|---|---:|---:|---:|---:|---:|---:|---:|
-|Homepage|98|100|100|100|2.339 s|0|30 ms|
-|Catalogue|100|100|100|100|1.812 s|0|44.5 ms|
-|Astronaut biru|100|100|100|100|1.812 s|0|0 ms|
+| Route | Scores | LCP | CLS | Transferred bytes |
+|---|---|---:|---:|---:|
+| / | 97 / 100 / 100 / 100 | 2.48 s | 0 | 649633 |
+| /collections/ | 99 / 100 / 100 / 100 | 1.88 s | 0 | 474174 |
+| /product/blue-astronaut/ | 100 / 100 / 100 / 100 | 1.80 s | 0 | 256886 |
 
-Single local lab run per page. See tests/lighthouse-summary.json. Outstanding diagnostics include shared CSS, caching on the loopback server, image delivery and render blocking. The test does not reproduce Indonesian network conditions, database round trips, CDN behaviour or authenticated traffic. TBT is not field INP. These scores do not measure rankings.
+Remaining lab diagnostics include unused styles, caching, image delivery and render-blocking resources. The homepage LCP is close to 2.5 seconds. Hosted database and network latency may raise it. No field INP, real-user monitoring, native mobile hardware, Search Console or live Google indexing data was measured.
 
-## Not executed
-Hosted Supabase Auth, MFA, actual Storage uploads and remote role policies, live Cloudflare Access, distributed throttling, production DNS and restore, external Turnstile, real gateway sandbox, merchant activation, settlement, courier acceptance, provider refund, existing-customer credential flow against hosted Auth, Search Console, Rich Results Test, field INP, native Excel print preview, physical devices, Safari, Firefox and assistive-technology certification remain untested. No ranking or legal certification is implied.
+## Issues found and corrected
+
+The previous checkout used the campaign heading and reversed columns. V4.2 uses 28–36px headings and the correct column order. The first responsive implementation retained the collapsed state after resize. The viewport listener now restores it. The first mobile Lighthouse run reported small navigation targets. Increasing the search hit area resolved the reported issue. The first comparison against PostgreSQL found different related links on seven designs because CL-0037 sorted first. The final Worker sorts by stable legacy ID. Rechecks passed.
+
+Visual review used browser captures, reference comparisons and a separate automated layout review. No external designer signed off. The approved desktop hero remains 511px, with mean absolute channel error 2.351 on the locked crop. The mobile hero retains the prior 385px refinement from the original 429px. See tests/visual-results.json.
+
+## Limits
+
+PostgreSQL ran locally. Supabase Auth, PostgREST, Storage schemas, Turnstile and provider transport were adapted or simulated. The buyer tests use staged records, a synthetic freight amount and fake provider responses. The simulated screenshots contain test-only records from a destroyed cluster. No payment was initiated. Actual sandbox QRIS, bank and wallet settlement, public webhooks, live payment, hosted Supabase, carrier approval, Cloudflare deployment and restoration drills were NOT EXECUTED. No applicable credentials were provided.
 
 ## Reproduce
-Install Node 24 dependencies with npm ci. Run npm run build, npm run preview, npm test, npm run check:edge and bash tests/edge-local.sh. Use Python 3 with playwright and lxml, a Chromium executable in CHROME_PATH, and pdftotext. Run npm run test:browser, npm run test:visual, python tests/crawl.py and npm run test:metrics. For isolated SQL run BROWSER_DB=1 PG_BIN=/path/to/postgres/bin npm run test:db as a non-root local test user on an isolated host. Ports 5438, 5441, 8080, 8189 and 8311 must be free. Never run fixture scripts against an existing database.
+
+Install Node 24, npm ci, Python Playwright, Chromium, lxml, pdftotext and disposable PostgreSQL. Run npm run build, npm run preview, npm test, npm run check:edge and python tests/prices.py. Set CHROME_PATH to an installed Chromium binary and PG_BIN to initdb/postgres. Use BROWSER_DB=1 npm run test:db as a non-root user. The test creates a temporary database on loopback and captures Worker HTML through an anonymous SQL session. Run python tests/proof.py, python tests/proof-report.py, python tests/crawl.py, python tests/screens.py, python tests/layout-review.py, python tests/retail.py, npm run test:browser, npm run test:visual and npm run test:metrics. Run bash tests/edge-local.sh only on an unconfigured copy. The standalone admin keeps sample changes local.

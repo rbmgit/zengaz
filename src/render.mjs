@@ -24,6 +24,7 @@ const e = esc,
 const org = {
   "@type": "Organization",
   name: "ZENGAZ Indonesia",
+  "@id": root + "/#organization",
   url: root + "/",
   logo: root + art + "logo.png",
   sameAs: [ig],
@@ -53,12 +54,13 @@ export function layout(title, body, path = "/", o = {}) {
               "@type": "WebSite",
               name: org.name,
               url: org.url,
-              publisher: org,
+              publisher: { "@id": root + "/#organization" },
+              inLanguage: "id-ID",
             },
           ]
         : [bc, ...(o.schema || [])],
   };
-  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${head}</title><meta name="description" content="${desc}"><link rel="canonical" href="${e(url)}"><meta property="og:title" content="${head}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${e(url)}"><meta property="og:image" content="${e(absolute(o.image || art + "social.webp"))}"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="font" type="font/woff2" href="/assets/barlow.woff2" crossorigin><link rel="icon" href="/favicon.svg"><link rel="preload" as="font" type="font/woff2" href="/assets/archivo.woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>${o.noindex ? '<meta name="robots" content="noindex,nofollow">' : `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>`}</head><body id="atas">${header}<main id="main">${
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${head}</title><meta name="description" content="${desc}"><link rel="canonical" href="${e(url)}"><meta property="og:title" content="${head}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${e(url)}"><meta property="og:image" content="${e(absolute(o.image || art + "social.webp"))}"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="font" type="font/woff2" href="/assets/barlow.woff2" crossorigin><link rel="icon" href="/favicon.svg"><link rel="preload" as="font" type="font/woff2" href="/assets/archivo.woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">${privatePaths.includes(path.replace(/\/$/, "")) ? '<script defer src="/assets/checkout.js"></script>' : ""}<script defer src="/assets/site.js"></script>${o.noindex ? '<meta name="robots" content="noindex,nofollow">' : `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>`}</head><body id="atas">${header}<main id="main">${
     path === "/" || o.noindex
       ? ""
       : `<nav class="crumb" aria-label="Jejak halaman">${links
@@ -86,9 +88,9 @@ function detail(p, ps) {
       .slice(0, 4);
   const desc =
     p.seo_description ||
-    `Korek ${p.brand} ${p.sku} · ${p.collection}. ${p.description}`;
+    `Korek ${p.brand} ${p.name}, ${p.collection} (${p.sku}). ${p.description}`;
   const body = `<section class="detail"><div class="gallery"><div class="stage" tabindex="0" role="group" aria-label="Galeri foto, gunakan panah kiri atau kanan">${img(p.images[0], p, true)}<button id="zoom" aria-label="Perbesar foto">${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 6v8M6 10h8"/>')}</button>${p.images.length < 2 ? "" : `<button id="prev" aria-label="Foto sebelumnya">${arrow}</button><button id="next" aria-label="Foto berikutnya">${arrow}</button>`}</div><div class="thumbs">${p.images.map((i, n) => `<button class="thumb" aria-pressed="${n === 0}" data-src="${e(i.src)}" data-label="${e(p.name + " — " + i.label)}"><img src="${e(i.thumb || i.src)}" width="64" height="64" alt="${e(p.name + " — " + i.label)}"></button>`).join("")}</div><dialog id="lightbox" aria-label="Detail foto"><button id="closeZoom">Tutup ×</button><div><img alt="Foto diperbesar"></div></dialog></div>
-<div class="info"><a class="eyebrow" href="${g}">${e(p.collection)} ↗</a><h1>${e(p.name)}</h1><small>${e(p.brand)} &nbsp; / &nbsp; ${e(p.sku)}</small><p class="price">${p.price ? rup(p.price) : '<a href="https://www.instagram.com/zengaz.id/">Tanya harga di Instagram ↗</a>'}</p>${p.stock != null ? `<p>${e(p.stock)}</p>` : ""}<p>${e(p.description)}</p><div class="trade"><label>Jumlah <input id="qty" required type="number" value="1" min="1" max="999"></label>${p.retail && p.price ? `<button data-cart="${e(p.sku)}" class="go">Tambah ke keranjang</button><button data-buy="${e(p.sku)}">Beli sekarang</button>` : ""}<button data-rfq="${e(p.sku)}" class="go">Minta penawaran grosir</button></div><button id="share" class="button go">Bagikan desain ${arrow}</button>
+<div class="info"><a class="eyebrow" href="${g}">${e(p.collection)} ↗</a><h1>${e(p.name)}</h1><small>${e(p.brand)} &nbsp; / &nbsp; ${e(p.sku)}</small><p class="price">${p.price ? rup(p.price) : ""}</p><p>${e(p.description)}</p><div class="trade"><small>${p.available ? "Tersedia" : "Belum tersedia secara online"}</small><label>Jumlah <input id="qty" required type="number" value="1" min="1" max="999"></label><button data-buy="${e(p.sku)}" class="go" ${p.retail ? "" : "disabled"}>Beli Sekarang</button><button data-cart="${e(p.sku)}" ${p.retail ? "" : "disabled"}>Tambah ke Keranjang</button><button data-rfq="${e(p.sku)}">Minta penawaran grosir ↗</button></div><button id="share" class="button go">Bagikan desain ${arrow}</button>
 <details open><summary>Detail produk</summary>${
     verified
       ? `<p>Model · ${e(p.official_model)}</p>${Object.entries(
@@ -96,40 +98,45 @@ function detail(p, ps) {
         )
           .map(([k, v]) => `<p>${e(k)} · ${e(v)}</p>`)
           .join("")}`
-      : `<p>Koleksi ${e(p.collection)} · ${e(p.sku)}</p>`
-  }</details><details open><summary>Keselamatan</summary><p>Untuk orang dewasa. Jauhkan dari jangkauan anak-anak dan sumber panas. <a href="/safety/">Baca panduan</a>.</p></details></div></section><section class="section"><h2>Desain lainnya<span>.</span></h2>${grid(related)}</section>`;
-  return layout(p.seo_title || "Desain " + p.name, body, prod(p), {
-    desc,
-    noindex: !p.indexable,
-    label: p.name,
-    image: p.images[0].src,
-    parent: [
-      ["Koleksi", "/collections/"],
-      [p.collection, g],
-    ],
-    schema: [
-      {
-        "@type": "Product",
-        name: p.name,
-        ...(p.retail && p.price && p.available
-          ? {
-              offers: {
-                "@type": "Offer",
-                price: p.price,
-                priceCurrency: "IDR",
-                availability: "https://schema.org/InStock",
-                url: root + prod(p),
-              },
-            }
-          : {}),
-        sku: p.sku,
-        brand: { "@type": "Brand", name: p.brand },
-        image: p.images.map((i) => absolute(i.src)),
-        description: desc,
-        url: root + prod(p),
-      },
-    ],
-  });
+      : `<p>${e(collections[p.collection] || p.collection)}</p><a href="/panduan/membaca-motif/">Panduan membandingkan motif ↗</a>`
+  }</details><details open><summary>Keselamatan</summary><p>Untuk orang dewasa. Jauhkan dari jangkauan anak-anak dan sumber panas. <a href="/safety/">Baca panduan</a> · <a href="/panduan/merawat-desain/">Perawatan desain</a>.</p></details></div></section><section class="section"><h2>Desain lainnya<span>.</span></h2>${grid(related)}</section>`;
+  return layout(
+    p.seo_title || "Korek " + p.name + " · " + p.collection,
+    body,
+    prod(p),
+    {
+      desc,
+      noindex: !p.indexable,
+      label: p.name,
+      image: p.images[0].src,
+      parent: [
+        ["Koleksi", "/collections/"],
+        [p.collection, g],
+      ],
+      schema: [
+        {
+          "@type": "Product",
+          name: p.name,
+          ...(p.offerEligible && p.price && p.available
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  price: p.price,
+                  priceCurrency: "IDR",
+                  availability: "https://schema.org/InStock",
+                  url: root + prod(p),
+                },
+              }
+            : {}),
+          sku: p.sku,
+          brand: { "@type": "Brand", name: p.brand },
+          image: p.images.map((i) => absolute(i.src)),
+          description: desc,
+          url: root + prod(p),
+        },
+      ],
+    },
+  );
 }
 function page(path, all) {
   let ps = visible(all);
@@ -178,22 +185,33 @@ function page(path, all) {
     let p = ps.find((x) => x.slug === path.split("/")[2]);
     return p ? detail(p, ps) : null;
   }
-  if (/^\/collections(\/[^/]+)?$/.test(path)) {
-    let s = path.split("/")[2],
+  const paged = path.match(/^\/collections\/page\/([1-9][0-9]*)$/);
+  if (paged || /^\/collections(\/[^/]+)?$/.test(path)) {
+    let s = paged ? "" : path.split("/")[2],
       c = groups(ps).find((c) => slug(c) === s);
     if (s && !c) return null;
+    const n = paged ? Number(paged[1]) : 1,
+      total = Math.ceil(ps.length / 48);
+    if (paged && (n < 2 || n > total)) return null;
+    const selection = c
+      ? ps.filter((p) => p.collection === c)
+      : ps.slice((n - 1) * 48, n * 48);
+    const pagination =
+      !c && total > 1
+        ? `<nav class="group-links" aria-label="Halaman katalog">${Array.from({ length: total }, (_, i) => `<a href="${i ? "/collections/page/" + (i + 1) + "/" : "/collections/"}" ${i + 1 === n ? 'aria-current="page"' : ""}>${i + 1}</a>`).join("")}</nav>`
+        : "";
+
     return layout(
-      c ? "Koleksi " + c : "Katalog korek ZENGAZ",
-      catalogue(c ? ps.filter((p) => p.collection === c) : ps, false, c) +
-        (c && collections[c]
-          ? `<aside class="prose"><p>${e(collections[c])}</p><a href="/panduan/membaca-motif/">Cara membandingkan motif ↗</a></aside>`
-          : ""),
+      c
+        ? "Korek ZENGAZ · Koleksi " + c
+        : "Katalog korek ZENGAZ" + (paged ? " · Halaman " + n : ""),
+      catalogue(selection, false, c, groups(ps), collections[c]) + pagination,
       path + "/",
       {
         schema: [
           {
             "@type": "ItemList",
-            itemListElement: ps
+            itemListElement: selection
               .filter((p) => !c || p.collection === c)
               .map((p, i) => ({
                 "@type": "ListItem",
@@ -203,10 +221,16 @@ function page(path, all) {
               })),
           },
         ],
-        desc: c
-          ? collections[c] ||
-            `Bandingkan desain koleksi ${c} dari ZENGAZ Indonesia.`
-          : "Jelajahi koleksi korek api ZENGAZ Indonesia. Cari motif, kode produk dan foto dari dua sudut.",
+        desc: paged
+          ? "Halaman " +
+            n +
+            " katalog korek ZENGAZ. Mulai dari " +
+            selection[0].name +
+            "."
+          : c
+            ? collections[c] ||
+              `Bandingkan desain koleksi ${c} dari ZENGAZ Indonesia.`
+            : "Jelajahi koleksi korek api ZENGAZ Indonesia. Cari motif, kode produk dan foto dari dua sudut.",
         parent: c ? [["Koleksi", "/collections/"]] : [],
       },
     );
@@ -221,7 +245,7 @@ function page(path, all) {
 
   if (path === "/partnership") {
     title = "Kemitraan";
-    body = `<section class="b2b-hero"><p class="eyebrow">BUSINESS / INDONESIA</p><h1>KEMITRAAN<span>.</span></h1><p>Jelajahi peluang kemitraan dan pengembangan bisnis bersama ZENGAZ.</p></section><section class="page b2b"><div><h2>Untuk calon mitra</h2><p>Kami membuka komunikasi untuk retailer, wholesaler dan calon mitra bisnis.</p><p>Ketentuan, harga grosir, dan ketersediaan dibahas setelah konfirmasi.</p><p><a href="/penawaran/">Minta penawaran grosir ↗</a></p><a href="/panduan/permintaan-grosir/">Panduan untuk toko</a></div><form id="b2b" method="post"><p id="paused">Untuk pertanyaan langsung, hubungi @zengaz.id.</p><fieldset disabled><h2>Ajukan kemitraan</h2>${[
+    body = `<section class="b2b-hero"><p class="eyebrow">BUSINESS / INDONESIA</p><h1>KEMITRAAN<span>.</span></h1><p>Jelajahi peluang kemitraan dan pengembangan bisnis bersama ZENGAZ.</p></section><section class="page b2b"><div><h2>Untuk calon mitra</h2><p>Kami membuka komunikasi untuk retailer, wholesaler dan calon mitra bisnis.</p><p>Ketentuan, harga grosir, dan ketersediaan dibahas setelah konfirmasi.</p><p><a href="/penawaran/">Minta penawaran grosir ↗</a></p><a href="/panduan/permintaan-grosir/">Panduan untuk toko</a></div><form id="b2b" method="post"><p id="paused">Untuk membahas kerja sama, hubungi <a href="https://www.instagram.com/zengaz.id/">@zengaz.id ↗</a>. Sertakan nama toko, kota, dan jenis koleksi yang diminati.</p><fieldset disabled><h2>Ajukan kemitraan</h2>${[
       ["name", "Nama lengkap", "text"],
       ["business", "Nama usaha", "text"],
       ["type", "Jenis usaha", "text"],
@@ -241,11 +265,11 @@ function page(path, all) {
     const pages = {
       about: [
         "Tentang ZENGAZ",
-        '<p>ZENGAZ Indonesia mempertemukan desain grafis dan benda sehari-hari dalam koleksi korek api. Pada seri Shark, sambungan tutup membentuk mulut hiu. Di Graphic, bidang yang sama menjadi ruang untuk potret, kota, dan pola kecil.</p><p>Lihat <a href="/lookbook/">foto kampanye</a> untuk menemukan motif dalam suasana berbeda. Setiap desain memiliki kode yang bisa digunakan saat menghubungi <a href="/contact/">ZENGAZ Indonesia</a>.</p>',
+        '<p>ZENGAZ Indonesia mempertemukan desain grafis dan benda sehari-hari dalam koleksi korek api. Pada <a href="/collections/shark/">seri Shark</a>, sambungan tutup membentuk mulut hiu. Di <a href="/collections/graphic/">Graphic</a>, bidang yang sama menjadi ruang untuk potret, kota, dan pola kecil.</p><p>Rangkaian global <a href="https://zengaz.com/collections/jet-lighters-1">ZENGAZ Jet Lighters</a> memuat berbagai model. Nama motif di katalog Indonesia membantu membedakan desain. Untuk mengenali model, cocokkan kode pada kemasan.</p><p>Lihat <a href="/lookbook/">foto kampanye</a> untuk menemukan motif dalam suasana berbeda. Setiap desain memiliki kode yang bisa digunakan saat menghubungi <a href="/contact/">ZENGAZ Indonesia</a>.</p>',
       ],
       faq: [
         "Pertanyaan umum",
-        '<h2>Bagaimana cara menanyakan harga?</h2><p>Salin kode atau bagikan tautan desain ke <a href="/contact/">@zengaz.id</a>. Untuk beberapa motif, buat <a href="/penawaran/">daftar penawaran toko</a>.</p><h2>Apakah semua desain bisa dikirim?</h2><p>Pengiriman bergantung pada kondisi produk, tujuan dan persetujuan pengangkut. Konfirmasikan sebelum memesan.</p><h2>Bagaimana cara menyimpan korek?</h2><p>Jauhkan dari panas dan anak-anak. Ikuti label kemasan dan <a href="/safety/">panduan keselamatan</a>.</p><a href="/panduan/">Panduan lain</a>',
+        '<h2>Bagaimana cara memesan?</h2><p>Pilih desain yang tersedia, tentukan jumlah dan masukkan ke keranjang. Periksa tujuan pengiriman sebelum membayar. Untuk pembelian grosir, buat <a href="/penawaran/">daftar penawaran toko</a>.</p><h2>Apakah semua desain bisa dikirim?</h2><p>Pengiriman bergantung pada kondisi produk, tujuan dan persetujuan pengangkut. Konfirmasikan sebelum memesan.</p><h2>Bagaimana cara menyimpan korek?</h2><p>Jauhkan dari panas dan anak-anak. Ikuti label kemasan dan <a href="/safety/">panduan keselamatan</a>.</p><a href="/panduan/">Panduan lain</a>',
       ],
       contact: [
         "Kontak",
@@ -255,15 +279,15 @@ function page(path, all) {
       ],
       safety: [
         "Keselamatan produk",
-        "<p>Produk ditujukan bagi orang dewasa. Jauhkan dari anak-anak, panas berlebihan, api terbuka dan bahan mudah terbakar. Jangan arahkan api ke tubuh atau wajah. Ikuti petunjuk produsen pada kemasan. Jangan membongkar atau memodifikasi produk.</p><p>Jangan gunakan produk rusak atau bocor. Informasi ini bersifat umum dan tidak menggantikan petunjuk resmi setiap model.</p>",
+        "<p>Produk ditujukan bagi orang dewasa. Jauhkan dari anak-anak, panas berlebihan, api terbuka dan bahan mudah terbakar. Jangan arahkan api ke tubuh atau wajah. Ikuti petunjuk produsen pada kemasan. Jangan membongkar atau memodifikasi produk.</p><p>Jangan gunakan produk rusak atau bocor. Untuk penyimpanan koleksi, baca <a href=\'/panduan/merawat-desain/\'>panduan menjaga motif</a>. Informasi ini bersifat umum dan tidak menggantikan petunjuk resmi setiap model.</p>",
       ],
       privacy: [
         "Kebijakan privasi",
-        '<p>Nama, kontak, tujuan dan rincian permintaan digunakan untuk menanggapi pertanyaan, menyiapkan penawaran dan menangani pesanan. Data diproses melalui Cloudflare dan Supabase. Akses operasional dibatasi menurut tugas.</p><p>Daftar pilihan disimpan di peramban ini. Hapus pilihan dan data situs pada perangkat bersama. Jangan sertakan data kartu atau dokumen identitas. Hubungi <a href="/contact/">kami</a> untuk koreksi, akses atau penghapusan.</p>',
+        '<p>Nama, kontak, tujuan dan rincian permintaan digunakan untuk menanggapi pertanyaan, menyiapkan penawaran dan menangani pesanan. Data diproses melalui Cloudflare dan Supabase. Pembayaran diproses oleh Midtrans. Informasi tujuan dibagikan kepada penyedia pengiriman untuk memenuhi pesanan. Akses operasional dibatasi menurut tugas.</p><p>Daftar pilihan disimpan di peramban ini. Hapus pilihan dan data situs pada perangkat bersama. Jangan sertakan data kartu atau dokumen identitas. Hubungi <a href="/contact/">kami</a> untuk koreksi, akses atau penghapusan.</p>',
       ],
       terms: [
         "Ketentuan penggunaan",
-        '<p>Katalog ditujukan bagi orang dewasa. Permintaan penawaran tidak mengikat. Harga, jumlah minimum, biaya dan tujuan pengiriman mengikuti ketentuan tertulis yang disepakati. Pengiriman memerlukan persetujuan pengangkut.</p><p>Untuk pembatalan, pengembalian atau keluhan, kirim nomor referensi melalui <a href="/contact/">kontak kami</a>. Jangan mengirim balik produk sebelum memperoleh petunjuk pengiriman yang aman. Hak konsumen sesuai ketentuan yang berlaku tetap dilindungi.</p>',
+        '<p>Katalog ditujukan bagi orang dewasa. Permintaan penawaran tidak mengikat. Harga eceran tercantum dalam rupiah. Periksa ongkos kirim dan total sebelum membayar melalui Midtrans. Untuk pembelian grosir, harga dan jumlah minimum mengikuti penawaran tertulis. Pengiriman memerlukan persetujuan pengangkut.</p><p>Untuk pembatalan, pengembalian atau keluhan, kirim nomor referensi melalui <a href="/contact/">kontak kami</a>. Jangan mengirim balik produk sebelum memperoleh petunjuk pengiriman yang aman. Hak konsumen sesuai ketentuan yang berlaku tetap dilindungi.</p>',
       ],
     };
     let p = pages[path.slice(1)];
@@ -281,6 +305,10 @@ function page(path, all) {
 export const routes = (ps) => [
   "/",
   "/collections",
+  ...Array.from(
+    { length: Math.max(0, Math.ceil(visible(ps).length / 48) - 1) },
+    (_, i) => "/collections/page/" + (i + 2),
+  ),
   "/about",
   "/lookbook",
   "/partnership",
@@ -299,11 +327,6 @@ export function render(path, ps) {
     opt = ps.meta?.[k] || {};
   let h = page(path, ps);
   if (!h) return null;
-  if (ps.flags?.retail)
-    h = h.replace(
-      '<a class="ig"',
-      '<a href="/keranjang/">Keranjang</a><a class="ig"',
-    );
   if (opt.title)
     h = h
       .replace(/<title>.*?<\/title>/, () => `<title>${e(opt.title)}</title>`)
@@ -322,10 +345,15 @@ export function render(path, ps) {
       '<meta name="robots" content="noindex,follow"></head>',
     );
   if (opt.canonical)
-    h = h.replace(
-      /rel="canonical" href="[^"]+"/,
-      () => `rel="canonical" href="${root + e(opt.canonical)}"`,
-    );
+    h = h
+      .replace(
+        /property="og:url" content="[^"]*"/,
+        () => `property="og:url" content="${root + e(opt.canonical)}"`,
+      )
+      .replace(
+        /rel="canonical" href="[^"]+"/,
+        () => `rel="canonical" href="${root + e(opt.canonical)}"`,
+      );
   if (opt.alt && k.startsWith("/product/"))
     h = h.replace(
       /(id="mainPhoto"[^>]+alt=")[^"]*"/,
@@ -344,6 +372,7 @@ export const sitemap = (ps) => {
         p = items.find((x) => prod(x) === k),
         a = ps.articles?.find((x) => path === "/panduan/" + x.slug);
       if (
+        m?.omitSitemap ||
         m?.noindex ||
         (m?.canonical && m.canonical !== k) ||
         (p && !p.indexable)

@@ -9,12 +9,28 @@ export async function integration(owner, uid, service) {
   const access = randomUUID(),
     secret = randomUUID(),
     origin = "http://127.0.0.1:5441";
-  const env = {
+  const env = { ASSETS:{fetch:async req=>new Response(fs.readFileSync("dist"+new URL(req.url).pathname))},
     SUPABASE_URL: "https://invalid.test",
     SUPABASE_PUBLISHABLE_KEY: "local",
     TEST_HOST: "127.0.0.1",
-    TEST_POSTCODE: "12345",
-    TEST_FREIGHT_IDR: "100",
+    MIDTRANS_METHODS: "other_qris,bca_va",
+    SHIPPING_LANES: JSON.stringify([
+      {
+        mode: "sandbox",
+        service: "Fixture",
+        approved: true,
+        reference: "test",
+        until: "2099-01-01",
+        province:"Jawa Tengah",
+        city:"Kabupaten Tegal",
+        district:"Slawi",
+        postcode:"52411",
+        maxUnits: 4,
+        skus: ["ZG-0006"],
+        fee: 100,
+      },
+    ]),
+
     TRADE_ACTOR: uid,
     TEST_ELIGIBLE: "true",
     PAYMENT_MODE: "sandbox",
@@ -26,7 +42,35 @@ export async function integration(owner, uid, service) {
     SUPABASE_SERVICE_ROLE_KEY: "fixture",
   };
   const res = (d, status = 200) => new Response(JSON.stringify(d), { status });
+  let payment;
   globalThis.fetch = async (url, opt) => {
+    if (url === "https://app.sandbox.midtrans.com/snap/v1/transactions") {
+      const b = JSON.parse(opt.body);
+      payment = b.transaction_details;
+      if (
+        payment.gross_amount !== 370100 ||
+        b.enabled_payments[0] !== "other_qris"
+      )
+        throw Error("payload");
+      return res({
+        redirect_url:
+          "https://app.sandbox.midtrans.com/test/" + payment.order_id,
+      });
+    }
+    if (
+      payment &&
+      url ===
+        "https://api.sandbox.midtrans.com/v2/" + payment.order_id + "/status"
+    )
+      return res({
+        ...payment,
+        gross_amount: "370100.00",
+        status_code: "200",
+        transaction_id: "fixture-payment",
+        transaction_status: "settlement",
+        currency: "IDR",
+      });
+
     const path = new URL(url).pathname;
     if (path === "/turnstile/v0/siteverify")
       return res({ success: true, hostname: "127.0.0.1" });
@@ -108,9 +152,10 @@ export async function integration(owner, uid, service) {
         url.pathname.startsWith("/api/") ||
         [
           "/",
-          "/collections/",
+          "/collections/","/about/","/sitemap.xml","/collections/shark/","/product/blue-astronaut/","/product/test-path/","/test-old/",
           "/product/floral-pop/",
           "/checkout/",
+          "/pesanan/",
           "/keranjang/",
           "/penawaran/",
           "/product/neon-symmetry/",

@@ -1282,6 +1282,23 @@ document.querySelector("#toggle").onclick = (e) =>
   );
 
 // V4 owner workspace. All writes use authenticated RPCs.
+const orderLabels = {
+  pending_payment: "Menunggu Pembayaran",
+  paid: "Dibayar",
+  processing: "Diproses",
+  ready_to_ship: "Siap Dikirim",
+  shipped: "Dikirim",
+  delivered: "Selesai",
+  cancelled: "Dibatalkan",
+  refunded: "Refund",
+  note: "Catatan internal",
+};
+function invoice(t) {
+  return `<section id="paper"><h2>ZENGAZ · Invoice ZG-${E(t.number)}</h2><p>${E(t.contact.name)} · ${E(t.contact.address)} · ${E(t.contact.city)} ${E(t.contact.postcode)}</p>${table(
+    ["Desain", "SKU", "Jumlah", "Harga"],
+    t.lines.map((l) => [E(l.name || l.sku), E(l.sku), l.qty, rp(l.unit)]),
+  )}<p>Subtotal ${rp(t.total - t.shipping)} · ${E(t.service || "Pengiriman")} ${rp(t.shipping)}</p><strong>Total ${rp(t.total)}</strong><p>${E(t.method || "—")} · ${E(t.payment_state || "Menunggu")} · ${E(orderLabels[t.status] || t.status)}</p><p>Resi ${E(t.tracking || "—")}</p></section>`;
+}
 function quotePaper(t) {
   return `<section id="paper"><img width="180" alt="ZENGAZ" src="/assets/images/brand/logo.png"><h2>Penawaran / Q-${E(t.number)}</h2><p>${E(t.contact.company)} · ${E(t.contact.name)}<br>${E(t.contact.address)}</p>${table(
     ["SKU", "Jumlah", "Min.", "Harga", "Diskon", "Neto", "Subtotal"],
@@ -1302,6 +1319,9 @@ async function workspace() {
   const fetchData = demo ? {} : await send({ kind: "read", op: "list" });
   const {
     approvals = {},
+    retail = [],
+    slugs = {},
+    movements = [],
     pages: docs = [],
     trades: records = [],
     events = [],
@@ -1327,6 +1347,9 @@ async function workspace() {
     });
   };
   if (key === "verification") {
+    const signed = (p, k) =>
+      ["name", "price"].includes(k) &&
+      (demo ? p.owner_retail : retail.includes(p.sku));
     const checks = [
       "name",
       "sku",
@@ -1354,7 +1377,9 @@ async function workspace() {
         products.map((p, i) => [
           E(p.sku),
           E(p.status),
-          ...checks.map((k) => (approvals[p.sku]?.checks[k] ? "✓" : "—")),
+          ...checks.map((k) =>
+            signed(p, k) || approvals[p.sku]?.checks[k] ? "✓" : "—",
+          ),
           `<button data-review="${i}">Periksa</button>`,
         ]),
       ),
@@ -1369,7 +1394,17 @@ async function workspace() {
             `<p>${E(p.collection)} · ${rp(p.price)} · ${E(p.price_status)} · ${E(p.verification)}</p><div>${p.images.map((i) => `<img width="80" src="${E(i.thumb || i.src)}" alt="${E(i.label)}">`).join("")}</div>` +
               checks
                 .map((k) =>
-                  field(k, k, "on", "checkbox", a?.checks[k] ? "checked" : ""),
+                  field(
+                    k,
+                    k,
+                    "on",
+                    "checkbox",
+                    signed(p, k)
+                      ? "checked disabled"
+                      : a?.checks[k]
+                        ? "checked"
+                        : "",
+                  ),
                 )
                 .join("") +
               field(
@@ -1385,7 +1420,9 @@ async function workspace() {
                 id: p.sku,
                 version: p.updated_at,
                 evidence: v.evidence,
-                data: Object.fromEntries(checks.map((k) => [k, !!v[k]])),
+                data: Object.fromEntries(
+                  checks.map((k) => [k, signed(p, k) || !!v[k]]),
+                ),
               }),
           );
         }),
@@ -1410,7 +1447,7 @@ async function workspace() {
                 E(t.number),
                 E(t.contact.name),
                 t.total ? rp(t.total) : "—",
-                E(t.status),
+                E(orderLabels[t.status] || t.status),
                 `<button data-open="${i}">Buka</button>`,
               ]),
             )
@@ -1440,11 +1477,23 @@ async function workspace() {
               shipped: ["delivered", "refund"],
               delivered: ["refund"],
             }[t.status] || [];
+          if (t.kind === "order") actions.push("note");
           modal(
-            `<h2>${E(t.kind)} #${E(t.number)} · ${E(t.status)}</h2><p>${Object.values(t.contact).map(E).join(" · ")}</p>${table(
+            `<h2>${E(t.kind)} #${E(t.number)} · ${E(orderLabels[t.status] || t.status)}</h2><p>${Object.values(t.contact).map(E).join(" · ")}</p>${table(
               ["SKU", "Qty", "Neto"],
               t.lines.map((l) => [E(l.sku), l.qty, l.unit ? rp(l.unit) : "—"]),
-            )}${actions.map((op) => `<button data-op="${op}">${op}</button>`).join("")}${t.kind === "quote" && t.total ? '<button id="pdf">Cetak / PDF</button>' + quotePaper(t) : ""}<h3>Riwayat</h3>${events
+            )}${actions.map((op) => `<button data-op="${op}">${orderLabels[op] || op}</button>`).join("")}${t.kind === "quote" && t.total ? '<button id="pdf">Cetak / PDF</button>' + quotePaper(t) : t.kind === "order" ? '<button id="pdf">Invoice / PDF</button>' + invoice(t) : ""}${
+              t.kind === "order"
+                ? "<h3>Mutasi stok</h3>" +
+                  movements
+                    .filter((m) => m.reference === "V4:" + t.id)
+                    .map(
+                      (m) =>
+                        `<p>#${E(m.id)} · ${E(m.sku)} · ${E(m.kind)} × ${E(m.quantity)}</p>`,
+                    )
+                    .join("")
+                : ""
+            }<h3>Riwayat</h3>${events
               .filter((x) => x.trade === t.id)
               .map(
                 (x) =>
@@ -1459,66 +1508,68 @@ async function workspace() {
                 let op = b.dataset.op;
                 $("#modal").close();
                 let body =
-                  op === "offer"
-                    ? t.lines
-                        .map(
-                          (l) =>
-                            field(
-                              l.sku,
-                              "Harga " + l.sku,
-                              "",
-                              "number",
-                              "required min=1",
-                            ) +
-                            field(
-                              l.sku + "D",
-                              "Diskon %",
-                              0,
-                              "number",
-                              "required min=0 max=99",
-                            ) +
-                            field(
-                              l.sku + "M",
-                              "MOQ",
-                              1,
-                              "number",
-                              "required min=1 max=" + l.qty,
-                            ),
-                        )
-                        .join("") +
-                      field(
-                        "shipping",
-                        "Pengiriman",
-                        0,
-                        "number",
-                        "required min=0",
-                      ) +
-                      field(
-                        "deadline",
-                        "Berlaku hingga (waktu perangkat)",
-                        "",
-                        "datetime-local",
-                        "required",
-                      ) +
-                      field("terms", "Syarat", "", "text", "required")
-                    : op === "shipped"
-                      ? field("tracking", "Resi")
-                      : op === "refund"
-                        ? field("proof", "Nomor bukti pengembalian dana") +
-                          field("amount", "Rupiah", t.total, "number") +
-                          field(
-                            "restock",
-                            "Barang kembali layak jual",
-                            "yes",
-                            "checkbox",
+                  op === "note"
+                    ? '<label>Catatan internal<input name="note" required maxlength="1000"></label>'
+                    : op === "offer"
+                      ? t.lines
+                          .map(
+                            (l) =>
+                              field(
+                                l.sku,
+                                "Harga " + l.sku,
+                                "",
+                                "number",
+                                "required min=1",
+                              ) +
+                              field(
+                                l.sku + "D",
+                                "Diskon %",
+                                0,
+                                "number",
+                                "required min=0 max=99",
+                              ) +
+                              field(
+                                l.sku + "M",
+                                "MOQ",
+                                1,
+                                "number",
+                                "required min=1 max=" + l.qty,
+                              ),
                           )
-                        : op === "accept"
-                          ? field("proof", "Bukti persetujuan")
-                          : "<p>" + E(t.number) + " · " + E(op) + "</p>";
+                          .join("") +
+                        field(
+                          "shipping",
+                          "Pengiriman",
+                          0,
+                          "number",
+                          "required min=0",
+                        ) +
+                        field(
+                          "deadline",
+                          "Berlaku hingga (waktu perangkat)",
+                          "",
+                          "datetime-local",
+                          "required",
+                        ) +
+                        field("terms", "Syarat", "", "text", "required")
+                      : op === "shipped"
+                        ? field("tracking", "Resi")
+                        : op === "refund"
+                          ? field("proof", "Nomor bukti pengembalian dana") +
+                            field("amount", "Rupiah", t.total, "number") +
+                            field(
+                              "restock",
+                              "Barang kembali layak jual",
+                              "yes",
+                              "checkbox",
+                            )
+                          : op === "accept"
+                            ? field("proof", "Bukti persetujuan")
+                            : "<p>" + E(t.number) + " · " + E(op) + "</p>";
                 form(op, body, async (v) => {
                   if (["convert", "reconcile", "expire"].includes(op)) {
                     const r = await post("trade/" + op, { id: t.id });
-                    if (r.url) prompt("Kode akses privat · sandbox", r.url);
+                    if (r.url) prompt("Kode akses privat", r.url);
                     return;
                   }
                   let d = { id: t.id, op, ...v };
@@ -1547,7 +1598,7 @@ async function workspace() {
     list = docs.filter((x) => (x.kind === "article") === editorial);
   content.innerHTML = panel(
     pages[key],
-    `<button id="newdoc">${editorial ? "Tulis artikel" : "Atur halaman"}</button>${editorial ? "" : '<button id="redirect">Alihkan URL lama</button> <button id="scan">Periksa sitemap</button><p id="health" role="status"></p>'}${table(
+    `<button id="newdoc">${editorial ? "Tulis artikel" : "Atur halaman"}</button>${editorial ? "" : '<button id="slugEditor">URL produk</button> <button id="redirect">Alihkan URL lama</button> <button id="scan">Periksa sitemap</button><p id="health" role="status"></p>'}${table(
       ["URL", "Status", "Judul", ""],
       list.map((d, i) => [
         E(d.id),
@@ -1602,6 +1653,13 @@ async function workspace() {
                   "yes",
                   "checkbox",
                   x.noindex ? "checked" : "",
+                ) +
+                field(
+                  "omitSitemap",
+                  "Keluarkan dari sitemap",
+                  "yes",
+                  "checkbox",
+                  x.omitSitemap ? "checked" : "",
                 ))) +
         field("due", "Terbit (waktu perangkat)", "", "datetime-local") +
         `<label>Status<select name="state">${["draft", "review", "published"].map((s) => `<option ${s === r.state ? "selected" : ""}>${s}</option>`).join("")}</select></label>`,
@@ -1611,7 +1669,10 @@ async function workspace() {
             .split(",")
             .map((s) => s.trim())
             .filter(Boolean);
-        if (k === "seo") data.noindex = !!data.noindex;
+        if (k === "seo") {
+          data.noindex = !!data.noindex;
+          data.omitSitemap = !!data.omitSitemap;
+        }
         return send({
           id,
           kind: k,
@@ -1628,6 +1689,33 @@ async function workspace() {
     .querySelectorAll("[data-doc]")
     .forEach((b) => (b.onclick = () => editor(list[b.dataset.doc])));
   if (!editorial) {
+    $("#slugEditor").onclick = () => {
+      if (!products.length) throw Error("Daftar produk kosong.");
+      const current = (p) => slugs[p.sku] || p.slug;
+      form(
+        "URL produk",
+        `<label>Produk<select name="sku">${products.map((p) => `<option value="${E(p.sku)}">${E(p.name)} · ${E(p.sku)}</option>`).join("")}</select></label>` +
+          field(
+            "slug",
+            "Slug baru",
+            current(products[0]),
+            "text",
+            'required maxlength="90" pattern="[a-z0-9]+(-[a-z0-9]+)*"',
+          ) +
+          "<p>URL sebelumnya akan dialihkan secara permanen. SKU tetap sama.</p>",
+        ({ sku, slug }) =>
+          send({
+            kind: "slug",
+            id: sku,
+            slug,
+            previous: current(products.find((p) => p.sku === sku)),
+          }),
+      );
+      $("#work select").onchange = (ev) =>
+        ($("#work [name=slug]").value = current(
+          products.find((p) => p.sku === ev.target.value),
+        ));
+    };
     $("#redirect").onclick = () => editor({ kind: "redirect" });
     $("#scan").onclick = run(async () => {
       if (window.previewPath)
@@ -1641,6 +1729,7 @@ async function workspace() {
           (n) => new URL(n.textContent).pathname,
         ),
         titles = new Set(),
+        descriptions = new Set(),
         inbound = new Set(),
         issues = [];
       for (let u of urls) {
@@ -1652,10 +1741,16 @@ async function workspace() {
           res.redirected ||
           !doc.title ||
           titles.has(doc.title) ||
-          !doc.querySelector("meta[name=description]")?.content
+          !doc.querySelector("meta[name=description]")?.content?.trim() ||
+          descriptions.has(
+            doc.querySelector("meta[name=description]")?.content,
+          ) ||
+          doc.querySelector("meta[name=robots]")?.content.includes("noindex") ||
+          !doc.querySelector("link[rel=canonical]")
         )
           issues.push(u);
         titles.add(doc.title);
+        descriptions.add(doc.querySelector("meta[name=description]")?.content);
         doc.querySelectorAll("a[href^='/']").forEach((a) => {
           const dest = new URL(a.href).pathname;
           if (u !== dest) inbound.add(dest);

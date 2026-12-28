@@ -1,5 +1,6 @@
+import { region } from "./regions.mjs";
 import { bounded, limited, json, session } from "./gateway.mjs";
-import { provider } from "./payment.mjs";
+import { provider, live, enabled } from "./payment.mjs";
 const idPattern =
   /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 export function flags(env, url) {
@@ -11,17 +12,67 @@ export function flags(env, url) {
     env.TURNSTILE_SECRET_KEY &&
     env.PRIVACY_APPROVED === "true"
   );
-  const retail =
-    permitted &&
+  const methods = enabled(env);
+  const production = live(env) && url.origin === "https://zengaz.id";
+  const sandbox =
     url.hostname === env.TEST_HOST &&
-    env.INDEX_PUBLIC !== "true" &&
     !["zengaz.id", "www.zengaz.id"].includes(url.hostname) &&
+    env.INDEX_PUBLIC !== "true" &&
     env.PAYMENT_MODE === "sandbox" &&
-    !!env.MIDTRANS_SANDBOX_KEY?.startsWith("SB-Mid-server-") &&
-    !!env.TEST_POSTCODE &&
-    !!env.TRADE_ACTOR &&
-    env.TEST_ELIGIBLE === "true";
-  return { retail, site, rfq: permitted && env.RFQ_ENABLED === "true" };
+    env.TEST_ELIGIBLE === "true" &&
+    !!env.MIDTRANS_SANDBOX_KEY?.startsWith("SB-Mid-server-");
+  const payments = !!(
+    (production || sandbox) &&
+    env.SUPABASE_URL &&
+    env.SUPABASE_SERVICE_ROLE_KEY &&
+    env.TRADE_ACTOR
+  );
+  return {
+    site,
+    methods,
+    payments,
+    live: production,
+    retail: !!(
+      payments &&
+      permitted &&
+      Object.keys(methods).length &&
+      lanes(env).length
+    ),
+    rfq: permitted && env.RFQ_ENABLED === "true",
+  };
+}
+function lanes(env) {
+  try {
+    return JSON.parse(env.SHIPPING_LANES).filter(
+      (l) =>
+        l.approved === true &&
+        l.mode === env.PAYMENT_MODE &&
+        l.reference?.trim() &&
+        Date.parse(l.until) > Date.now() &&
+        l.service?.trim() &&
+        Number.isInteger(l.fee) &&
+        l.fee >= 0 &&
+        l.fee < 1e8 &&
+        Number.isInteger(l.maxUnits) &&
+        Array.isArray(l.skus),
+    );
+  } catch {
+    return [];
+  }
+}
+function route(env, c, lines) {
+  const lane = lanes(env).find(
+    (l) =>
+      l.postcode === c.postcode &&
+      (!l.villageCodes || l.villageCodes.includes(c.villageCode)) &&
+      ["province", "city", "district"].every(
+        (k) => c[k] && l[k]?.trim().toLowerCase() === c[k].trim().toLowerCase(),
+      ) &&
+      lines.every((x) => l.skus.includes(x.sku)) &&
+      lines.reduce((n, x) => n + x.qty, 0) <= l.maxUnits,
+  );
+  if (!lane) throw Error("Destination");
+  return { shipping: lane.fee, service: lane.service };
 }
 export function payload(b, op, env) {
   const contact = {};
@@ -33,22 +84,30 @@ export function payload(b, op, env) {
     "postcode",
     "notes",
     "company",
+    "province",
+    "village",
+    "villageCode",
+    "city",
+    "district",
   ])
     contact[k] = typeof b[k] === "string" ? b[k].trim().slice(0, 180) : "";
   if (
-    b.consent !== "on" ||
+    (op !== "estimate" && b.consent !== "on") ||
     !Array.isArray(b.lines) ||
     !b.lines.length ||
     b.lines.length > 50 ||
     !idPattern.test(b.ticket) ||
     !/^\d{5}$/.test(contact.postcode) ||
-    !/^\S+@\S+\.\S+$/.test(contact.email)
+    (op !== "estimate" && !/^\S+@\S+\.\S+$/.test(contact.email))
   )
     throw Error();
   if (
     op === "order" &&
-    (contact.postcode !== env.TEST_POSTCODE ||
-      !/^\d{1,7}$/.test(env.TEST_FREIGHT_IDR))
+    (!Object.hasOwn(enabled(env), b.method) ||
+      !Number.isSafeInteger(b.expected) ||
+      contact.name.length < 2 ||
+      contact.address.length < 5 ||
+      !/^([+]62|0)8[0-9]{7,12}$/.test(contact.phone.replace(/[ -]/g, "")))
   )
     throw Error();
   const lines = b.lines.map(({ sku, qty }) => {
@@ -66,7 +125,8 @@ export function payload(b, op, env) {
     ticket: b.ticket,
     lines,
     contact,
-    shipping: op === "order" ? Number(env.TEST_FREIGHT_IDR) : 0,
+    ...(op === "quote" ? { shipping: 0 } : route(env, contact, lines)),
+    ...(op === "order" ? { method: b.method, expected: b.expected } : {}),
   };
 }
 export async function commerce(req, env, op) {
@@ -79,9 +139,16 @@ export async function commerce(req, env, op) {
     return json({}, 403);
   if (!req.headers.get("content-type")?.startsWith("application/json"))
     return json({}, 415);
-  if (!ok.retail && !(ok.rfq && ["quote", "read"].includes(op)))
+  if (
+    !ok.retail &&
+    !(
+      ok.payments &&
+      ["notify", "read", "sweep", "reconcile", "expire", "cancel"].includes(op)
+    ) &&
+    !(ok.rfq && ["quote", "read"].includes(op))
+  )
     return json({}, 503);
-  if (!hook && (await limited(req, env, "trade"))) return json({}, 429);
+  if (!hook && (await limited(req, env, "trade/" + op))) return json({}, 429);
   const key = env.SUPABASE_SERVICE_ROLE_KEY;
   const rpc = async (d) => {
     const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/service_trade", {
@@ -99,6 +166,9 @@ export async function commerce(req, env, op) {
   };
   try {
     const b = JSON.parse(new TextDecoder().decode(await bounded(req, 20000)));
+    if (["estimate", "order", "quote"].includes(op))
+      await region(env, u.origin, b);
+    if (op === "estimate") return json(await rpc(payload(b, op, env)));
     if (job) {
       if (
         !env.JOB_TOKEN ||
@@ -129,13 +199,11 @@ export async function commerce(req, env, op) {
       const t = (await res.json()).trades.find((x) => x.id === b.id);
       if (!t) return s.reply({}, 404);
       if (op === "convert") {
-        if (
-          t.contact.postcode !== env.TEST_POSTCODE ||
-          t.shipping !== Number(env.TEST_FREIGHT_IDR)
-        )
-          return s.reply({}, 409);
+        const lane = route(env, t.contact, t.lines),
+          method = Object.keys(ok.methods)[0];
+        if (t.shipping !== lane.shipping) return s.reply({}, 409);
         const ticket = crypto.randomUUID();
-        await rpc({ op, id: b.id, ticket });
+        await rpc({ op, id: b.id, ticket, method, ...lane });
         return s.reply({ url: ticket });
       }
       if (t.kind !== "order") return s.reply({}, 409);
@@ -181,7 +249,18 @@ export async function commerce(req, env, op) {
           },
         });
       }
-      return json(await rpc(data));
+      const result = await rpc(data);
+      if (op !== "order" || result.status !== "pending_payment")
+        return json(result);
+      try {
+        const t = await rpc({ op: "claim", ticket: b.ticket });
+        if (t.payment_url) return json({ ...result, url: t.payment_url });
+        const url = await provider(env).create(t);
+        await rpc({ op: "attach", id: t.id, url });
+        return json({ ...result, url });
+      } catch {
+        return json({ ...result, attention: true }, 202);
+      }
     }
     if (!idPattern.test(b.ticket)) return json({}, 400);
     if (["read", "cancel"].includes(op))

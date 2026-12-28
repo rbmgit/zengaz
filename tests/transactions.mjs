@@ -43,7 +43,14 @@ export async function exercise({
       email: "test@example.invalid",
       company: "Test",
     };
-  const order = { op: "order", lines, contact, ticket: uuid(), shipping: 100 };
+  const order = {
+    op: "order",
+    lines,
+    contact,
+    ticket: uuid(),
+    expected: 555100,
+    shipping: 100,
+  };
   await assert.rejects(submit(order));
   await action(owner, "opening", 5, { sku });
   await sql(
@@ -193,6 +200,33 @@ export async function exercise({
   );
   await submit({ op: "sweep" });
   assert.deepEqual(await bal(), { sellable: 5, reserved: 0 });
+  await assert.rejects(submit({ ...order, ticket: uuid(), expected: 1 }));
+  for (const outcome of ["denied", "expired", "cancelled", "refunded"]) {
+    const ref=uuid(), o = await submit({ ...order, ticket: ref });
+    const event = {
+      op: "provider",
+      id: o.id,
+      amount: o.total,
+      status: "pending",
+      transaction: uuid(),
+    };
+    await submit(event);
+    await manage({ op: "note", id: o.id, note: "local review" });
+    if (outcome === "refunded") {
+      await submit({ ...event, status: "paid" });
+      await submit({ ...event, status: "refund_review" });
+      await assert.rejects(manage({ op: "processing", id: o.id }));
+    }
+    for (let i = 0; i < 2; i++) await submit({ ...event, status: outcome });
+    assert.deepEqual(await bal(), { sellable: 5, reserved: 0 });
+    assert.equal(
+      (await submit({ op: "read", ticket: ref })).payment_state,
+      outcome,
+    );
+  }
+  console.log(
+    "PASS total mismatch, owner notes, denial, expiry, cancellation and full refund replays, partial refund fulfillment guard",
+  );
   const last = { ...order, ticket: uuid() };
   await submit(last);
   await submit({ op: "cancel", ticket: last.ticket });

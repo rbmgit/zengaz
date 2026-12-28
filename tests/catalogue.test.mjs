@@ -15,12 +15,12 @@ test("37 unique SKUs and slugs, 74 unique images", () => {
     for (let k of ["src", "thumb", "standard"])
       assert.ok(fs.existsSync("public" + i[k]));
 });
-test("unconfirmed stock and preliminary prices retained", () => {
+test("unconfirmed stock and approved prices retained", () => {
   assert.ok(
     ps.every(
       (p) =>
         p.stock === null &&
-        p.price_status === "preliminary" &&
+        p.price_status === "approved" &&
         p.official_model === null &&
         p.price >= 175000 &&
         p.price <= 225000,

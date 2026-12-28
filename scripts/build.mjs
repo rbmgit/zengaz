@@ -1,4 +1,5 @@
-import {display} from "../src/content.mjs";import {privatePaths} from "../src/basket.mjs";
+import { display } from "../src/content.mjs";
+import { privatePaths } from "../src/basket.mjs";
 import { transformSync } from "esbuild";
 import fs from "node:fs";
 import path from "node:path";
@@ -18,17 +19,21 @@ for (const key of ["admin", "site"]) {
   fs.writeFileSync(filename, css);
 }
 // Leave the audited admin bundle untouched.
-const js = "dist/assets/site.js";
-fs.writeFileSync(
-  js,
-  transformSync(fs.readFileSync(js, "utf8"), {
-    minify: true,
-    target: "es2021",
-    charset: "utf8",
-  }).code,
-);
-for(const p of ps)display(p).images.forEach((x,i)=>fs.copyFileSync("public"+p.images[i].src,"dist"+x.src));
-for (const p of [...routes(ps),...privatePaths]) {
+for (const js of ["dist/assets/site.js", "dist/assets/checkout.js"]) {
+  fs.writeFileSync(
+    js,
+    transformSync(fs.readFileSync(js, "utf8"), {
+      minify: true,
+      target: "es2021",
+      charset: "utf8",
+    }).code,
+  );
+}
+for (const p of ps)
+  display(p).images.forEach((x, i) =>
+    fs.copyFileSync("public" + p.images[i].src, "dist" + x.src),
+  );
+for (const p of [...routes(ps), ...privatePaths]) {
   const f = path.join("dist", p, "index.html");
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, render(p, ps));
@@ -61,7 +66,14 @@ for (const r of [
   "users",
   "settings",
   "audit-logs",
-  "stocktake","verification","seo","editorial","orders","payments","quotes","customers",
+  "stocktake",
+  "verification",
+  "seo",
+  "editorial",
+  "orders",
+  "payments",
+  "quotes",
+  "customers",
 ]) {
   let dir = path.join("dist/admin", r);
   fs.mkdirSync(dir, { recursive: true });

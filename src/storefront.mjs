@@ -9,14 +9,14 @@ const close = `<button class="close" type="button" aria-label="Tutup">${I.close}
 const nav = `<a href="/collections/">Koleksi</a><a href="/lookbook/">Lookbook</a><a href="/partnership/">Kemitraan</a>`;
 export const header = `<a class="skip" href="#main">Lewati navigasi</a><header id="top">${logo(false)}<nav aria-label="Utama">${nav}</nav>
 <div class="tools"><a href="/collections/?search=1" class="seek" aria-label="Cari desain">${I.search}<span>Cari desain</span></a>
-<a class="ig" href="${ig}" aria-label="Instagram ZENGAZ Indonesia">${I.ig}</a>
+<a class="bag" href="/keranjang/" aria-label="Keranjang"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16l1 15H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg><span id="bagCount">0</span></a><a class="ig" href="${ig}" aria-label="Instagram ZENGAZ Indonesia">${I.ig}</a>
 <button id="menu" class="hamburger" aria-haspopup="dialog" aria-controls="nav" aria-label="Buka menu">${I.menu}</button></div></header>
-<dialog id="nav" aria-label="Navigasi"><div class="heading">Menu ${close}</div><nav>${nav}<a href="/penawaran/">Daftar grosir</a><a href="/about/">Tentang ZENGAZ</a><a href="/contact/">Kontak</a><a href="${ig}">@zengaz.id ${I.out}</a></nav></dialog>`;
+<dialog id="nav" aria-label="Navigasi"><div class="heading">Menu ${close}</div><nav>${nav}<a href="/pesanan/">Lacak pesanan</a><a href="/penawaran/">Daftar grosir</a><a href="/about/">Tentang ZENGAZ</a><a href="/contact/">Kontak</a><a href="${ig}">@zengaz.id ${I.out}</a></nav></dialog>`;
 export const footer = `<footer id="kontak">
 <div id="kemitraan"><h2><a href="/partnership/">KEMITRAAN</a></h2><p>Tertarik menghadirkan ZENGAZ di tokomu?</p><a href="${ig}">Hubungi kami di Instagram ${I.out}</a></div>
 <div class="foot">${logo(true)}<nav aria-label="Informasi"><a href="/collections/">Koleksi</a><a href="/lookbook/">Lookbook</a><a href="/about/" id="tentang">Tentang ZENGAZ</a><a href="/contact/">Kontak</a><a href="/safety/">Keselamatan</a></nav>
 <a href="#top" class="top" aria-label="Kembali ke atas">${I.up}</a></div>
-<div class="legal"><span>© ZENGAZ Indonesia</span><div><a href="/panduan/">Panduan</a><a href="/privacy/">Privasi</a><a href="/terms/">Ketentuan</a><a href="https://zengaz.com/">ZENGAZ Global ↗</a></div><span>Khusus dewasa. Jauhkan dari jangkauan anak-anak.</span></div>
+<div class="legal"><span>© ZENGAZ Indonesia</span><div><a href="/pesanan/">Lacak pesanan</a><a href="/panduan/">Panduan</a><a href="/privacy/">Privasi</a><a href="/terms/">Ketentuan</a><a href="https://zengaz.com/">ZENGAZ Global ↗</a></div><span>Khusus dewasa. Jauhkan dari jangkauan anak-anak.</span></div>
 </footer>`;
 
 const sku = (n) => (n === 37 ? "CL-" : "ZG-") + String(n).padStart(4, "0");
@@ -32,9 +32,9 @@ export function img(i, p, main = false, alternate = false) {
   const sizes = main
     ? "(max-width:700px) 92vw, 44vw"
     : "(max-width:700px) 45vw, (max-width:1090px) 32vw, 23vw";
-  return `<img ${main ? 'id="mainPhoto" fetchpriority="high"' : 'loading="lazy"'} src="${e(i.src)}" ${alternate ? 'fetchpriority="low"' : ""} ${i.thumb && i.standard ? `srcset="${e(i.thumb)} 400w, ${e(i.standard)} 800w" sizes="${sizes}"` : ""} width="800" height="800" alt="${e(p.name + " — " + i.label)}">`;
+  return `<img ${main ? 'id="mainPhoto" fetchpriority="high"' : 'loading="lazy"'} src="${e(i.src)}" ${alternate ? 'fetchpriority="low"' : ""} ${i.thumb && i.standard ? `srcset="${e(i.thumb)} 400w, ${e(i.standard)} 800w" sizes="${sizes}"` : ""} width="800" height="800" alt="${e(p.brand + " " + p.name + " — " + i.label)}">`;
 }
-const price = (p) => (p.price ? rup(p.price) : "Tanya harga ↗");
+const price = (p) => (p.price ? rup(p.price) : "");
 export function card(p, heading = "h3") {
   const [first, alt] = p.images;
   const terms = [
@@ -48,9 +48,9 @@ export function card(p, heading = "h3") {
   ]
     .join(" ")
     .toLowerCase();
-  return `<article class="product card" data-featured="${p.featured ? 1 : 0}" data-id="${e(p.legacy_id)}" data-sku="${e(p.sku)}" data-price="${e(p.price)}" data-collection="${e(p.collection)}" data-title="${e(p.name)}" data-name="${e(terms)}"><a class="tile" href="${product(p)}"><div class="photo ${classFor(first)}">${img(first, p)}${alt ? `<template>${img(alt, p, false, true)}</template>` : ""}</div>
+  return `<article class="product card" data-ready="${p.retail ? "yes" : "no"}" data-available="${p.available ? "yes" : "no"}" data-featured="${p.featured ? 1 : 0}" data-id="${e(p.legacy_id)}" data-sku="${e(p.sku)}" data-price="${e(p.price)}" data-collection="${e(p.collection)}" data-title="${e(p.name)}" data-name="${e(terms)}"><a class="tile" href="${product(p)}"><div class="photo ${classFor(first)}">${img(first, p)}${alt ? `<template>${img(alt, p, false, true)}</template>` : ""}</div>
  <div class="names"><${heading} class="productName">${e(p.name)}</${heading}><span>${price(p)}</span></div><small>${e(p.collection)}</small></a>
- ${alt ? `<button class="switch" title="Ganti foto" aria-label="Ganti foto ${e(p.name)}" aria-pressed="false">${I.turn}</button>` : ""}</article>`;
+ ${alt ? `<button class="switch" title="Ganti foto" aria-label="Ganti foto ${e(p.name)}" aria-pressed="false">${I.turn}</button>` : ""}${heading === "h2" ? `<a class="peek" data-quick="${e(p.sku)}" href="${product(p)}" aria-label="Lihat cepat ${e(p.name)}">Lihat cepat</a>` : ""}</article>`;
 }
 export const grid = (ps, id = "", heading = "h3") =>
   `<div class="grid" ${id}>${ps.map((p) => card(p, heading)).join("")}</div>`;
@@ -64,7 +64,13 @@ function curated(ps) {
     order.includes(p.sku) ? order.indexOf(p.sku) : order.length;
   return [...ps].sort((a, b) => rank(a) - rank(b));
 }
-export function catalogue(ps, home = false, category = "") {
+export function catalogue(
+  ps,
+  home = false,
+  category = "",
+  allGroups,
+  description,
+) {
   const groups = groupList(ps);
   const query = `<label class="search">Cari desain<input type="search" id="q" autocomplete="off" placeholder="Nama, koleksi, atau SKU"></label>`;
   const heading = home ? "h2" : "h1";
@@ -73,6 +79,7 @@ export function catalogue(ps, home = false, category = "") {
   return `<section id="koleksi" class="catalogue ${home ? "home" : "index"}">
  <div class="bar"><${heading}>${title}<span>.</span></${heading}>${category ? '<a href="/collections/">Semua koleksi ↗</a>' : tabs}
  <button id="showfilters" aria-haspopup="dialog" aria-controls="drawer">${I.filter} Filter</button></div>
+ ${description ? `<p class="seriesIntro">${e(description)} <a href="/panduan/membaca-motif/">Panduan motif ↗</a></p>` : ""}
  ${home ? "" : `<div class="find">${query}<button id="copy">Bagikan tautan ${I.out}</button></div>`}
  <dialog id="drawer" aria-labelledby="refine"><div class="heading"><h3 id="refine">Cari &amp; filter</h3>${close}</div><form method="dialog">${home ? query : ""}
  <label>Koleksi<select id="collection"><option value="">Semua koleksi</option>${opts(groups.map((c) => [c, c]))}</select></label>
@@ -82,7 +89,16 @@ export function catalogue(ps, home = false, category = "") {
  <div id="result" hidden><span id="count" role="status">${ps.length} desain</span>${home ? `<button id="copy" aria-label="Bagikan tautan">${I.out}</button>` : ""}<button id="clear" class="reset">Atur ulang ${I.close}</button></div>
  ${grid(home ? curated(ps) : ps, 'id="products"', home ? "h3" : "h2")}<div id="empty" class="empty" hidden>Tidak ada desain yang cocok.</div>
  <div class="bottom">${home ? `<button id="more" hidden>Lihat semua desain ${I.more}</button>` : ""}<small><a href="/penawaran/">Minta penawaran grosir ↗</a></small></div>
- ${!home ? `<nav class="group-links" aria-label="Halaman koleksi">${groups.map((g) => `<a href="/collections/${slug(g)}/">${e(g)}</a>`).join("")}</nav>` : ""}</section>`;
+ ${
+   !home
+     ? `<nav class="group-links" aria-label="Halaman koleksi">${(
+         allGroups || groups
+       )
+         .filter((g) => g !== category)
+         .map((g) => `<a href="/collections/${slug(g)}/">${e(g)}</a>`)
+         .join("")}</nav>`
+     : ""
+ }</section>${home ? "" : quick}`;
 }
 const poseHeight = {
   1: 426,
@@ -115,7 +131,7 @@ const scenes = [
   [3, 3],
   [4, 6],
 ];
-const quick = `<dialog id="quick" aria-labelledby="name">${close}<div class="quickart"><img alt=""></div><div class="info"><small id="code"></small><h3 id="name"></h3><p id="cost"></p><a href="/penawaran/" id="quickQuote">Minta penawaran grosir ↗</a><button id="flip" class="go">${I.turn} <span>Ganti foto</span></button><a id="details" href="/collections/">Lihat detail ${I.right}</a><p class="caption">Nama desain untuk referensi katalog.</p></div></dialog>`;
+const quick = `<dialog id="quick" aria-labelledby="name">${close}<div class="quickart"><img alt=""></div><div class="info"><small id="code"></small><h3 id="name"></h3><p id="cost"></p><div class="trade"><small id="quickStock"></small><label>Jumlah <input id="quickQty" type="number" required min="1" max="999" value="1"></label><button id="quickBuy" class="go" disabled>Beli Sekarang</button><button id="quickCart" disabled>Tambah ke Keranjang</button></div><button id="flip" class="go">${I.turn} <span>Ganti foto</span></button><a id="details" href="/collections/">Lihat detail ${I.right}</a></div></dialog>`;
 export function lookbook(ps, home = false) {
   const h = home ? "h2" : "h1",
     entries = scenes.filter(([, id]) => design(ps, id));

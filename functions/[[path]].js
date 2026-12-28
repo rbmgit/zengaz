@@ -33,6 +33,13 @@ export async function onRequest(ctx) {
       u.pathname = p === "/" ? "/" : p + "/";
     return Response.redirect(u.href, 308);
   }
+  if (
+    u.pathname.endsWith("/index.html") &&
+    !u.pathname.startsWith("/assets/")
+  ) {
+    u.pathname = u.pathname.slice(0, -10);
+    return Response.redirect(u.href, 308);
+  }
   if (p.startsWith("/api/trade/")) return commerce(request, env, p.slice(11));
   if (u.search || privatePaths.includes(p))
     security["X-Robots-Tag"] = "noindex, follow";
@@ -179,9 +186,31 @@ export async function onRequest(ctx) {
     const data = await r.json(),
       ps = Array.isArray(data) ? data : data.products;
     if (!Array.isArray(ps)) throw Error();
+    // Stable order across SQL and build, including CL-0037.
+    ps.sort((a, b) =>
+      (a.legacy_id || "~" + a.sku).localeCompare(
+        b.legacy_id || "~" + b.sku,
+        "en",
+        { numeric: true },
+      ),
+    );
+    const aliases = new Map();
+    for (const item of ps) {
+      const paths = (data.paths || []).filter((r) => r.sku === item.sku);
+      const current = paths.find((r) => r.active);
+      if (!current) continue;
+      for (const s of [item.slug, ...paths.map((x) => x.slug)])
+        if (s !== current.slug)
+          aliases.set("/product/" + s + "/", "/product/" + current.slug + "/");
+      item.slug = current.slug;
+    }
+    const resolvePath = (x) => aliases.get(x) || x;
     ps.flags = flags(env, u);
-    for (const x of ps)
+    for (const x of ps) {
       x.retail = !!(ps.flags.retail && x.available && x.checked && x.price);
+      x.offerEligible =
+        x.retail && ps.flags.live && env.SEARCH_OFFERS_APPROVED === "true";
+    }
     ps.meta = {};
     ps.articles = [];
     for (const x of data.pages || [])
@@ -194,9 +223,19 @@ export async function onRequest(ctx) {
     const valid = new Set(
       routes(ps).map((path) => (path === "/" ? path : path + "/")),
     );
-    for (const a of ps.articles) a.links = a.links.filter((l) => valid.has(l));
+    for (const a of ps.articles)
+      a.links = a.links.map(resolvePath).filter((l) => valid.has(l));
     const here = p === "/" ? "/" : p + "/";
+    const redirected = resolvePath(here.replace(/^\/produk\//, "/product/"));
+    if (redirected !== here && valid.has(redirected))
+      return Response.redirect(u.origin + redirected + u.search, 308);
     for (const x of data.pages || []) {
+      if (x.kind === "seo") {
+        x.id = resolvePath(x.id);
+        if (x.data.canonical) x.data.canonical = resolvePath(x.data.canonical);
+      }
+      if (x.kind === "redirect") x.data.target = resolvePath(x.data.target);
+
       if (
         x.kind === "seo" &&
         valid.has(x.id) &&
@@ -244,6 +283,8 @@ export async function onRequest(ctx) {
       u.pathname = p + "/";
       return Response.redirect(u.href, 308);
     }
+    if (html.includes('name="robots" content="noindex'))
+      security["X-Robots-Tag"] = "noindex, nofollow";
     if (/^[\w-]{10,160}$/.test(env.SEARCH_CONSOLE_VERIFICATION || ""))
       html = html.replace(
         "</head>",

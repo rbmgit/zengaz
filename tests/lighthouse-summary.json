@@ -5,24 +5,24 @@
     "form": "mobile",
     "throttling": "simulate",
     "scores": {
-      "performance": 98,
+      "performance": 97,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100
     },
     "metrics": {
-      "first-contentful-paint": 1061.53,
-      "largest-contentful-paint": 2339.4125,
+      "first-contentful-paint": 1206.364,
+      "largest-contentful-paint": 2482.955,
       "cumulative-layout-shift": 0,
-      "total-blocking-time": 30,
-      "total-byte-weight": 638100
+      "total-blocking-time": 1,
+      "total-byte-weight": 649633
     },
     "warnings": [],
     "failures": [
+      "unminified-css",
       "unused-css-rules",
       "cache-insight",
       "document-latency-insight",
-      "forced-reflow-insight",
       "image-delivery-insight",
       "lcp-discovery-insight",
       "network-dependency-tree-insight",
@@ -35,21 +35,21 @@
     "form": "mobile",
     "throttling": "simulate",
     "scores": {
-      "performance": 100,
+      "performance": 99,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100
     },
     "metrics": {
-      "first-contentful-paint": 1061.794,
-      "largest-contentful-paint": 1811.7940000000003,
+      "first-contentful-paint": 1203.138,
+      "largest-contentful-paint": 1878.138,
       "cumulative-layout-shift": 0,
-      "total-blocking-time": 44.5,
-      "total-byte-weight": 492770
+      "total-blocking-time": 20.5,
+      "total-byte-weight": 474174
     },
     "warnings": [],
     "failures": [
-      "max-potential-fid",
+      "unminified-css",
       "unused-css-rules",
       "cache-insight",
       "document-latency-insight",
@@ -71,14 +71,15 @@
       "seo": 100
     },
     "metrics": {
-      "first-contentful-paint": 911.838,
-      "largest-contentful-paint": 1811.8380000000002,
+      "first-contentful-paint": 1052.137,
+      "largest-contentful-paint": 1802.1370000000002,
       "cumulative-layout-shift": 0,
-      "total-blocking-time": 0,
-      "total-byte-weight": 247207
+      "total-blocking-time": 11,
+      "total-byte-weight": 256886
     },
     "warnings": [],
     "failures": [
+      "unminified-css",
       "unused-css-rules",
       "cache-insight",
       "document-latency-insight",

@@ -1,6 +1,42 @@
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
+// ../src/region-index.mjs
+var region_index_default = { "11": ["Aceh", "b8c6360ce3bacab3f512782adb8fe8ed18abfffc16615fce9825e2303bfbbecb"], "12": ["Sumatera Utara", "2c086fd6949c3df3adddc3659fbfdf5cc3ca335f2275b991e24f7a065df3d088"], "13": ["Sumatera Barat", "f694bdea3c7d27e99eb9234565aad5cd6293aa4809d89019b90ed947a46ab384"], "14": ["Riau", "9ed8300828666bbe69567832f4917b8c25d91379eeeebadfadc0a1027d9b8c8c"], "15": ["Jambi", "8216c0132d08a66aebb935f42a9812bb57439bf169551b65cfd2274c190f7c0e"], "16": ["Sumatera Selatan", "19544c2ea462f73f338e0474e5abd9cba8acf1ae268f0ce052e353906056b87a"], "17": ["Bengkulu", "be9a903558c196a51c445b521bc6b797396679924f8c7119c8ddea25b2b3b340"], "18": ["Lampung", "50a6a813904b54a2a5d843d3cdd22ebac9476e384c06002ef57eece746958b9e"], "19": ["Kepulauan Bangka Belitung", "f79cf13f163b695a29a3074bf9a052ad44f08a7af57e1aac707b6812aa24a90d"], "21": ["Kepulauan Riau", "d397b077fc3631a8fb7db01aec6e40fd624c8eb2883fbd60aeb02cddbd3edaf5"], "31": ["Daerah Khusus Ibukota Jakarta", "acb96589356b8497de3661e10ea2cfe925570185b524ed90a8071536815b6271"], "32": ["Jawa Barat", "d40b83e2215687036dc12e78604d4a5f520bc258597d4a3d5ec672880617ca81"], "33": ["Jawa Tengah", "cb2cc0d880fb0ddb026717e0e1d3dd3c69a78c5cb638a7ee5e7398048511e4b0"], "34": ["Daerah Istimewa Yogyakarta", "5f528917957af1951a8f2fc9ea43b5ec353bc72f42f0ac4975402c85d942c9a5"], "35": ["Jawa Timur", "1100d66b4edab019211a094331e152f9d3801a9f1ce1418965a5e1ec10e7c01e"], "36": ["Banten", "4aa2061abf976e8154dd527b6ec187c4ed13d47773bb2e51d9d304beb525f27a"], "51": ["Bali", "5732ea4527668b8eb6388d926638bb5dd9d058bd49e81e15cd5372282ab942bb"], "52": ["Nusa Tenggara Barat", "a1ac9ebea6407e51fe31f5b6de3d42f64a5855a4cef50c9bc7f5deae073f93f1"], "53": ["Nusa Tenggara Timur", "a7b59ce58b8e7cdd7516b82413f591dc235c2b725a5f0494d9988e8541ac2bfa"], "61": ["Kalimantan Barat", "f9e3d01a5a3ca26d75719b4a99fc7d607aae8dd1ace01108924293a0a0f67317"], "62": ["Kalimantan Tengah", "f089489a3459cf8fae6ee2881da0ce88cfbaf327eab1f3865a2ea237a240721f"], "63": ["Kalimantan Selatan", "8fa828be219d32f59bc03fadc87c811b4503a3a7aae0f0b4d95f2ad8213b708d"], "64": ["Kalimantan Timur", "6bffbdd22444f4afcccb7c9306f40e258b92fa37355a11461bc97276b91f2cfb"], "65": ["Kalimantan Utara", "9e96cd9f565bddfa735c7708902ba70ce0c4e7fc5eded1add6bdfe05f33dcd55"], "71": ["Sulawesi Utara", "b7693144038ebf7595d19e48dba404a785a67a6b16d2480abdd1d79def862697"], "72": ["Sulawesi Tengah", "1dcb475e3f501901daa5be49fd2b208ccbb79518f9afc802e7ef10976071bcc2"], "73": ["Sulawesi Selatan", "414cb40e4ca56760b162649047a8bd73ee9942f97e974ae86a112f4377d32f05"], "74": ["Sulawesi Tenggara", "9cef5fcd73a458c1855413a12ed396ae0e5f9eeac7e4f9ccc84062b2abdbbe5a"], "75": ["Gorontalo", "2968eecead7de838e1aab956a86c0ffd804fd814f1b7322fae085689203660fc"], "76": ["Sulawesi Barat", "77b7ecba04864dee91f9d549f6b7f2dd2e770dddf43cadb0733e4ad7e43e3f55"], "81": ["Maluku", "f1f9f0f7df4114e11441b9265fba90e3cd6fec9aab3df2a830cbfa56f97a169b"], "82": ["Maluku Utara", "508b35397494dccad59bf3f6a7815295a16e98f349e4524132fbcb1114547f88"], "91": ["Papua", "348eecabc6d7ba05a9f2e8cff823fd672558f8ec051bc61e8836bb7b2c6c3b3f"], "92": ["Papua Barat", "9b31428e7880b82e24bc65320367e992513dcade9d83122e05478936eb89fe8e"], "93": ["Papua Selatan", "4a49eee625b8dcc159ca35c0ffa8c776045587724514a6d324dbabd66ab5e7a6"], "94": ["Papua Tengah", "bb7130cdcde71d4a90f1c522ae22f1db51023d221599e1fe2ef8b6a27c18649f"], "95": ["Papua Pegunungan", "ec6abdb81a3abf2d7dfa6a0eb2bb6ead4d8a0078e31a3aa1f8c1955b944df1c9"], "96": ["Papua Barat Daya", "0d5761feedea005f311316c60139493fb8fcf03fc18e57bfe6dcc65d964718b6"] };
+
+// ../src/regions.mjs
+async function region(env, origin, b) {
+  const code = b.villageCode;
+  if (typeof code !== "string" || !/^\d\d\.\d\d\.\d\d\.\d{4}$/.test(code))
+    throw Error("Village");
+  const province = code.slice(0, 2);
+  const entry = region_index_default[province];
+  if (!entry || b.province !== entry[0]) throw Error("Province");
+  const r = await env.ASSETS.fetch(
+    new Request(new URL("/assets/regions/" + province + ".json", origin))
+  );
+  if (!r.ok) throw Error("Dataset");
+  const bytes = await r.arrayBuffer();
+  const digest = Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+    (n) => n.toString(16).padStart(2, "0")
+  ).join("");
+  if (digest !== entry[1]) throw Error("Dataset revision");
+  const tree = JSON.parse(new TextDecoder().decode(bytes));
+  let parent = province;
+  for (const [end, label] of [
+    [5, "city"],
+    [8, "district"],
+    [13, "village"]
+  ]) {
+    const row = tree[parent]?.find(([id]) => id === code.slice(0, end));
+    if (!row || b[label] !== row[1] || end === 13 && row[2] !== b.postcode)
+      throw Error("Region mismatch");
+    parent = row[0];
+  }
+}
+__name(region, "region");
+
 // ../src/gateway.mjs
 var json = /* @__PURE__ */ __name((x, status = 200) => new Response(JSON.stringify(x), {
   status,
@@ -263,6 +299,36 @@ async function media(request, env) {
 __name(media, "media");
 
 // ../src/payment.mjs
+var channels = {
+  other_qris: "QRIS",
+  bca_va: "BCA Virtual Account",
+  echannel: "Mandiri Bill Payment",
+  bni_va: "BNI Virtual Account",
+  bri_va: "BRI Virtual Account",
+  permata_va: "Permata Virtual Account",
+  cimb_va: "CIMB Virtual Account",
+  bsi_va: "BSI Virtual Account",
+  gopay: "GoPay",
+  shopeepay: "ShopeePay"
+};
+function enabled(env) {
+  return Object.fromEntries(
+    Object.entries(channels).filter(
+      ([key]) => (env.MIDTRANS_METHODS || "").split(",").map((x) => x.trim()).includes(key)
+    )
+  );
+}
+__name(enabled, "enabled");
+function live(env) {
+  return env.PAYMENT_MODE === "production" && !!env.MIDTRANS_PRODUCTION_KEY?.startsWith("Mid-server-") && [
+    "MERCHANT_APPROVED",
+    "CATEGORY_APPROVED",
+    "SHIPPING_APPROVED",
+    "LEGAL_APPROVED",
+    "OWNER_LIVE_APPROVAL"
+  ].every((k) => env[k] === "true");
+}
+__name(live, "live");
 var encoder = new TextEncoder();
 async function signatureOK(d, key) {
   if (!key || !/^\d{3}$/.test(d.status_code) || !/^[a-f0-9]{128}$/.test(d.signature_key))
@@ -294,18 +360,22 @@ function normalize(d, id) {
       cancel: "cancelled",
       deny: "denied",
       pending: "pending",
-      refund: "refund_review"
+      refund: "refunded",
+      partial_refund: "refund_review",
+      failure: "denied"
     }[state] || "review"
   };
 }
 __name(normalize, "normalize");
 function provider(env) {
-  const key = env.MIDTRANS_SANDBOX_KEY;
-  if (env.PAYMENT_MODE !== "sandbox" || !key?.startsWith("SB-Mid-server-"))
+  const prod2 = live(env), key = prod2 ? env.MIDTRANS_PRODUCTION_KEY : env.MIDTRANS_SANDBOX_KEY;
+  if (!prod2 && (env.PAYMENT_MODE !== "sandbox" || !key?.startsWith("SB-Mid-server-") || env.TEST_ELIGIBLE !== "true"))
     throw Error("Disabled");
+  const suffix = prod2 ? "midtrans.com" : "sandbox.midtrans.com", app = "https://app." + suffix;
   async function send(url, body) {
     const r = await fetch(url, {
       redirect: "error",
+      signal: AbortSignal.timeout(1e4),
       method: body ? "POST" : "GET",
       headers: {
         Authorization: "Basic " + btoa(key + ":"),
@@ -321,24 +391,26 @@ function provider(env) {
   return {
     verify: /* @__PURE__ */ __name((d) => signatureOK(d, key), "verify"),
     async create(t) {
+      if (!Object.hasOwn(enabled(env), t.method)) throw Error("Method");
       const minutes = Math.min(
         25,
         Math.floor((Date.parse(t.deadline) - Date.now()) / 6e4) - 1
       );
       if (!(minutes >= 1)) throw Error("Expired");
-      const d = await send(
-        "https://app.sandbox.midtrans.com/snap/v1/transactions",
-        {
-          transaction_details: { order_id: t.id, gross_amount: t.total },
-          expiry: { unit: "minutes", duration: minutes }
-        }
-      );
-      if (new URL(d.redirect_url).origin !== "https://app.sandbox.midtrans.com")
+      const d = await send(app + "/snap/v1/transactions", {
+        enabled_payments: [t.method],
+        callbacks: {
+          finish: "https://" + (prod2 ? "zengaz.id" : env.TEST_HOST) + "/pesanan/"
+        },
+        transaction_details: { order_id: t.id, gross_amount: t.total },
+        expiry: { unit: "minutes", duration: minutes }
+      });
+      if (new URL(d.redirect_url).origin !== app)
         throw Error("Unexpected host");
       return d.redirect_url;
     },
     async status(id, expire = false) {
-      const base = "https://api.sandbox.midtrans.com/v2/" + encodeURIComponent(id);
+      const base = "https://api." + suffix + "/v2/" + encodeURIComponent(id);
       if (expire) await send(base + "/expire", {});
       return normalize(await send(base + "/status"), id);
     }
@@ -351,10 +423,40 @@ var idPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9
 function flags(env, url) {
   const site = env.TURNSTILE_SITE_KEY;
   const permitted = !!(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && site && env.TURNSTILE_SECRET_KEY && env.PRIVACY_APPROVED === "true");
-  const retail = permitted && url.hostname === env.TEST_HOST && env.INDEX_PUBLIC !== "true" && !["zengaz.id", "www.zengaz.id"].includes(url.hostname) && env.PAYMENT_MODE === "sandbox" && !!env.MIDTRANS_SANDBOX_KEY?.startsWith("SB-Mid-server-") && !!env.TEST_POSTCODE && !!env.TRADE_ACTOR && env.TEST_ELIGIBLE === "true";
-  return { retail, site, rfq: permitted && env.RFQ_ENABLED === "true" };
+  const methods = enabled(env);
+  const production = live(env) && url.origin === "https://zengaz.id";
+  const sandbox = url.hostname === env.TEST_HOST && !["zengaz.id", "www.zengaz.id"].includes(url.hostname) && env.INDEX_PUBLIC !== "true" && env.PAYMENT_MODE === "sandbox" && env.TEST_ELIGIBLE === "true" && !!env.MIDTRANS_SANDBOX_KEY?.startsWith("SB-Mid-server-");
+  const payments = !!((production || sandbox) && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.TRADE_ACTOR);
+  return {
+    site,
+    methods,
+    payments,
+    live: production,
+    retail: !!(payments && permitted && Object.keys(methods).length && lanes(env).length),
+    rfq: permitted && env.RFQ_ENABLED === "true"
+  };
 }
 __name(flags, "flags");
+function lanes(env) {
+  try {
+    return JSON.parse(env.SHIPPING_LANES).filter(
+      (l) => l.approved === true && l.mode === env.PAYMENT_MODE && l.reference?.trim() && Date.parse(l.until) > Date.now() && l.service?.trim() && Number.isInteger(l.fee) && l.fee >= 0 && l.fee < 1e8 && Number.isInteger(l.maxUnits) && Array.isArray(l.skus)
+    );
+  } catch {
+    return [];
+  }
+}
+__name(lanes, "lanes");
+function route(env, c, lines) {
+  const lane = lanes(env).find(
+    (l) => l.postcode === c.postcode && (!l.villageCodes || l.villageCodes.includes(c.villageCode)) && ["province", "city", "district"].every(
+      (k) => c[k] && l[k]?.trim().toLowerCase() === c[k].trim().toLowerCase()
+    ) && lines.every((x) => l.skus.includes(x.sku)) && lines.reduce((n, x) => n + x.qty, 0) <= l.maxUnits
+  );
+  if (!lane) throw Error("Destination");
+  return { shipping: lane.fee, service: lane.service };
+}
+__name(route, "route");
 function payload(b, op, env) {
   const contact = {};
   for (const k of [
@@ -364,12 +466,17 @@ function payload(b, op, env) {
     "address",
     "postcode",
     "notes",
-    "company"
+    "company",
+    "province",
+    "village",
+    "villageCode",
+    "city",
+    "district"
   ])
     contact[k] = typeof b[k] === "string" ? b[k].trim().slice(0, 180) : "";
-  if (b.consent !== "on" || !Array.isArray(b.lines) || !b.lines.length || b.lines.length > 50 || !idPattern.test(b.ticket) || !/^\d{5}$/.test(contact.postcode) || !/^\S+@\S+\.\S+$/.test(contact.email))
+  if (op !== "estimate" && b.consent !== "on" || !Array.isArray(b.lines) || !b.lines.length || b.lines.length > 50 || !idPattern.test(b.ticket) || !/^\d{5}$/.test(contact.postcode) || op !== "estimate" && !/^\S+@\S+\.\S+$/.test(contact.email))
     throw Error();
-  if (op === "order" && (contact.postcode !== env.TEST_POSTCODE || !/^\d{1,7}$/.test(env.TEST_FREIGHT_IDR)))
+  if (op === "order" && (!Object.hasOwn(enabled(env), b.method) || !Number.isSafeInteger(b.expected) || contact.name.length < 2 || contact.address.length < 5 || !/^([+]62|0)8[0-9]{7,12}$/.test(contact.phone.replace(/[ -]/g, ""))))
     throw Error();
   const lines = b.lines.map(({ sku: sku2, qty }) => {
     if (!/^(ZG|CL)-\d{4,}$/.test(sku2) || !Number.isInteger(qty) || qty < 1 || qty > 999)
@@ -381,7 +488,8 @@ function payload(b, op, env) {
     ticket: b.ticket,
     lines,
     contact,
-    shipping: op === "order" ? Number(env.TEST_FREIGHT_IDR) : 0
+    ...op === "quote" ? { shipping: 0 } : route(env, contact, lines),
+    ...op === "order" ? { method: b.method, expected: b.expected } : {}
   };
 }
 __name(payload, "payload");
@@ -392,9 +500,9 @@ async function commerce(req, env, op) {
     return json({}, 403);
   if (!req.headers.get("content-type")?.startsWith("application/json"))
     return json({}, 415);
-  if (!ok.retail && !(ok.rfq && ["quote", "read"].includes(op)))
+  if (!ok.retail && !(ok.payments && ["notify", "read", "sweep", "reconcile", "expire", "cancel"].includes(op)) && !(ok.rfq && ["quote", "read"].includes(op)))
     return json({}, 503);
-  if (!hook && await limited(req, env, "trade")) return json({}, 429);
+  if (!hook && await limited(req, env, "trade/" + op)) return json({}, 429);
   const key = env.SUPABASE_SERVICE_ROLE_KEY;
   const rpc = /* @__PURE__ */ __name(async (d) => {
     const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/service_trade", {
@@ -412,6 +520,9 @@ async function commerce(req, env, op) {
   }, "rpc");
   try {
     const b = JSON.parse(new TextDecoder().decode(await bounded(req, 2e4)));
+    if (["estimate", "order", "quote"].includes(op))
+      await region(env, u.origin, b);
+    if (op === "estimate") return json(await rpc(payload(b, op, env)));
     if (job) {
       if (!env.JOB_TOKEN || req.headers.get("authorization") !== "Bearer " + env.JOB_TOKEN)
         return json({}, 403);
@@ -435,10 +546,10 @@ async function commerce(req, env, op) {
       const t = (await res.json()).trades.find((x) => x.id === b.id);
       if (!t) return s.reply({}, 404);
       if (op === "convert") {
-        if (t.contact.postcode !== env.TEST_POSTCODE || t.shipping !== Number(env.TEST_FREIGHT_IDR))
-          return s.reply({}, 409);
+        const lane = route(env, t.contact, t.lines), method = Object.keys(ok.methods)[0];
+        if (t.shipping !== lane.shipping) return s.reply({}, 409);
         const ticket = crypto.randomUUID();
-        await rpc({ op, id: b.id, ticket });
+        await rpc({ op, id: b.id, ticket, method, ...lane });
         return s.reply({ url: ticket });
       }
       if (t.kind !== "order") return s.reply({}, 409);
@@ -484,7 +595,18 @@ async function commerce(req, env, op) {
           }
         });
       }
-      return json(await rpc(data));
+      const result = await rpc(data);
+      if (op !== "order" || result.status !== "pending_payment")
+        return json(result);
+      try {
+        const t = await rpc({ op: "claim", ticket: b.ticket });
+        if (t.payment_url) return json({ ...result, url: t.payment_url });
+        const url = await provider(env).create(t);
+        await rpc({ op: "attach", id: t.id, url });
+        return json({ ...result, url });
+      } catch {
+        return json({ ...result, attention: true }, 202);
+      }
     }
     if (!idPattern.test(b.ticket)) return json({}, 400);
     if (["read", "cancel"].includes(op))
@@ -554,12 +676,12 @@ function display(p) {
     (i) => Number(i.src.match(/products\/(\d+)\.webp$/)?.[1]) >= 2 * n - 1 && Number(i.src.match(/products\/(\d+)\.webp$/)?.[1]) <= 2 * n
   );
   const ok = p.checked === true;
-  const price2 = ok && p.price_status === "approved" && p.price > 0 ? p.price : null;
+  const price2 = (ok || p.owner_retail) && p.price_status === "approved" && p.price > 0 ? p.price : null;
   return {
     ...p,
     price: price2,
     stock: ok ? p.stock : null,
-    name: ok ? p.name : original ? pair[0] : p.sku,
+    name: ok || p.owner_retail ? p.name : original ? pair[0] : p.sku,
     description: ok && p.description && !/sementara|^Varian |indikatif/i.test(p.description) ? p.description : original ? pair[1] : "Lihat foto dan gunakan kode " + p.sku + " saat menghubungi kami.",
     indexable: !!(ok || original),
     seo_title: ok ? p.seo_title : null,
@@ -580,13 +702,24 @@ var collections = {
 };
 var guides = [
   {
+    slug: "merawat-desain",
+    title: "Menjaga motif korek saat disimpan",
+    description: "Cara memisahkan koleksi dari benda yang menggores, mendokumentasikan kondisi motif, dan memeriksa petunjuk pada kemasan.",
+    links: ["/safety/", "/panduan/membaca-motif/"],
+    body: `Mulai dari sisi yang paling sering bergesekan. Kalau kunci atau uang logam menyentuh permukaan bergambar, pisahkan benda-benda itu sebelum menyimpan koleksi. Simpan kemasan asli bersama kode desain agar petunjuk modelnya mudah ditemukan.
+
+Untuk mencatat kondisi awal, foto kedua sisi di bawah cahaya tidak langsung. Ambil satu foto tambahan di dekat sambungan tutup. Saat membandingkan foto, gunakan arah cahaya yang sama. Pada pola perak dan gradasi, pantulan cahaya bisa menyerupai perubahan warna.
+
+Jangan menyimpulkan bahan pelapis dari foto katalog. Sebelum memakai cairan pembersih, cek petunjuk produsen untuk model tersebut. Jika petunjuk tidak tersedia, jangan bereksperimen dengan pelarut atau bahan abrasif. Hindari panas dan simpan jauh dari jangkauan anak-anak.`
+  },
+  {
     slug: "membaca-motif",
     title: "Bagaimana motif berubah saat tutup dibuka?",
     description: "Bandingkan mulut hiu, helm astronaut dan langit kota melalui dua foto dari setiap desain korek ZENGAZ.",
     links: ["/collections/shark/", "/collections/graphic/"],
-    body: `Garis sambungan bisa menjadi bagian dari ilustrasi. Mulailah dengan Hiu sian. Dalam posisi tertutup, kedua baris gigi hampir bertemu. Ganti foto dan perhatikan bagaimana bagian atas mulut bergerak bersama tutup. Bandingkan dengan Hiu putih untuk melihat perbedaan kontras di tepi gigi.
+    body: `Garis sambungan bisa menjadi bagian dari ilustrasi. Mulailah dengan Shark Cyan. Dalam posisi tertutup, kedua baris gigi hampir bertemu. Ganti foto dan perhatikan bagaimana bagian atas mulut bergerak bersama tutup. Bandingkan dengan Shark White untuk melihat perbedaan kontras di tepi gigi.
 
-Pada Astronaut biru, pusat gambar berada di badan. Garis di belakang helm justru berlanjut ke tutup. Pada Senja kota, garis sambungan melewati langit, sehingga cakrawala dan matahari tetap terlihat bersama.
+Pada Blue Astronaut, pusat gambar berada di badan. Garis di belakang helm justru berlanjut ke tutup. Pada City Sunset, garis sambungan melewati langit, sehingga cakrawala dan matahari tetap terlihat bersama.
 
 Saat membandingkan dua desain, lihat dahulu bentuk besarnya pada kartu kecil. Kemudian buka detail dan perbesar bagian yang bertemu dengan garis tutup. Simpan tautan desain agar pilihan warna dan kode produknya tetap berpasangan.`
   },
@@ -607,6 +740,8 @@ function article(a) {
     (l) => '<p><a href="' + esc(l) + '">' + esc(
       {
         "/collections/": "Semua desain",
+        "/safety/": "Keselamatan produk",
+        "/panduan/membaca-motif/": "Cara membaca motif",
         "/collections/shark/": "Koleksi Shark",
         "/collections/graphic/": "Koleksi Graphic",
         "/partnership/": "Kemitraan untuk toko"
@@ -625,29 +760,60 @@ var privatePaths = [
   "/akun"
 ];
 function basket(path, ps, flags3) {
-  const rfq = path === "/penawaran", account = path === "/akun", receipt = path === "/pesanan", cart = path === "/keranjang";
+  const [rfq, cart, checkout, receipt, account] = privatePaths.map(
+    (p) => path === p
+  );
+  const enabled2 = rfq ? flags3.rfq : flags3.retail;
+  const input = /* @__PURE__ */ __name((k, label, type = "text", ac = "off", required = true) => `<label>${label}<input type="${type}" autocomplete="${ac}" maxlength="180" name="${k}" ${required ? "required" : ""} ${k === "phone" ? 'inputmode="tel" pattern="[+0-9 &#45;]{9,20}" placeholder="08\u2026"' : ""} ${k === "name" ? 'minlength="2"' : ""}></label>`, "input");
+  const address = `<div class="regions">${["Provinsi", "Kota / Kabupaten", "Kecamatan", "Desa / Kelurahan"].map((name, i) => `<div class="region"><label for="loc${i}">${name}</label><button id="loc${i}" type="button" aria-haspopup="dialog" disabled>Pilih ${name.toLowerCase()}</button><input type="hidden" name="${["province", "city", "district", "village"][i]}"></div>`).join("")}
+ <input type="hidden" name="villageCode"><label>Kode pos<input name="postcode" inputmode="numeric" readonly placeholder="Otomatis"></label>
+ <div id="regionTip" role="status">Pilih wilayah sesuai alamat tujuan.</div></div>`;
+  const consent = `<label class="consent"><input type="checkbox" name="consent" required><span>Saya dewasa dan menyetujui <a href="/terms/">ketentuan</a> serta <a href="/privacy/">kebijakan privasi</a>.</span></label>${enabled2 ? `<div class="cf-turnstile" data-sitekey="${esc(flags3.site)}" data-size="flexible"></div>` : ""}`;
+  const estimate = `<button id="estimate" type="button" disabled>Cek ongkos kirim</button><div id="amount" role="status">${enabled2 ? "Pilih alamat untuk menghitung biaya pengiriman." : "Pengiriman belum tersedia."}</div>`;
+  const contact = `<div class="pair">${input("name", "Nama lengkap", "text", "name") + input("phone", "WhatsApp", "tel", "tel")}</div>${input("email", "Email", "email", "email")}`;
+  const street = `<label>Alamat lengkap<textarea name="address" required minlength="5" maxlength="180" rows="2" autocomplete="street-address" placeholder="Jalan, nomor rumah, RT/RW"></textarea></label>${input("notes", "Catatan pengiriman (opsional)", "text", "off", false)}`;
+  const stage = /* @__PURE__ */ __name((n, t) => `<h2><span>${n}</span>${t}</h2>`, "stage");
+  const items = `<details class="selection" open><summary>${rfq ? "Pilihan grosir" : cart ? "Produk pilihan" : "Ringkasan pesanan"}<span id="brief"></span></summary><div id="items">${ps.filter((p) => rfq || p.price).map(
+    (p) => `<div class="line" hidden data-ready="${p.retail ? "yes" : "no"}" data-key="${esc(p.sku)}" data-unit="${esc(p.price)}"><img width="74" height="74" loading="lazy" src="${esc(p.images[0].thumb || p.images[0].src)}" alt=""><div><strong><a href="/product/${esc(p.slug)}/">${esc(p.name)}</a></strong><small>${esc(p.sku)}</small>${rfq ? "" : rup(p.price)}</div><input type="number" inputmode="numeric" min="1" max="999" aria-label="Jumlah ${esc(p.sku)}"><button aria-label="Hapus ${esc(p.sku)}">\xD7</button></div>`
+  ).join(
+    ""
+  )}</div><p id="sum"></p>${rfq ? "" : `<div class="totals"><span>Pengiriman</span><span id="freight">\u2014</span><strong>Total</strong><strong id="grand">\u2014</strong></div>`}<a href="/collections/">Pilih desain lain \u2197</a></details>`;
+  const methods = enabled2 ? Object.entries(flags3.methods || {}) : [];
+  const payment = `<div class="payList">${methods.map(([k, v]) => `<label><input required type="radio" name="method" value="${esc(k)}"><span>${esc(v)}</span></label>`).join("") || '<div class="closedPay">Pembayaran online belum dibuka.</div>'}</div>${enabled2 ? `<small>${flags3.live ? "Pembayaran melalui Midtrans." : "Midtrans Sandbox \xB7 transaksi uji tanpa dana nyata."}</small>` : ""}`;
+  const form = /* @__PURE__ */ __name((body2) => `<form id="submitTrade" data-active="${enabled2 ? "yes" : "no"}" method="post">${body2}</form>`, "form");
   const title = [
     "Penawaran grosir",
     "Keranjang",
-    "Ringkasan pesanan",
-    "Status pesanan",
+    "Checkout",
+    "Lacak pesanan",
     "Pesanan akun"
   ][privatePaths.indexOf(path)];
-  const input = /* @__PURE__ */ __name((k, title2, type = "text", required = true) => `<label>${title2}<input name="${k}" type="${type}" maxlength="180" ${required ? "required" : ""}></label>`, "input");
-  const enabled = rfq ? flags3.rfq : flags3.retail;
-  return `<section class="prose checkout" id="basket" data-mode="${path.slice(1)}"><p class="eyebrow">ZENGAZ / INDONESIA</p><h1>${title}<span>.</span></h1>
-${account || receipt ? "" : `<div id="items">${ps.filter((p) => rfq || p.retail).map(
-    (p) => `<div class="line" hidden data-key="${esc(p.sku)}" data-unit="${esc(p.price)}"><img width="74" height="74" loading="lazy" src="${esc(p.images[0].thumb || p.images[0].src)}" alt=""><div><strong>${esc(p.name)}</strong><br>${esc(p.sku)} ${rfq ? "" : rup(p.price)}</div><input type="number" min="1" max="999" aria-label="Jumlah ${esc(p.sku)}"><button aria-label="Hapus ${esc(p.sku)}">\xD7</button></div>`
-  ).join(
-    ""
-  )}</div><p id="sum"></p><a href="/collections/">Pilih desain lain \u2197</a>`}
-${cart ? '<p><a href="/checkout/">Lanjutkan \u2192</a></p>' : receipt ? '<form id="submitTrade"><label>Kode akses privat<input name="ticket" autocomplete="off" required></label><button class="go">Periksa</button></form>' : enabled ? `<form id="submitTrade">
-${account ? "" : (rfq ? input("company", "Nama toko atau perusahaan") : "") + input("name", "Nama kontak") + input("phone", "WhatsApp", "tel") + input("address", "Alamat tujuan") + input("postcode", "Kode pos") + input("notes", "Catatan (opsional)", "text", false)}
-${input("email", "Email", "email")}${rfq ? "" : input("password", account ? "Kata sandi" : "Kata sandi akun (kosongkan untuk tamu)", "password", account)}
-<label><input type="checkbox" name="consent" required> Saya dewasa dan menyetujui <a href="/terms/">ketentuan</a> serta <a href="/privacy/">privasi</a>.</label><div class="cf-turnstile" data-sitekey="${esc(flags3.site)}"></div>
-<button class="go">${rfq ? "Kirim permintaan" : account ? "Lihat pesanan" : "Buat pesanan uji"}</button></form>` : '<p>Hubungi <a href="https://www.instagram.com/zengaz.id/">@zengaz.id</a> untuk harga dan ketersediaan. Sertakan kode desain, jumlah, dan kota tujuan.</p>'}
-${rfq ? '<button id="copyList" class="go">Salin daftar untuk Instagram</button>' : flags3.retail ? '<p><a href="/pesanan/">Lacak pesanan</a> \xB7 <a href="/akun/">Akun</a></p>' : ""}
-<p id="feedback" role="status"></p><div id="receipt"></div></section>`;
+  let body;
+  if (checkout)
+    body = form(
+      stage(1, "Informasi pelanggan") + contact + (enabled2 ? `<details><summary>Gunakan akun (opsional)</summary>${input("password", "Kata sandi akun", "password", "current-password", false)}</details>` : "") + stage(2, "Pengiriman") + address + street + estimate + stage(3, "Pembayaran") + payment + stage(4, "Konfirmasi") + consent + '<button type="submit" class="go" disabled>Pesan &amp; Bayar \u2192</button>'
+    );
+  if (cart)
+    body = (enabled2 ? form("<h2>Estimasi pengiriman</h2>" + address + estimate) : "<p>Biaya pengiriman mengikuti tujuan dan ketersediaan layanan.</p>") + '<a id="next" class="go" href="/checkout/">Checkout \u2192</a>';
+  if (rfq)
+    body = (enabled2 ? form(
+      "<h2>Informasi toko</h2>" + input(
+        "company",
+        "Nama toko atau perusahaan",
+        "text",
+        "organization"
+      ) + contact + address + street + consent + '<button type="submit" class="go">Kirim permintaan \u2192</button>'
+    ) : '<h2>Pembelian untuk toko</h2><p>Salin pilihan beserta jumlahnya, lalu kirim ke <a href="https://www.instagram.com/zengaz.id/">@zengaz.id</a> dengan nama toko dan kota tujuan.</p>') + '<button id="copyList" class="go">Salin daftar untuk Instagram</button>';
+  if (receipt)
+    body = form(
+      "<p>Gunakan kode akses privat yang Anda terima saat memesan.</p>" + input("ticket", "Kode akses privat") + '<button type="submit" class="go">Periksa status \u2192</button>'
+    );
+  if (account)
+    body = enabled2 ? form(
+      input("email", "Email", "email", "email") + input("password", "Kata sandi", "password", "current-password") + consent + '<button type="submit" class="go">Lihat pesanan</button>'
+    ) : '<p>Punya kode akses privat? <a href="/pesanan/">Lacak pesanan \u2192</a></p>';
+  return `<section class="checkout" id="basket" data-mode="${path.slice(1)}"><h1>${title}<span>.</span></h1>${account || receipt ? "" : items}<div class="summary">${body}<div id="feedback" role="status"></div><div id="receipt"></div></div>${flags3.retail && !receipt ? '<a href="/pesanan/">Lacak pesanan \u2197</a>' : ""}</section>
+ <dialog id="picker" aria-labelledby="pickerTitle"><div><h2 id="pickerTitle">Pilih wilayah</h2><button type="button" class="close" aria-label="Tutup">\xD7</button></div><input type="search" placeholder="Ketik untuk mencari" aria-label="Cari wilayah"><div id="options"></div></dialog>`;
 }
 __name(basket, "basket");
 
@@ -676,14 +842,14 @@ var close = `<button class="close" type="button" aria-label="Tutup">${icons.clos
 var nav = `<a href="/collections/">Koleksi</a><a href="/lookbook/">Lookbook</a><a href="/partnership/">Kemitraan</a>`;
 var header = `<a class="skip" href="#main">Lewati navigasi</a><header id="top">${logo(false)}<nav aria-label="Utama">${nav}</nav>
 <div class="tools"><a href="/collections/?search=1" class="seek" aria-label="Cari desain">${icons.search}<span>Cari desain</span></a>
-<a class="ig" href="${ig}" aria-label="Instagram ZENGAZ Indonesia">${icons.ig}</a>
+<a class="bag" href="/keranjang/" aria-label="Keranjang"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16l1 15H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg><span id="bagCount">0</span></a><a class="ig" href="${ig}" aria-label="Instagram ZENGAZ Indonesia">${icons.ig}</a>
 <button id="menu" class="hamburger" aria-haspopup="dialog" aria-controls="nav" aria-label="Buka menu">${icons.menu}</button></div></header>
-<dialog id="nav" aria-label="Navigasi"><div class="heading">Menu ${close}</div><nav>${nav}<a href="/penawaran/">Daftar grosir</a><a href="/about/">Tentang ZENGAZ</a><a href="/contact/">Kontak</a><a href="${ig}">@zengaz.id ${icons.out}</a></nav></dialog>`;
+<dialog id="nav" aria-label="Navigasi"><div class="heading">Menu ${close}</div><nav>${nav}<a href="/pesanan/">Lacak pesanan</a><a href="/penawaran/">Daftar grosir</a><a href="/about/">Tentang ZENGAZ</a><a href="/contact/">Kontak</a><a href="${ig}">@zengaz.id ${icons.out}</a></nav></dialog>`;
 var footer = `<footer id="kontak">
 <div id="kemitraan"><h2><a href="/partnership/">KEMITRAAN</a></h2><p>Tertarik menghadirkan ZENGAZ di tokomu?</p><a href="${ig}">Hubungi kami di Instagram ${icons.out}</a></div>
 <div class="foot">${logo(true)}<nav aria-label="Informasi"><a href="/collections/">Koleksi</a><a href="/lookbook/">Lookbook</a><a href="/about/" id="tentang">Tentang ZENGAZ</a><a href="/contact/">Kontak</a><a href="/safety/">Keselamatan</a></nav>
 <a href="#top" class="top" aria-label="Kembali ke atas">${icons.up}</a></div>
-<div class="legal"><span>\xA9 ZENGAZ Indonesia</span><div><a href="/panduan/">Panduan</a><a href="/privacy/">Privasi</a><a href="/terms/">Ketentuan</a><a href="https://zengaz.com/">ZENGAZ Global \u2197</a></div><span>Khusus dewasa. Jauhkan dari jangkauan anak-anak.</span></div>
+<div class="legal"><span>\xA9 ZENGAZ Indonesia</span><div><a href="/pesanan/">Lacak pesanan</a><a href="/panduan/">Panduan</a><a href="/privacy/">Privasi</a><a href="/terms/">Ketentuan</a><a href="https://zengaz.com/">ZENGAZ Global \u2197</a></div><span>Khusus dewasa. Jauhkan dari jangkauan anak-anak.</span></div>
 </footer>`;
 var sku = /* @__PURE__ */ __name((n) => (n === 37 ? "CL-" : "ZG-") + String(n).padStart(4, "0"), "sku");
 var groupList = /* @__PURE__ */ __name((ps) => [...new Set(ps.map((p) => p.collection))], "groupList");
@@ -694,10 +860,10 @@ var classFor = /* @__PURE__ */ __name((i) => "pic-" + Number(
 ), "classFor");
 function img(i, p, main = false, alternate = false) {
   const sizes = main ? "(max-width:700px) 92vw, 44vw" : "(max-width:700px) 45vw, (max-width:1090px) 32vw, 23vw";
-  return `<img ${main ? 'id="mainPhoto" fetchpriority="high"' : 'loading="lazy"'} src="${esc(i.src)}" ${alternate ? 'fetchpriority="low"' : ""} ${i.thumb && i.standard ? `srcset="${esc(i.thumb)} 400w, ${esc(i.standard)} 800w" sizes="${sizes}"` : ""} width="800" height="800" alt="${esc(p.name + " \u2014 " + i.label)}">`;
+  return `<img ${main ? 'id="mainPhoto" fetchpriority="high"' : 'loading="lazy"'} src="${esc(i.src)}" ${alternate ? 'fetchpriority="low"' : ""} ${i.thumb && i.standard ? `srcset="${esc(i.thumb)} 400w, ${esc(i.standard)} 800w" sizes="${sizes}"` : ""} width="800" height="800" alt="${esc(p.brand + " " + p.name + " \u2014 " + i.label)}">`;
 }
 __name(img, "img");
-var price = /* @__PURE__ */ __name((p) => p.price ? rup(p.price) : "Tanya harga \u2197", "price");
+var price = /* @__PURE__ */ __name((p) => p.price ? rup(p.price) : "", "price");
 function card(p, heading = "h3") {
   const [first, alt] = p.images;
   const terms = [
@@ -709,9 +875,9 @@ function card(p, heading = "h3") {
     p.collection,
     p.checked && p.verification === "verified" ? p.official_model : ""
   ].join(" ").toLowerCase();
-  return `<article class="product card" data-featured="${p.featured ? 1 : 0}" data-id="${esc(p.legacy_id)}" data-sku="${esc(p.sku)}" data-price="${esc(p.price)}" data-collection="${esc(p.collection)}" data-title="${esc(p.name)}" data-name="${esc(terms)}"><a class="tile" href="${product(p)}"><div class="photo ${classFor(first)}">${img(first, p)}${alt ? `<template>${img(alt, p, false, true)}</template>` : ""}</div>
+  return `<article class="product card" data-ready="${p.retail ? "yes" : "no"}" data-available="${p.available ? "yes" : "no"}" data-featured="${p.featured ? 1 : 0}" data-id="${esc(p.legacy_id)}" data-sku="${esc(p.sku)}" data-price="${esc(p.price)}" data-collection="${esc(p.collection)}" data-title="${esc(p.name)}" data-name="${esc(terms)}"><a class="tile" href="${product(p)}"><div class="photo ${classFor(first)}">${img(first, p)}${alt ? `<template>${img(alt, p, false, true)}</template>` : ""}</div>
  <div class="names"><${heading} class="productName">${esc(p.name)}</${heading}><span>${price(p)}</span></div><small>${esc(p.collection)}</small></a>
- ${alt ? `<button class="switch" title="Ganti foto" aria-label="Ganti foto ${esc(p.name)}" aria-pressed="false">${icons.turn}</button>` : ""}</article>`;
+ ${alt ? `<button class="switch" title="Ganti foto" aria-label="Ganti foto ${esc(p.name)}" aria-pressed="false">${icons.turn}</button>` : ""}${heading === "h2" ? `<a class="peek" data-quick="${esc(p.sku)}" href="${product(p)}" aria-label="Lihat cepat ${esc(p.name)}">Lihat cepat</a>` : ""}</article>`;
 }
 __name(card, "card");
 var grid = /* @__PURE__ */ __name((ps, id = "", heading = "h3") => `<div class="grid" ${id}>${ps.map((p) => card(p, heading)).join("")}</div>`, "grid");
@@ -743,7 +909,7 @@ function curated(ps) {
   return [...ps].sort((a, b) => rank(a) - rank(b));
 }
 __name(curated, "curated");
-function catalogue(ps, home2 = false, category = "") {
+function catalogue(ps, home2 = false, category = "", allGroups, description) {
   const groups2 = groupList(ps);
   const query = `<label class="search">Cari desain<input type="search" id="q" autocomplete="off" placeholder="Nama, koleksi, atau SKU"></label>`;
   const heading = home2 ? "h2" : "h1";
@@ -752,6 +918,7 @@ function catalogue(ps, home2 = false, category = "") {
   return `<section id="koleksi" class="catalogue ${home2 ? "home" : "index"}">
  <div class="bar"><${heading}>${title}<span>.</span></${heading}>${category ? '<a href="/collections/">Semua koleksi \u2197</a>' : tabs}
  <button id="showfilters" aria-haspopup="dialog" aria-controls="drawer">${icons.filter} Filter</button></div>
+ ${description ? `<p class="seriesIntro">${esc(description)} <a href="/panduan/membaca-motif/">Panduan motif \u2197</a></p>` : ""}
  ${home2 ? "" : `<div class="find">${query}<button id="copy">Bagikan tautan ${icons.out}</button></div>`}
  <dialog id="drawer" aria-labelledby="refine"><div class="heading"><h3 id="refine">Cari &amp; filter</h3>${close}</div><form method="dialog">${home2 ? query : ""}
  <label>Koleksi<select id="collection"><option value="">Semua koleksi</option>${opts(groups2.map((c) => [c, c]))}</select></label>
@@ -761,7 +928,7 @@ function catalogue(ps, home2 = false, category = "") {
  <div id="result" hidden><span id="count" role="status">${ps.length} desain</span>${home2 ? `<button id="copy" aria-label="Bagikan tautan">${icons.out}</button>` : ""}<button id="clear" class="reset">Atur ulang ${icons.close}</button></div>
  ${grid(home2 ? curated(ps) : ps, 'id="products"', home2 ? "h3" : "h2")}<div id="empty" class="empty" hidden>Tidak ada desain yang cocok.</div>
  <div class="bottom">${home2 ? `<button id="more" hidden>Lihat semua desain ${icons.more}</button>` : ""}<small><a href="/penawaran/">Minta penawaran grosir \u2197</a></small></div>
- ${!home2 ? `<nav class="group-links" aria-label="Halaman koleksi">${groups2.map((g) => `<a href="/collections/${slug(g)}/">${esc(g)}</a>`).join("")}</nav>` : ""}</section>`;
+ ${!home2 ? `<nav class="group-links" aria-label="Halaman koleksi">${(allGroups || groups2).filter((g) => g !== category).map((g) => `<a href="/collections/${slug(g)}/">${esc(g)}</a>`).join("")}</nav>` : ""}</section>${home2 ? "" : quick}`;
 }
 __name(catalogue, "catalogue");
 var poseHeight = {
@@ -794,7 +961,7 @@ var scenes = [
   [3, 3],
   [4, 6]
 ];
-var quick = `<dialog id="quick" aria-labelledby="name">${close}<div class="quickart"><img alt=""></div><div class="info"><small id="code"></small><h3 id="name"></h3><p id="cost"></p><a href="/penawaran/" id="quickQuote">Minta penawaran grosir \u2197</a><button id="flip" class="go">${icons.turn} <span>Ganti foto</span></button><a id="details" href="/collections/">Lihat detail ${icons.right}</a><p class="caption">Nama desain untuk referensi katalog.</p></div></dialog>`;
+var quick = `<dialog id="quick" aria-labelledby="name">${close}<div class="quickart"><img alt=""></div><div class="info"><small id="code"></small><h3 id="name"></h3><p id="cost"></p><div class="trade"><small id="quickStock"></small><label>Jumlah <input id="quickQty" type="number" required min="1" max="999" value="1"></label><button id="quickBuy" class="go" disabled>Beli Sekarang</button><button id="quickCart" disabled>Tambah ke Keranjang</button></div><button id="flip" class="go">${icons.turn} <span>Ganti foto</span></button><a id="details" href="/collections/">Lihat detail ${icons.right}</a></div></dialog>`;
 function lookbook(ps, home2 = false) {
   const h = home2 ? "h2" : "h1", entries = scenes.filter(([, id]) => design(ps, id));
   const story = entries.map(([n, id]) => {
@@ -817,6 +984,7 @@ var icon = /* @__PURE__ */ __name((d) => `<svg aria-hidden="true" width="22" hei
 var org = {
   "@type": "Organization",
   name: "ZENGAZ Indonesia",
+  "@id": root + "/#organization",
   url: root + "/",
   logo: root + art + "logo.png",
   sameAs: [ig2]
@@ -842,11 +1010,12 @@ function layout(title, body, path = "/", o = {}) {
         "@type": "WebSite",
         name: org.name,
         url: org.url,
-        publisher: org
+        publisher: { "@id": root + "/#organization" },
+        inLanguage: "id-ID"
       }
     ] : [bc, ...o.schema || []]
   };
-  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${head}</title><meta name="description" content="${desc}"><link rel="canonical" href="${e(url)}"><meta property="og:title" content="${head}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${e(url)}"><meta property="og:image" content="${e(absolute(o.image || art + "social.webp"))}"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="font" type="font/woff2" href="/assets/barlow.woff2" crossorigin><link rel="icon" href="/favicon.svg"><link rel="preload" as="font" type="font/woff2" href="/assets/archivo.woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"><\/script>${o.noindex ? '<meta name="robots" content="noindex,nofollow">' : `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}<\/script>`}</head><body id="atas">${header}<main id="main">${path === "/" || o.noindex ? "" : `<nav class="crumb" aria-label="Jejak halaman">${links.slice(0, -1).map(([n, p]) => `<a href="${e(p)}">${e(n)}</a> / `).join("")}${e(o.label || title)}</nav>`}${body}</main>${footer}</body></html>`;
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${head}</title><meta name="description" content="${desc}"><link rel="canonical" href="${e(url)}"><meta property="og:title" content="${head}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${e(url)}"><meta property="og:image" content="${e(absolute(o.image || art + "social.webp"))}"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="font" type="font/woff2" href="/assets/barlow.woff2" crossorigin><link rel="icon" href="/favicon.svg"><link rel="preload" as="font" type="font/woff2" href="/assets/archivo.woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">${privatePaths.includes(path.replace(/\/$/, "")) ? '<script defer src="/assets/checkout.js"><\/script>' : ""}<script defer src="/assets/site.js"><\/script>${o.noindex ? '<meta name="robots" content="noindex,nofollow">' : `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}<\/script>`}</head><body id="atas">${header}<main id="main">${path === "/" || o.noindex ? "" : `<nav class="crumb" aria-label="Jejak halaman">${links.slice(0, -1).map(([n, p]) => `<a href="${e(p)}">${e(n)}</a> / `).join("")}${e(o.label || title)}</nav>`}${body}</main>${footer}</body></html>`;
 }
 __name(layout, "layout");
 var groups = /* @__PURE__ */ __name((ps) => [...new Set(ps.map((p) => p.collection))], "groups");
@@ -857,42 +1026,47 @@ function detail(p, ps) {
   const verified = p.checked && !!p.official_model && p.verification === "verified", g = groupPath(p.collection), related = ps.filter((x) => x.sku !== p.sku).sort(
     (a, b) => Number(b.collection === p.collection) - Number(a.collection === p.collection)
   ).slice(0, 4);
-  const desc = p.seo_description || `Korek ${p.brand} ${p.sku} \xB7 ${p.collection}. ${p.description}`;
+  const desc = p.seo_description || `Korek ${p.brand} ${p.name}, ${p.collection} (${p.sku}). ${p.description}`;
   const body = `<section class="detail"><div class="gallery"><div class="stage" tabindex="0" role="group" aria-label="Galeri foto, gunakan panah kiri atau kanan">${img(p.images[0], p, true)}<button id="zoom" aria-label="Perbesar foto">${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 6v8M6 10h8"/>')}</button>${p.images.length < 2 ? "" : `<button id="prev" aria-label="Foto sebelumnya">${arrow}</button><button id="next" aria-label="Foto berikutnya">${arrow}</button>`}</div><div class="thumbs">${p.images.map((i, n) => `<button class="thumb" aria-pressed="${n === 0}" data-src="${e(i.src)}" data-label="${e(p.name + " \u2014 " + i.label)}"><img src="${e(i.thumb || i.src)}" width="64" height="64" alt="${e(p.name + " \u2014 " + i.label)}"></button>`).join("")}</div><dialog id="lightbox" aria-label="Detail foto"><button id="closeZoom">Tutup \xD7</button><div><img alt="Foto diperbesar"></div></dialog></div>
-<div class="info"><a class="eyebrow" href="${g}">${e(p.collection)} \u2197</a><h1>${e(p.name)}</h1><small>${e(p.brand)} &nbsp; / &nbsp; ${e(p.sku)}</small><p class="price">${p.price ? rup(p.price) : '<a href="https://www.instagram.com/zengaz.id/">Tanya harga di Instagram \u2197</a>'}</p>${p.stock != null ? `<p>${e(p.stock)}</p>` : ""}<p>${e(p.description)}</p><div class="trade"><label>Jumlah <input id="qty" required type="number" value="1" min="1" max="999"></label>${p.retail && p.price ? `<button data-cart="${e(p.sku)}" class="go">Tambah ke keranjang</button><button data-buy="${e(p.sku)}">Beli sekarang</button>` : ""}<button data-rfq="${e(p.sku)}" class="go">Minta penawaran grosir</button></div><button id="share" class="button go">Bagikan desain ${arrow}</button>
+<div class="info"><a class="eyebrow" href="${g}">${e(p.collection)} \u2197</a><h1>${e(p.name)}</h1><small>${e(p.brand)} &nbsp; / &nbsp; ${e(p.sku)}</small><p class="price">${p.price ? rup(p.price) : ""}</p><p>${e(p.description)}</p><div class="trade"><small>${p.available ? "Tersedia" : "Belum tersedia secara online"}</small><label>Jumlah <input id="qty" required type="number" value="1" min="1" max="999"></label><button data-buy="${e(p.sku)}" class="go" ${p.retail ? "" : "disabled"}>Beli Sekarang</button><button data-cart="${e(p.sku)}" ${p.retail ? "" : "disabled"}>Tambah ke Keranjang</button><button data-rfq="${e(p.sku)}">Minta penawaran grosir \u2197</button></div><button id="share" class="button go">Bagikan desain ${arrow}</button>
 <details open><summary>Detail produk</summary>${verified ? `<p>Model \xB7 ${e(p.official_model)}</p>${Object.entries(
     p.specifications || {}
-  ).map(([k, v]) => `<p>${e(k)} \xB7 ${e(v)}</p>`).join("")}` : `<p>Koleksi ${e(p.collection)} \xB7 ${e(p.sku)}</p>`}</details><details open><summary>Keselamatan</summary><p>Untuk orang dewasa. Jauhkan dari jangkauan anak-anak dan sumber panas. <a href="/safety/">Baca panduan</a>.</p></details></div></section><section class="section"><h2>Desain lainnya<span>.</span></h2>${grid(related)}</section>`;
-  return layout(p.seo_title || "Desain " + p.name, body, prod(p), {
-    desc,
-    noindex: !p.indexable,
-    label: p.name,
-    image: p.images[0].src,
-    parent: [
-      ["Koleksi", "/collections/"],
-      [p.collection, g]
-    ],
-    schema: [
-      {
-        "@type": "Product",
-        name: p.name,
-        ...p.retail && p.price && p.available ? {
-          offers: {
-            "@type": "Offer",
-            price: p.price,
-            priceCurrency: "IDR",
-            availability: "https://schema.org/InStock",
-            url: root + prod(p)
-          }
-        } : {},
-        sku: p.sku,
-        brand: { "@type": "Brand", name: p.brand },
-        image: p.images.map((i) => absolute(i.src)),
-        description: desc,
-        url: root + prod(p)
-      }
-    ]
-  });
+  ).map(([k, v]) => `<p>${e(k)} \xB7 ${e(v)}</p>`).join("")}` : `<p>${e(collections[p.collection] || p.collection)}</p><a href="/panduan/membaca-motif/">Panduan membandingkan motif \u2197</a>`}</details><details open><summary>Keselamatan</summary><p>Untuk orang dewasa. Jauhkan dari jangkauan anak-anak dan sumber panas. <a href="/safety/">Baca panduan</a> \xB7 <a href="/panduan/merawat-desain/">Perawatan desain</a>.</p></details></div></section><section class="section"><h2>Desain lainnya<span>.</span></h2>${grid(related)}</section>`;
+  return layout(
+    p.seo_title || "Korek " + p.name + " \xB7 " + p.collection,
+    body,
+    prod(p),
+    {
+      desc,
+      noindex: !p.indexable,
+      label: p.name,
+      image: p.images[0].src,
+      parent: [
+        ["Koleksi", "/collections/"],
+        [p.collection, g]
+      ],
+      schema: [
+        {
+          "@type": "Product",
+          name: p.name,
+          ...p.offerEligible && p.price && p.available ? {
+            offers: {
+              "@type": "Offer",
+              price: p.price,
+              priceCurrency: "IDR",
+              availability: "https://schema.org/InStock",
+              url: root + prod(p)
+            }
+          } : {},
+          sku: p.sku,
+          brand: { "@type": "Brand", name: p.brand },
+          image: p.images.map((i) => absolute(i.src)),
+          description: desc,
+          url: root + prod(p)
+        }
+      ]
+    }
+  );
 }
 __name(detail, "detail");
 function page(path, all) {
@@ -940,18 +1114,23 @@ function page(path, all) {
     let p = ps.find((x) => x.slug === path.split("/")[2]);
     return p ? detail(p, ps) : null;
   }
-  if (/^\/collections(\/[^/]+)?$/.test(path)) {
-    let s = path.split("/")[2], c = groups(ps).find((c2) => slug(c2) === s);
+  const paged = path.match(/^\/collections\/page\/([1-9][0-9]*)$/);
+  if (paged || /^\/collections(\/[^/]+)?$/.test(path)) {
+    let s = paged ? "" : path.split("/")[2], c = groups(ps).find((c2) => slug(c2) === s);
     if (s && !c) return null;
+    const n = paged ? Number(paged[1]) : 1, total = Math.ceil(ps.length / 48);
+    if (paged && (n < 2 || n > total)) return null;
+    const selection = c ? ps.filter((p) => p.collection === c) : ps.slice((n - 1) * 48, n * 48);
+    const pagination = !c && total > 1 ? `<nav class="group-links" aria-label="Halaman katalog">${Array.from({ length: total }, (_, i) => `<a href="${i ? "/collections/page/" + (i + 1) + "/" : "/collections/"}" ${i + 1 === n ? 'aria-current="page"' : ""}>${i + 1}</a>`).join("")}</nav>` : "";
     return layout(
-      c ? "Koleksi " + c : "Katalog korek ZENGAZ",
-      catalogue(c ? ps.filter((p) => p.collection === c) : ps, false, c) + (c && collections[c] ? `<aside class="prose"><p>${e(collections[c])}</p><a href="/panduan/membaca-motif/">Cara membandingkan motif \u2197</a></aside>` : ""),
+      c ? "Korek ZENGAZ \xB7 Koleksi " + c : "Katalog korek ZENGAZ" + (paged ? " \xB7 Halaman " + n : ""),
+      catalogue(selection, false, c, groups(ps), collections[c]) + pagination,
       path + "/",
       {
         schema: [
           {
             "@type": "ItemList",
-            itemListElement: ps.filter((p) => !c || p.collection === c).map((p, i) => ({
+            itemListElement: selection.filter((p) => !c || p.collection === c).map((p, i) => ({
               "@type": "ListItem",
               position: i + 1,
               url: root + prod(p),
@@ -959,7 +1138,7 @@ function page(path, all) {
             }))
           }
         ],
-        desc: c ? collections[c] || `Bandingkan desain koleksi ${c} dari ZENGAZ Indonesia.` : "Jelajahi koleksi korek api ZENGAZ Indonesia. Cari motif, kode produk dan foto dari dua sudut.",
+        desc: paged ? "Halaman " + n + " katalog korek ZENGAZ. Mulai dari " + selection[0].name + "." : c ? collections[c] || `Bandingkan desain koleksi ${c} dari ZENGAZ Indonesia.` : "Jelajahi koleksi korek api ZENGAZ Indonesia. Cari motif, kode produk dan foto dari dua sudut.",
         parent: c ? [["Koleksi", "/collections/"]] : []
       }
     );
@@ -972,7 +1151,7 @@ function page(path, all) {
   const textPage = /* @__PURE__ */ __name((t, inner) => `<section class="prose"><h1>${e(t)}<span>.</span></h1>${inner}<p><a href="/collections/">Jelajahi koleksi \u2192</a></p></section>${path === "/about" ? `<div class="about-art"><img width="1350" height="1090" src="${art}edit-5.webp" srcset="${art}small-5.webp 640w, ${art}edit-5.webp 1350w" sizes="(max-width:700px) 91vw, 40vw" alt="Motif ilustrasi dan grafis ZENGAZ"><a href="/lookbook/">Lihat lookbook ${arrow}</a></div>` : ""}`, "textPage");
   if (path === "/partnership") {
     title = "Kemitraan";
-    body = `<section class="b2b-hero"><p class="eyebrow">BUSINESS / INDONESIA</p><h1>KEMITRAAN<span>.</span></h1><p>Jelajahi peluang kemitraan dan pengembangan bisnis bersama ZENGAZ.</p></section><section class="page b2b"><div><h2>Untuk calon mitra</h2><p>Kami membuka komunikasi untuk retailer, wholesaler dan calon mitra bisnis.</p><p>Ketentuan, harga grosir, dan ketersediaan dibahas setelah konfirmasi.</p><p><a href="/penawaran/">Minta penawaran grosir \u2197</a></p><a href="/panduan/permintaan-grosir/">Panduan untuk toko</a></div><form id="b2b" method="post"><p id="paused">Untuk pertanyaan langsung, hubungi @zengaz.id.</p><fieldset disabled><h2>Ajukan kemitraan</h2>${[
+    body = `<section class="b2b-hero"><p class="eyebrow">BUSINESS / INDONESIA</p><h1>KEMITRAAN<span>.</span></h1><p>Jelajahi peluang kemitraan dan pengembangan bisnis bersama ZENGAZ.</p></section><section class="page b2b"><div><h2>Untuk calon mitra</h2><p>Kami membuka komunikasi untuk retailer, wholesaler dan calon mitra bisnis.</p><p>Ketentuan, harga grosir, dan ketersediaan dibahas setelah konfirmasi.</p><p><a href="/penawaran/">Minta penawaran grosir \u2197</a></p><a href="/panduan/permintaan-grosir/">Panduan untuk toko</a></div><form id="b2b" method="post"><p id="paused">Untuk membahas kerja sama, hubungi <a href="https://www.instagram.com/zengaz.id/">@zengaz.id \u2197</a>. Sertakan nama toko, kota, dan jenis koleksi yang diminati.</p><fieldset disabled><h2>Ajukan kemitraan</h2>${[
       ["name", "Nama lengkap", "text"],
       ["business", "Nama usaha", "text"],
       ["type", "Jenis usaha", "text"],
@@ -989,11 +1168,11 @@ function page(path, all) {
     const pages = {
       about: [
         "Tentang ZENGAZ",
-        '<p>ZENGAZ Indonesia mempertemukan desain grafis dan benda sehari-hari dalam koleksi korek api. Pada seri Shark, sambungan tutup membentuk mulut hiu. Di Graphic, bidang yang sama menjadi ruang untuk potret, kota, dan pola kecil.</p><p>Lihat <a href="/lookbook/">foto kampanye</a> untuk menemukan motif dalam suasana berbeda. Setiap desain memiliki kode yang bisa digunakan saat menghubungi <a href="/contact/">ZENGAZ Indonesia</a>.</p>'
+        '<p>ZENGAZ Indonesia mempertemukan desain grafis dan benda sehari-hari dalam koleksi korek api. Pada <a href="/collections/shark/">seri Shark</a>, sambungan tutup membentuk mulut hiu. Di <a href="/collections/graphic/">Graphic</a>, bidang yang sama menjadi ruang untuk potret, kota, dan pola kecil.</p><p>Rangkaian global <a href="https://zengaz.com/collections/jet-lighters-1">ZENGAZ Jet Lighters</a> memuat berbagai model. Nama motif di katalog Indonesia membantu membedakan desain. Untuk mengenali model, cocokkan kode pada kemasan.</p><p>Lihat <a href="/lookbook/">foto kampanye</a> untuk menemukan motif dalam suasana berbeda. Setiap desain memiliki kode yang bisa digunakan saat menghubungi <a href="/contact/">ZENGAZ Indonesia</a>.</p>'
       ],
       faq: [
         "Pertanyaan umum",
-        '<h2>Bagaimana cara menanyakan harga?</h2><p>Salin kode atau bagikan tautan desain ke <a href="/contact/">@zengaz.id</a>. Untuk beberapa motif, buat <a href="/penawaran/">daftar penawaran toko</a>.</p><h2>Apakah semua desain bisa dikirim?</h2><p>Pengiriman bergantung pada kondisi produk, tujuan dan persetujuan pengangkut. Konfirmasikan sebelum memesan.</p><h2>Bagaimana cara menyimpan korek?</h2><p>Jauhkan dari panas dan anak-anak. Ikuti label kemasan dan <a href="/safety/">panduan keselamatan</a>.</p><a href="/panduan/">Panduan lain</a>'
+        '<h2>Bagaimana cara memesan?</h2><p>Pilih desain yang tersedia, tentukan jumlah dan masukkan ke keranjang. Periksa tujuan pengiriman sebelum membayar. Untuk pembelian grosir, buat <a href="/penawaran/">daftar penawaran toko</a>.</p><h2>Apakah semua desain bisa dikirim?</h2><p>Pengiriman bergantung pada kondisi produk, tujuan dan persetujuan pengangkut. Konfirmasikan sebelum memesan.</p><h2>Bagaimana cara menyimpan korek?</h2><p>Jauhkan dari panas dan anak-anak. Ikuti label kemasan dan <a href="/safety/">panduan keselamatan</a>.</p><a href="/panduan/">Panduan lain</a>'
       ],
       contact: [
         "Kontak",
@@ -1001,15 +1180,15 @@ function page(path, all) {
       ],
       safety: [
         "Keselamatan produk",
-        "<p>Produk ditujukan bagi orang dewasa. Jauhkan dari anak-anak, panas berlebihan, api terbuka dan bahan mudah terbakar. Jangan arahkan api ke tubuh atau wajah. Ikuti petunjuk produsen pada kemasan. Jangan membongkar atau memodifikasi produk.</p><p>Jangan gunakan produk rusak atau bocor. Informasi ini bersifat umum dan tidak menggantikan petunjuk resmi setiap model.</p>"
+        "<p>Produk ditujukan bagi orang dewasa. Jauhkan dari anak-anak, panas berlebihan, api terbuka dan bahan mudah terbakar. Jangan arahkan api ke tubuh atau wajah. Ikuti petunjuk produsen pada kemasan. Jangan membongkar atau memodifikasi produk.</p><p>Jangan gunakan produk rusak atau bocor. Untuk penyimpanan koleksi, baca <a href='/panduan/merawat-desain/'>panduan menjaga motif</a>. Informasi ini bersifat umum dan tidak menggantikan petunjuk resmi setiap model.</p>"
       ],
       privacy: [
         "Kebijakan privasi",
-        '<p>Nama, kontak, tujuan dan rincian permintaan digunakan untuk menanggapi pertanyaan, menyiapkan penawaran dan menangani pesanan. Data diproses melalui Cloudflare dan Supabase. Akses operasional dibatasi menurut tugas.</p><p>Daftar pilihan disimpan di peramban ini. Hapus pilihan dan data situs pada perangkat bersama. Jangan sertakan data kartu atau dokumen identitas. Hubungi <a href="/contact/">kami</a> untuk koreksi, akses atau penghapusan.</p>'
+        '<p>Nama, kontak, tujuan dan rincian permintaan digunakan untuk menanggapi pertanyaan, menyiapkan penawaran dan menangani pesanan. Data diproses melalui Cloudflare dan Supabase. Pembayaran diproses oleh Midtrans. Informasi tujuan dibagikan kepada penyedia pengiriman untuk memenuhi pesanan. Akses operasional dibatasi menurut tugas.</p><p>Daftar pilihan disimpan di peramban ini. Hapus pilihan dan data situs pada perangkat bersama. Jangan sertakan data kartu atau dokumen identitas. Hubungi <a href="/contact/">kami</a> untuk koreksi, akses atau penghapusan.</p>'
       ],
       terms: [
         "Ketentuan penggunaan",
-        '<p>Katalog ditujukan bagi orang dewasa. Permintaan penawaran tidak mengikat. Harga, jumlah minimum, biaya dan tujuan pengiriman mengikuti ketentuan tertulis yang disepakati. Pengiriman memerlukan persetujuan pengangkut.</p><p>Untuk pembatalan, pengembalian atau keluhan, kirim nomor referensi melalui <a href="/contact/">kontak kami</a>. Jangan mengirim balik produk sebelum memperoleh petunjuk pengiriman yang aman. Hak konsumen sesuai ketentuan yang berlaku tetap dilindungi.</p>'
+        '<p>Katalog ditujukan bagi orang dewasa. Permintaan penawaran tidak mengikat. Harga eceran tercantum dalam rupiah. Periksa ongkos kirim dan total sebelum membayar melalui Midtrans. Untuk pembelian grosir, harga dan jumlah minimum mengikuti penawaran tertulis. Pengiriman memerlukan persetujuan pengangkut.</p><p>Untuk pembatalan, pengembalian atau keluhan, kirim nomor referensi melalui <a href="/contact/">kontak kami</a>. Jangan mengirim balik produk sebelum memperoleh petunjuk pengiriman yang aman. Hak konsumen sesuai ketentuan yang berlaku tetap dilindungi.</p>'
       ]
     };
     let p = pages[path.slice(1)];
@@ -1024,6 +1203,10 @@ __name(page, "page");
 var routes2 = /* @__PURE__ */ __name((ps) => [
   "/",
   "/collections",
+  ...Array.from(
+    { length: Math.max(0, Math.ceil(visible(ps).length / 48) - 1) },
+    (_, i) => "/collections/page/" + (i + 2)
+  ),
   "/about",
   "/lookbook",
   "/partnership",
@@ -1041,11 +1224,6 @@ function render(path, ps) {
   const k = path.replace(/\/$/, "") + "/", opt = ps.meta?.[k] || {};
   let h = page(path, ps);
   if (!h) return null;
-  if (ps.flags?.retail)
-    h = h.replace(
-      '<a class="ig"',
-      '<a href="/keranjang/">Keranjang</a><a class="ig"'
-    );
   if (opt.title)
     h = h.replace(/<title>.*?<\/title>/, () => `<title>${e(opt.title)}</title>`).replace(
       /property="og:title" content="[^"]*"/,
@@ -1063,6 +1241,9 @@ function render(path, ps) {
     );
   if (opt.canonical)
     h = h.replace(
+      /property="og:url" content="[^"]*"/,
+      () => `property="og:url" content="${root + e(opt.canonical)}"`
+    ).replace(
       /rel="canonical" href="[^"]+"/,
       () => `rel="canonical" href="${root + e(opt.canonical)}"`
     );
@@ -1080,7 +1261,7 @@ var sitemap = /* @__PURE__ */ __name((ps) => {
     ps
   ).map((path) => {
     const k = path === "/" ? "/" : path + "/", m = ps.meta?.[k], p = items.find((x) => prod(x) === k), a = ps.articles?.find((x) => path === "/panduan/" + x.slug);
-    if (m?.noindex || m?.canonical && m.canonical !== k || p && !p.indexable)
+    if (m?.omitSitemap || m?.noindex || m?.canonical && m.canonical !== k || p && !p.indexable)
       return "";
     return `<url><loc>${root + k}</loc>${a?.updated ? "<lastmod>" + e(a.updated) + "</lastmod>" : ""}${(p?.images || []).map((i) => `<image:image><image:loc>${e(absolute(i.src))}</image:loc></image:image>`).join("")}</url>`;
   }).join("")}</urlset>`;
@@ -1109,6 +1290,10 @@ async function onRequest(ctx) {
     u.port = "";
     if (!p.startsWith("/assets/") && !p.startsWith("/api/") && !p.includes("."))
       u.pathname = p === "/" ? "/" : p + "/";
+    return Response.redirect(u.href, 308);
+  }
+  if (u.pathname.endsWith("/index.html") && !u.pathname.startsWith("/assets/")) {
+    u.pathname = u.pathname.slice(0, -10);
     return Response.redirect(u.href, 308);
   }
   if (p.startsWith("/api/trade/")) return commerce(request, env, p.slice(11));
@@ -1227,9 +1412,29 @@ async function onRequest(ctx) {
     if (!r.ok) throw Error();
     const data = await r.json(), ps = Array.isArray(data) ? data : data.products;
     if (!Array.isArray(ps)) throw Error();
+    ps.sort(
+      (a, b) => (a.legacy_id || "~" + a.sku).localeCompare(
+        b.legacy_id || "~" + b.sku,
+        "en",
+        { numeric: true }
+      )
+    );
+    const aliases = /* @__PURE__ */ new Map();
+    for (const item of ps) {
+      const paths = (data.paths || []).filter((r2) => r2.sku === item.sku);
+      const current = paths.find((r2) => r2.active);
+      if (!current) continue;
+      for (const s of [item.slug, ...paths.map((x) => x.slug)])
+        if (s !== current.slug)
+          aliases.set("/product/" + s + "/", "/product/" + current.slug + "/");
+      item.slug = current.slug;
+    }
+    const resolvePath = /* @__PURE__ */ __name((x) => aliases.get(x) || x, "resolvePath");
     ps.flags = flags(env, u);
-    for (const x of ps)
+    for (const x of ps) {
       x.retail = !!(ps.flags.retail && x.available && x.checked && x.price);
+      x.offerEligible = x.retail && ps.flags.live && env.SEARCH_OFFERS_APPROVED === "true";
+    }
     ps.meta = {};
     ps.articles = [];
     for (const x of data.pages || [])
@@ -1242,9 +1447,18 @@ async function onRequest(ctx) {
     const valid = new Set(
       routes2(ps).map((path) => path === "/" ? path : path + "/")
     );
-    for (const a of ps.articles) a.links = a.links.filter((l) => valid.has(l));
+    for (const a of ps.articles)
+      a.links = a.links.map(resolvePath).filter((l) => valid.has(l));
     const here = p === "/" ? "/" : p + "/";
+    const redirected = resolvePath(here.replace(/^\/produk\//, "/product/"));
+    if (redirected !== here && valid.has(redirected))
+      return Response.redirect(u.origin + redirected + u.search, 308);
     for (const x of data.pages || []) {
+      if (x.kind === "seo") {
+        x.id = resolvePath(x.id);
+        if (x.data.canonical) x.data.canonical = resolvePath(x.data.canonical);
+      }
+      if (x.kind === "redirect") x.data.target = resolvePath(x.data.target);
       if (x.kind === "seo" && valid.has(x.id) && (!x.data.canonical || valid.has(x.data.canonical)))
         ps.meta[x.id] = x.data;
       if (x.kind === "redirect" && x.id === here && !valid.has(here) && !privatePaths.includes(p) && valid.has(x.data.target))
@@ -1276,6 +1490,8 @@ async function onRequest(ctx) {
       u.pathname = p + "/";
       return Response.redirect(u.href, 308);
     }
+    if (html.includes('name="robots" content="noindex'))
+      security["X-Robots-Tag"] = "noindex, nofollow";
     if (/^[\w-]{10,160}$/.test(env.SEARCH_CONSOLE_VERIFICATION || ""))
       html = html.replace(
         "</head>",
@@ -1290,7 +1506,7 @@ async function onRequest(ctx) {
 }
 __name(onRequest, "onRequest");
 
-// ../.wrangler/tmp/pages-kq7Hb9/functionsRoutes-0.9294033083770086.mjs
+// ../.wrangler/tmp/pages-BeMkZQ/functionsRoutes-0.43417790606618256.mjs
 var routes = [
   {
     routePath: "/:path*",
@@ -1572,11 +1788,11 @@ function tokensToRegexp(tokens, keys, options) {
   } : _d, _e = options.delimiter, delimiter = _e === void 0 ? "/#?" : _e, _f = options.endsWith, endsWith = _f === void 0 ? "" : _f;
   var endsWithRe = "[".concat(escapeString(endsWith), "]|$");
   var delimiterRe = "[".concat(escapeString(delimiter), "]");
-  var route = start ? "^" : "";
+  var route2 = start ? "^" : "";
   for (var _i = 0, tokens_1 = tokens; _i < tokens_1.length; _i++) {
     var token = tokens_1[_i];
     if (typeof token === "string") {
-      route += escapeString(encode(token));
+      route2 += escapeString(encode(token));
     } else {
       var prefix = escapeString(encode(token.prefix));
       var suffix = escapeString(encode(token.suffix));
@@ -1586,36 +1802,36 @@ function tokensToRegexp(tokens, keys, options) {
         if (prefix || suffix) {
           if (token.modifier === "+" || token.modifier === "*") {
             var mod = token.modifier === "*" ? "?" : "";
-            route += "(?:".concat(prefix, "((?:").concat(token.pattern, ")(?:").concat(suffix).concat(prefix, "(?:").concat(token.pattern, "))*)").concat(suffix, ")").concat(mod);
+            route2 += "(?:".concat(prefix, "((?:").concat(token.pattern, ")(?:").concat(suffix).concat(prefix, "(?:").concat(token.pattern, "))*)").concat(suffix, ")").concat(mod);
           } else {
-            route += "(?:".concat(prefix, "(").concat(token.pattern, ")").concat(suffix, ")").concat(token.modifier);
+            route2 += "(?:".concat(prefix, "(").concat(token.pattern, ")").concat(suffix, ")").concat(token.modifier);
           }
         } else {
           if (token.modifier === "+" || token.modifier === "*") {
             throw new TypeError('Can not repeat "'.concat(token.name, '" without a prefix and suffix'));
           }
-          route += "(".concat(token.pattern, ")").concat(token.modifier);
+          route2 += "(".concat(token.pattern, ")").concat(token.modifier);
         }
       } else {
-        route += "(?:".concat(prefix).concat(suffix, ")").concat(token.modifier);
+        route2 += "(?:".concat(prefix).concat(suffix, ")").concat(token.modifier);
       }
     }
   }
   if (end) {
     if (!strict)
-      route += "".concat(delimiterRe, "?");
-    route += !options.endsWith ? "$" : "(?=".concat(endsWithRe, ")");
+      route2 += "".concat(delimiterRe, "?");
+    route2 += !options.endsWith ? "$" : "(?=".concat(endsWithRe, ")");
   } else {
     var endToken = tokens[tokens.length - 1];
     var isEndDelimited = typeof endToken === "string" ? delimiterRe.indexOf(endToken[endToken.length - 1]) > -1 : endToken === void 0;
     if (!strict) {
-      route += "(?:".concat(delimiterRe, "(?=").concat(endsWithRe, "))?");
+      route2 += "(?:".concat(delimiterRe, "(?=").concat(endsWithRe, "))?");
     }
     if (!isEndDelimited) {
-      route += "(?=".concat(delimiterRe, "|").concat(endsWithRe, ")");
+      route2 += "(?=".concat(delimiterRe, "|").concat(endsWithRe, ")");
     }
   }
-  return new RegExp(route, flags2(options));
+  return new RegExp(route2, flags2(options));
 }
 __name(tokensToRegexp, "tokensToRegexp");
 function pathToRegexp(path, keys, options) {
@@ -1645,14 +1861,14 @@ __name(getOriginalPathPrefix, "getOriginalPathPrefix");
 function* executeRequest(request) {
   const requestPath = new URL(request.url).pathname;
   const normalizedRequestPath = requestPath.replace(/\/+/g, "/");
-  for (const route of [...routes].reverse()) {
-    if (route.method && route.method !== request.method) {
+  for (const route2 of [...routes].reverse()) {
+    if (route2.method && route2.method !== request.method) {
       continue;
     }
-    const routeMatcher = match(route.routePath.replace(escapeRegex, "\\$&"), {
+    const routeMatcher = match(route2.routePath.replace(escapeRegex, "\\$&"), {
       end: false
     });
-    const mountMatcher = match(route.mountPath.replace(escapeRegex, "\\$&"), {
+    const mountMatcher = match(route2.mountPath.replace(escapeRegex, "\\$&"), {
       end: false
     });
     const matchResult = routeMatcher(requestPath) || routeMatcher(normalizedRequestPath);
@@ -1660,7 +1876,7 @@ function* executeRequest(request) {
     const mountMatchResult = originalMountMatch || mountMatcher(normalizedRequestPath);
     if (matchResult && mountMatchResult) {
       const path = originalMountMatch ? originalMountMatch.path : getOriginalPathPrefix(requestPath, mountMatchResult.path);
-      for (const handler of route.middlewares.flat()) {
+      for (const handler of route2.middlewares.flat()) {
         yield {
           handler,
           params: matchResult.params,
@@ -1669,20 +1885,20 @@ function* executeRequest(request) {
       }
     }
   }
-  for (const route of routes) {
-    if (route.method && route.method !== request.method) {
+  for (const route2 of routes) {
+    if (route2.method && route2.method !== request.method) {
       continue;
     }
-    const routeMatcher = match(route.routePath.replace(escapeRegex, "\\$&"), {
+    const routeMatcher = match(route2.routePath.replace(escapeRegex, "\\$&"), {
       end: true
     });
-    const mountMatcher = match(route.mountPath.replace(escapeRegex, "\\$&"), {
+    const mountMatcher = match(route2.mountPath.replace(escapeRegex, "\\$&"), {
       end: false
     });
     const matchResult = routeMatcher(requestPath);
     const mountMatchResult = mountMatcher(requestPath);
-    if (matchResult && mountMatchResult && route.modules.length) {
-      for (const handler of route.modules.flat()) {
+    if (matchResult && mountMatchResult && route2.modules.length) {
+      for (const handler of route2.modules.flat()) {
         yield {
           handler,
           params: matchResult.params,

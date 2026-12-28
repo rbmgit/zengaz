@@ -54,7 +54,16 @@ if (quick) {
       $("#cost").textContent = card.querySelector(".names span").textContent;
       $("#details").setAttribute("href", a.getAttribute("href"));
       display();
-      $("#quickQuote").dataset.rfq = card.dataset.sku;
+      $("#quickQty").value = 1;
+      $("#quickStock").textContent =
+        card.dataset.available === "yes"
+          ? "Tersedia"
+          : "Belum tersedia secara online";
+      for (const op of ["Buy", "Cart"]) {
+        const btn = $("#quick" + op);
+        btn.dataset[op.toLowerCase()] = card.dataset.sku;
+        btn.disabled = !window.previewPath && card.dataset.ready !== "yes";
+      }
       quick.onkeydown = (e) => {
         if (["ArrowLeft", "ArrowRight"].includes(e.key) && !flip.hidden)
           flip.click();
@@ -384,6 +393,26 @@ for (let image of all(".photo img,.stage img")) {
 }
 
 function shop() {
+  if (window.previewPath)
+    for (const btn of all("[data-buy],[data-cart]")) btn.disabled = false;
+  const status = {
+    pending_payment: "Menunggu Pembayaran",
+    paid: "Dibayar",
+    processing: "Diproses",
+    ready_to_ship: "Siap Dikirim",
+    shipped: "Dikirim",
+    delivered: "Selesai",
+    cancelled: "Dibatalkan",
+    refunded: "Refund",
+  };
+  const count = () => {
+    let n = Object.values(read("keranjang"))
+      .filter((n) => Number.isInteger(n) && n > 0 && n <= 999)
+      .reduce((a, b) => a + b, 0);
+    $("#bagCount").textContent = n > 99 ? "99+" : n;
+    $(".bag").setAttribute("aria-label", "Keranjang, " + n + " barang");
+  };
+
   const box = $("#basket"),
     mode = box?.dataset.mode;
   const read = (k) => {
@@ -398,6 +427,7 @@ function shop() {
     window.previewPath
       ? ((parent.shortlist ||= {})[k] = obj)
       : localStorage.setItem("zg4-" + k, JSON.stringify(obj));
+  count();
   function go(path) {
     if (window.previewPath) parent.location.hash = path;
     else location.assign(path);
@@ -409,193 +439,13 @@ function shop() {
     let id = b.dataset.cart || b.dataset.rfq || b.dataset.buy,
       k = b.dataset.rfq ? "penawaran" : "keranjang",
       data = read(k);
-    if ($("#qty") && !$("#qty").reportValidity()) return;
-    data[id] = Math.min(999, (data[id] || 0) + Number($("#qty")?.value || 1));
+    const field = b.closest(".trade")?.querySelector("input");
+    if (field && !field.reportValidity()) return;
+    data[id] = Math.min(999, (data[id] || 0) + Number(field?.value || 1));
     save(k, data);
     go(b.dataset.buy ? "/checkout/" : "/" + k + "/");
   });
   if (!box) return;
-  const k = mode === "penawaran" ? mode : "keranjang",
-    list = read(k),
-    msg = $("#feedback"),
-    form = $("#submitTrade");
-  let lines = [];
-  function paint() {
-    let total = 0;
-    lines = [];
-    for (const row of all(".line")) {
-      const sku = row.dataset.key,
-        qty = list[sku],
-        field = row.querySelector("input");
-      row.hidden = !(Number.isInteger(qty) && qty > 0 && qty <= 999);
-      if (row.hidden) continue;
-      lines.push({ sku, qty });
-      total += qty * Number(row.dataset.unit);
-      field.value = qty;
-      field.onchange = () => {
-        if (!field.reportValidity()) {
-          field.value = qty;
-          return;
-        }
-        list[sku] = Number(field.value);
-        save(k, list);
-        paint();
-      };
-      row.querySelector("button").onclick = () => {
-        delete list[sku];
-        save(k, list);
-        paint();
-      };
-    }
-    if ($("#sum"))
-      $("#sum").textContent = !lines.length
-        ? "Belum ada desain dipilih."
-        : k === "penawaran"
-          ? lines.length + " desain"
-          : "Subtotal Rp" +
-            total.toLocaleString("id-ID") +
-            " · sebelum pengiriman";
-    if ($("#copyList")) $("#copyList").disabled = !lines.length;
-  }
-  paint();
-  if ($("#copyList"))
-    $("#copyList").onclick = async () => {
-      const t =
-        "Halo ZENGAZ Indonesia, mohon penawaran grosir untuk " +
-        lines.map((l) => l.sku + " × " + l.qty).join(", ") +
-        ". Kota tujuan: ";
-      try {
-        await navigator.clipboard.writeText(t);
-        msg.textContent = "Daftar disalin. Tempel di pesan ke @zengaz.id.";
-      } catch {
-        prompt("Salin daftar", t);
-      }
-    };
-  if (!form || window.previewPath) return;
-  if ($(".cf-turnstile")) {
-    let s = document.createElement("script");
-    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-    document.head.append(s);
-  }
-  async function api(op, data) {
-    let r = await fetch("/api/trade/" + op, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-    if (!r.ok) throw Error();
-    return r.json();
-  }
-  const receipt = $("#receipt");
-  function show(t, ticket) {
-    receipt.replaceChildren();
-    function add(tag, label) {
-      let el = document.createElement(tag);
-      el.textContent = label;
-      receipt.append(el);
-      return el;
-    }
-    add("h2", (t.kind === "quote" ? "Penawaran Q-" : "Invoice ZG-") + t.number);
-    add(
-      "p",
-      t.status.replaceAll("_", " ") +
-        (t.tracking ? " · Resi " + t.tracking : ""),
-    );
-    for (let l of t.lines)
-      add(
-        "p",
-        l.sku +
-          " × " +
-          l.qty +
-          (l.unit ? " · Rp" + (l.unit * l.qty).toLocaleString("id-ID") : ""),
-      );
-    if (t.total)
-      add(
-        "strong",
-        "Total Rp" +
-          t.total.toLocaleString("id-ID") +
-          " (pengiriman Rp" +
-          t.shipping.toLocaleString("id-ID") +
-          ")",
-      );
-    if (t.terms) add("p", t.terms);
-    if (t.deadline)
-      add("p", "Batas waktu " + new Date(t.deadline).toLocaleString("id-ID"));
-    if (t.status === "pending_payment") {
-      const pay = add("button", "Bayar di sandbox");
-      pay.onclick = async () => {
-        pay.disabled = true;
-        try {
-          location.assign((await api("pay", { ticket })).url);
-        } catch {
-          msg.textContent = "Periksa kembali status pembayaran.";
-        } finally {
-          pay.disabled = false;
-        }
-      };
-      if (!t.claimed)
-        add("button", "Batalkan").onclick = async () => {
-          try {
-            show(await api("cancel", { ticket }), ticket);
-          } catch {
-            msg.textContent = "Periksa status pesanan.";
-          }
-        };
-    }
-    add("button", "Cetak / PDF").onclick = () => window.print();
-    msg.textContent =
-      "Simpan kode akses privat untuk memeriksa status. " + ticket;
-  }
-  let ticket = crypto.randomUUID();
-  form.onsubmit = async (ev) => {
-    ev.preventDefault();
-    const data = Object.fromEntries(new FormData(form)),
-      btn = form.querySelector("button");
-    btn.disabled = true;
-    try {
-      if (mode === "pesanan")
-        return show(await api("read", { ticket: data.ticket }), data.ticket);
-      if (mode === "akun") {
-        const orders = await api("mine", data);
-        receipt.innerText =
-          orders
-            .map(
-              (t) =>
-                "#" +
-                t.number +
-                " · " +
-                t.status +
-                " · " +
-                t.total +
-                " " +
-                (t.tracking || ""),
-            )
-            .join("\n") || "Belum ada pesanan.";
-        form.reset();
-        return;
-      }
-      if (!lines.length) {
-        msg.textContent = "Pilih desain terlebih dahulu.";
-        return;
-      }
-      const r = await api(k === "penawaran" ? "quote" : "order", {
-        ...data,
-        ticket,
-        lines,
-      });
-      show(r, ticket);
-      save(k, {});
-      form.remove();
-      $("#items").remove();
-      $("#sum").remove();
-      $("#copyList")?.remove();
-    } catch {
-      msg.textContent =
-        "Belum dapat diproses. Periksa data dan tujuan, atau hubungi @zengaz.id.";
-    } finally {
-      btn.disabled = false;
-      window.turnstile?.reset();
-    }
-  };
+  window.basketInit({ $, all, box, mode, read, save, count, go, status });
 }
 shop();

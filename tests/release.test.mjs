@@ -60,8 +60,8 @@ test("all canonical routes, JSON-LD, unique metadata, local assets and internal 
     links.size,
     "distinct local destinations",
   );
-  assert.equal(titles.size, 55);
-  assert.equal(descriptions.size, 55);
+  assert.equal(titles.size, 56);
+  assert.equal(descriptions.size, 56);
   assert.ok(!sitemap(ps).includes("/admin/"));
   for (let f of fs
     .readdirSync("dist/admin", { recursive: true })
@@ -150,7 +150,7 @@ test("worker SSR, staging noindex, canonical redirects and fail-closed outage", 
     r.headers.get("content-security-policy"),
     /frame-ancestors 'none'/,
   );
-  assert.match(await r.text(), /Astronaut biru/);
+  assert.match(await r.text(), /Blue Astronaut/);
   assert.equal((await call("/wrong")).status, 404);
   assert.ok(
     !(await call("/", { ...env, INDEX_PUBLIC: "true" })).headers.has(

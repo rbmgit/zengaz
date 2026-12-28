@@ -18,8 +18,24 @@ const host = "https://stage.invalid",
     TEST_ELIGIBLE: "true",
     TEST_HOST: "stage.invalid",
     MIDTRANS_SANDBOX_KEY: "SB-Mid-server-test",
-    TEST_POSTCODE: "12345",
-    TEST_FREIGHT_IDR: "500",
+    MIDTRANS_METHODS: "other_qris,bca_va",
+    SHIPPING_LANES: JSON.stringify([
+      {
+        mode: "sandbox",
+        service: "Fixture",
+        approved: true,
+        reference: "test",
+        until: "2099-01-01",
+        province: "Test",
+        city: "Test",
+        district: "Test",
+        postcode: "12345",
+        maxUnits: 4,
+        skus: ["ZG-0001"],
+        fee: 500,
+      },
+    ]),
+
     PAYMENT_MODE: "sandbox",
   };
 const visit = (url, options = {}) =>
@@ -36,6 +52,14 @@ test("production lock, checkout shipping and input isolation", () => {
     ticket: id,
     email: "test@example.invalid",
     consent: "on",
+    name: "Test",
+    address: "Test address",
+    phone: "08123456789",
+    province: "Test",
+    city: "Test",
+    district: "Test",
+    method: "other_qris",
+    expected: 195500,
     postcode: "12345",
     total: 1,
     shipping: 1,
@@ -86,6 +110,7 @@ test("Snap sandbox contract with local responses, notification signature, indepe
   await provider(env).create({
     id,
     total: 25000,
+    method: "bca_va",
     deadline: new Date(Date.now() + 1800000),
   });
   assert.equal((await send({ ...d, gross_amount: "1" })).status, 403);
@@ -104,7 +129,7 @@ test("Snap sandbox contract with local responses, notification signature, indepe
     "paid",
   );
 });
-test("index isolation, redirects, aliases, editorial injection, private pages and price suppression", async (t) => {
+test("index isolation, redirects, aliases, editorial injection, private pages and retail visibility", async (t) => {
   const products = JSON.parse(fs.readFileSync("data/products.json"));
   const pages = [
     { kind: "redirect", id: "/old/", data: { target: "/collections/" } },
@@ -167,8 +192,76 @@ test("index isolation, redirects, aliases, editorial injection, private pages an
     /Brand &amp; local/,
   );
   const html = await (await visit(host + "/")).text();
-  assert.doesNotMatch(
-    html,
-    /indikatif|sementara|data-price="\d|data-title="Neon Visor"/i,
+  assert.doesNotMatch(html, /indikatif|sementara/i);
+});
+
+test("Live commerce requires every release gate, distinct host and live lanes", () => {
+  const live = {
+    ...env,
+    PAYMENT_MODE: "production",
+    MIDTRANS_PRODUCTION_KEY: "Mid-server-fixture",
+    MERCHANT_APPROVED: "true",
+    CATEGORY_APPROVED: "true",
+    SHIPPING_APPROVED: "true",
+    LEGAL_APPROVED: "true",
+    OWNER_LIVE_APPROVAL: "true",
+    SHIPPING_LANES: env.SHIPPING_LANES.replace("sandbox", "production"),
+  };
+  const url = new URL("https://zengaz.id/");
+  assert.equal(flags(live, url).retail, true);
+  assert.equal(flags(live, new URL(host)).retail, false);
+  for (const key of [
+    "MERCHANT_APPROVED",
+    "CATEGORY_APPROVED",
+    "SHIPPING_APPROVED",
+    "LEGAL_APPROVED",
+    "OWNER_LIVE_APPROVAL",
+    "PRIVACY_APPROVED",
+    "MIDTRANS_PRODUCTION_KEY",
+    "MIDTRANS_METHODS",
+    "SHIPPING_LANES",
+  ])
+    assert.equal(flags({ ...live, [key]: "" }, url).retail, false);
+});
+test("Only active freight rules for every SKU, location and permitted quantity qualify", () => {
+  const b = {
+    ticket: id,
+    province: "Test",
+    city: "Test",
+    district: "Test",
+    postcode: "12345",
+    lines: [{ sku: "ZG-0001", qty: 1 }],
+  };
+  assert.equal(payload(b, "estimate", env).shipping, 500);
+  for (const change of [
+    { city: "Other" },
+    { province: "" },
+    { district: "Other" },
+    { lines: [...b.lines, { sku: "ZG-0002", qty: 1 }] },
+    { lines: [{ sku: "ZG-0001", qty: 5 }] },
+  ])
+    assert.throws(() => payload({ ...b, ...change }, "estimate", env));
+  assert.throws(() =>
+    payload(b, "estimate", {
+      ...env,
+      SHIPPING_LANES: env.SHIPPING_LANES.replace("2099", "2001"),
+    }),
   );
+});
+test("Approved price visible with commerce off, schema Offer only on explicit eligible live records", async () => {
+  const { render } = await import("../src/render.mjs");
+  const ps = JSON.parse(fs.readFileSync("data/products.json"));
+  let p = ps[0];
+  const route = "/product/" + p.slug + "/";
+  assert.match(render(route, ps), /Rp195.000/);
+  assert.doesNotMatch(render(route, ps), /"offers"/);
+  Object.assign(p, {
+    available: true,
+    retail: true,
+    offerEligible: true,
+    checked: true,
+  });
+  assert.match(render(route, ps), /"price":195000/);
+  for (const path of ["/keranjang/", "/checkout/", "/pesanan/", "/akun/"])
+    assert.match(render(path, ps), /noindex/);
 });

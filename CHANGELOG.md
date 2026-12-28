@@ -1,6 +1,8 @@
-# 4.0 • 27 December 2026
-- Retained the approved homepage, catalogue order, 4/2 grid, typography, palette, product image framing, lookbook, admin workspace, gateway and ledger. The original seed, product data, mapping files, images and first two migrations remain intact.
-- Replaced customer-facing provisional copy with photograph-based Indonesian descriptions, genuine enquiries and a private wholesale shortlist. Price controls appear only when there are approved prices. The internal seed and admin still retain original values for reconciliation.
-- Added image aliases, image sitemap entries, index safeguards, structured data, FAQ, editorial hub, two practical guides and five distinct group introductions.
-- Added owner review, editorial revision and scheduling, SEO inspection, quotation management, order, customer and payment views. Added protected transaction RPCs, order holds, refunds and an isolated hosted payment adapter.
-- Expanded PostgreSQL, browser, route, crawl, payment and print checks. Archived prior documentation in docs/v31. Historical reports describe their own versions only.
+# V4.2 · 28 December 2026
+
+- Kept the Creative Reset campaign, names, prices, legacy IDs, photo pairs, slugs, wholesale flow, payment controls, previous migrations and inventory ledger.
+- Replaced the checkout form layout. The customer and shipping steps sit on the left, with a sticky summary on the right. Narrow screens use a collapsible subtotal. Region selection, online eligibility, confirmation and payment method choices are separate steps.
+- Added searchable Indonesian address selection with local data, linked postcode, server validation and fail-closed rate matching. The region assets and checkout script load separately from public browsing.
+- Improved cart, quotation, tracking, related designs, collection copy, contact and editorial layout. Hid disabled partnership fields, fixed the partnership submit cleanup, increased navigation touch targets, added a maintenance guide and kept unconfirmed model claims out.
+- Added versioned public slug management, original URL redirects, a sitemap switch, duplicate description checks, URL normalization, stable product ordering and pagination for catalogues exceeding 48 published designs.
+- Added the searchable SEO evidence file, raw Worker responses, full Lighthouse JSON, per-page screenshots and reproducible comparisons. Earlier evidence is archived under docs/v41.

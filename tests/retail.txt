@@ -1,0 +1,3 @@
+PASS 37 Quick View names and prices
+PASS offline postcode and parent reset
+PASS preview cart counts 3, qty changes, subtotal, remove, disabled checkout, 6 widths

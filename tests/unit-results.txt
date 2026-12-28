@@ -1,32 +1,39 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> zengaz-indonesia-v4@4.0.0 test
+> zengaz-indonesia-v4@4.2.0 test
 > node --test tests/*.test.mjs
 
-✔ 37 unique SKUs and slugs, 74 unique images (6.089498ms)
-✔ unconfirmed stock and preliminary prices retained (0.226366ms)
-✔ all published routes render and draft hidden (59.328516ms)
-✔ unsafe product name escaped (2.838524ms)
-✔ B2B fails closed without config, cross-origin rejected (9.001421ms)
-✔ production pages are identical to Worker output for the same projection (131.874688ms)
-✔ withdrawing a design removes catalogue, campaign, links, detail and sitemap entry (3.628191ms)
-✔ original order of the eight approved highlights, no duplicate cards (1.985176ms)
-✔ canonical robots, CSS revalidation and protected admin responses (1.080352ms)
-55 routes, 328 distinct local destinations
-✔ all canonical routes, JSON-LD, unique metadata, local assets and internal links (115.570612ms)
-✔ strict routing and inline structured data escaping (5.940421ms)
-✔ credentials, methods, origin, invalid media, no bearer and denied routes (26.523649ms)
-✔ simulated auth responses set HttpOnly cookies, refresh, and clear on signout (7.279726ms)
-✔ worker SSR, staging noindex, canonical redirects and fail-closed outage (18.132797ms)
-✔ per-isolate fallback limiter (0.67033ms)
-✔ production lock, checkout shipping and input isolation (3.347453ms)
-✔ Snap sandbox contract with local responses, notification signature, independent status and replay (28.267904ms)
-✔ index isolation, redirects, aliases, editorial injection, private pages and price suppression (62.357025ms)
-ℹ tests 18
+✔ 37 unique SKUs and slugs, 74 unique images (1.919195ms)
+✔ unconfirmed stock and approved prices retained (0.205111ms)
+✔ all published routes render and draft hidden (46.548049ms)
+✔ unsafe product name escaped (0.827718ms)
+✔ B2B fails closed without config, cross-origin rejected (4.58892ms)
+✔ production pages are identical to Worker output for the same projection (112.413608ms)
+✔ withdrawing a design removes catalogue, campaign, links, detail and sitemap entry (3.044345ms)
+✔ original order of the eight approved highlights, no duplicate cards (1.476943ms)
+✔ canonical robots, CSS revalidation and protected admin responses (0.805824ms)
+56 routes, 331 distinct local destinations
+✔ all canonical routes, JSON-LD, unique metadata, local assets and internal links (44.258501ms)
+✔ strict routing and inline structured data escaping (21.235257ms)
+✔ credentials, methods, origin, invalid media, no bearer and denied routes (10.383783ms)
+✔ simulated auth responses set HttpOnly cookies, refresh, and clear on signout (2.885763ms)
+✔ worker SSR, staging noindex, canonical redirects and fail-closed outage (11.863632ms)
+✔ per-isolate fallback limiter (0.274937ms)
+✔ production lock, checkout shipping and input isolation (3.029622ms)
+✔ Snap sandbox contract with local responses, notification signature, independent status and replay (21.693925ms)
+✔ index isolation, redirects, aliases, editorial injection, private pages and retail visibility (47.478811ms)
+✔ Live commerce requires every release gate, distinct host and live lanes (0.343502ms)
+✔ Only active freight rules for every SKU, location and permitted quantity qualify (0.504677ms)
+✔ Approved price visible with commerce off, schema Offer only on explicit eligible live records (2.211069ms)
+✔ address hierarchy, wrong parent, fabricated location, wrong postcode, wrong dataset (56.383248ms)
+✔ all 38 offline trees match the server index and every parent exists (76.849777ms)
+✔ collection progression for larger catalogues is server rendered and self canonical (15.455316ms)
+✔ private commerce scripts absent from public HTML, default document consolidates (13.283018ms)
+ℹ tests 25
 ℹ suites 0
-ℹ pass 18
+ℹ pass 25
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 478.887267
+ℹ duration_ms 261.255288

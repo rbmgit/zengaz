@@ -61,7 +61,7 @@ try:
   page.click('.cats [data-group="CLIC by ZENGAZ"]')
   check('CLIC mapping',page.locator('.product:visible').get_attribute('data-sku')=='CL-0037')
   page.click('#clear');page.evaluate('window.scrollTo(0,0)');page.wait_for_timeout(450)
-  page.click('.pose-18');check('campaign Shark',page.inner_text('#name')=='Hiu sian')
+  page.click('.pose-18');check('campaign Shark',page.inner_text('#name')=='Shark Cyan')
   page.click('#flip');check('quick alternate',page.get_attribute('#quick img','src').endswith('36.webp'))
   page.keyboard.press('Escape')
   page.click('#menu');check('navigation',page.locator('#nav').is_visible());page.keyboard.press('Escape');check('menu escape',not page.locator('#nav').is_visible())
@@ -71,7 +71,7 @@ try:
   page.click('#clear')
   page.click('.seek');page.fill('#q','ZG-0014');page.click('#apply');check('homepage search',page.locator('.product:visible').count()==1)
   visit('/lookbook/')
-  for i,name in enumerate(['Hiu sian','Pop oranye','Astronaut biru','Bunga merah']):
+  for i,name in enumerate(['Shark Cyan','Orange Pop','Blue Astronaut','Floral Pop']):
    page.locator('.story').nth(i).click()
    check('lookbook '+name,page.inner_text('#name')==name)
    page.keyboard.press('Escape')
@@ -80,7 +80,7 @@ try:
   check('37 designs',n()==37)
   for term,size in [('astronaut',2),('ZG-0001',1),('ZG-001',1),('xxxxxx',0),('',37)]:
    page.fill('#q',term);check('search '+term,n()==size)
-  check('unapproved prices withheld',not page.is_visible('#price') and not page.locator('[data-price]:not([data-price=""])').count())
+  check('approved prices',page.locator('[data-price]:not([data-price=""])').count()==37)
   page.fill('#q','zg-0001');page.reload();check('shareable query',n()==1)
   page.click('#showfilters');page.click('#reset');page.select_option('#collection','Shark');page.click('#apply');check('collection',n()==4)
   page.click('#showfilters');page.click('#reset');page.select_option('#sort','name');page.click('#apply')

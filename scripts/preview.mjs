@@ -1,3 +1,4 @@
+import { gzipSync } from "node:zlib";
 import fs from "node:fs";
 const read = (f) => fs.readFileSync("dist/" + f, "utf8");
 const assets = {};
@@ -43,13 +44,27 @@ for (let mode of ["public", "admin"]) {
       ),
     ),
     css: read("assets/" + name + ".css"),
-    script: read("assets/" + name + ".js"),
+    script:
+      (admin ? "" : read("assets/checkout.js") + ";") +
+      read("assets/" + name + ".js"),
+    regionFiles: admin
+      ? {}
+      : Object.fromEntries(
+          fs
+            .readdirSync("dist/assets/regions")
+            .filter((n) => n.endsWith(".json"))
+            .map((n) => [
+              n.split(".")[0],
+              gzipSync(read("assets/regions/" + n)).toString("base64"),
+            ]),
+        ),
     seed: admin ? JSON.parse(fs.readFileSync("data/products.json")) : [],
   };
-  function app({ pages, home, assets, css, script, seed }) {
+  function app({ pages, home, assets, css, script, seed, regionFiles }) {
     let frame = document.querySelector("iframe");
     window.previewAssets = assets;
     window.previewSeed = seed;
+    window.regionFiles = regionFiles;
     function show() {
       let [path, q = ""] = location.hash.slice(1).split("?");
       if (!Object.hasOwn(pages, path)) path = home;
@@ -95,6 +110,6 @@ document.addEventListener('click',ev=>{let h=ev.target.closest('a')?.getAttribut
   }
   fs.writeFileSync(
     "previews/" + mode + "-preview.html",
-    `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ZENGAZ · ${mode} preview</title><style>body{margin:0}iframe{display:block;width:100%;height:100dvh;border:0}</style><iframe title="ZENGAZ"></iframe><script>(${app.toString()})(${JSON.stringify(config).replaceAll("<", "\\u003c")})</script></html>`,
+    `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${admin?"Admin":"Koleksi korek"} | ZENGAZ Indonesia · Pratinjau lokal</title><meta name="description" content="Pratinjau lokal ZENGAZ Indonesia. Transaksi dinonaktifkan."><style>body{margin:0}iframe{display:block;width:100%;height:100dvh;border:0}</style><iframe title="ZENGAZ"></iframe><script>(${app.toString()})(${JSON.stringify(config).replaceAll("<", "\\u003c")})</script></html>`,
   );
 }

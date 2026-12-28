@@ -52,12 +52,14 @@ export function display(p) {
       );
   const ok = p.checked === true;
   const price =
-    ok && p.price_status === "approved" && p.price > 0 ? p.price : null;
+    (ok || p.owner_retail) && p.price_status === "approved" && p.price > 0
+      ? p.price
+      : null;
   return {
     ...p,
     price,
     stock: ok ? p.stock : null,
-    name: ok ? p.name : original ? pair[0] : p.sku,
+    name: ok || p.owner_retail ? p.name : original ? pair[0] : p.sku,
     description:
       ok &&
       p.description &&
@@ -90,14 +92,26 @@ export const collections = {
 };
 export const guides = [
   {
+    slug: "merawat-desain",
+    title: "Menjaga motif korek saat disimpan",
+    description:
+      "Cara memisahkan koleksi dari benda yang menggores, mendokumentasikan kondisi motif, dan memeriksa petunjuk pada kemasan.",
+    links: ["/safety/", "/panduan/membaca-motif/"],
+    body: `Mulai dari sisi yang paling sering bergesekan. Kalau kunci atau uang logam menyentuh permukaan bergambar, pisahkan benda-benda itu sebelum menyimpan koleksi. Simpan kemasan asli bersama kode desain agar petunjuk modelnya mudah ditemukan.
+
+Untuk mencatat kondisi awal, foto kedua sisi di bawah cahaya tidak langsung. Ambil satu foto tambahan di dekat sambungan tutup. Saat membandingkan foto, gunakan arah cahaya yang sama. Pada pola perak dan gradasi, pantulan cahaya bisa menyerupai perubahan warna.
+
+Jangan menyimpulkan bahan pelapis dari foto katalog. Sebelum memakai cairan pembersih, cek petunjuk produsen untuk model tersebut. Jika petunjuk tidak tersedia, jangan bereksperimen dengan pelarut atau bahan abrasif. Hindari panas dan simpan jauh dari jangkauan anak-anak.`,
+  },
+  {
     slug: "membaca-motif",
     title: "Bagaimana motif berubah saat tutup dibuka?",
     description:
       "Bandingkan mulut hiu, helm astronaut dan langit kota melalui dua foto dari setiap desain korek ZENGAZ.",
     links: ["/collections/shark/", "/collections/graphic/"],
-    body: `Garis sambungan bisa menjadi bagian dari ilustrasi. Mulailah dengan Hiu sian. Dalam posisi tertutup, kedua baris gigi hampir bertemu. Ganti foto dan perhatikan bagaimana bagian atas mulut bergerak bersama tutup. Bandingkan dengan Hiu putih untuk melihat perbedaan kontras di tepi gigi.
+    body: `Garis sambungan bisa menjadi bagian dari ilustrasi. Mulailah dengan Shark Cyan. Dalam posisi tertutup, kedua baris gigi hampir bertemu. Ganti foto dan perhatikan bagaimana bagian atas mulut bergerak bersama tutup. Bandingkan dengan Shark White untuk melihat perbedaan kontras di tepi gigi.
 
-Pada Astronaut biru, pusat gambar berada di badan. Garis di belakang helm justru berlanjut ke tutup. Pada Senja kota, garis sambungan melewati langit, sehingga cakrawala dan matahari tetap terlihat bersama.
+Pada Blue Astronaut, pusat gambar berada di badan. Garis di belakang helm justru berlanjut ke tutup. Pada City Sunset, garis sambungan melewati langit, sehingga cakrawala dan matahari tetap terlihat bersama.
 
 Saat membandingkan dua desain, lihat dahulu bentuk besarnya pada kartu kecil. Kemudian buka detail dan perbesar bagian yang bertemu dengan garis tutup. Simpan tautan desain agar pilihan warna dan kode produknya tetap berpasangan.`,
   },
@@ -143,6 +157,8 @@ export function article(a) {
           esc(
             {
               "/collections/": "Semua desain",
+              "/safety/": "Keselamatan produk",
+              "/panduan/membaca-motif/": "Cara membaca motif",
               "/collections/shark/": "Koleksi Shark",
               "/collections/graphic/": "Koleksi Graphic",
               "/partnership/": "Kemitraan untuk toko",

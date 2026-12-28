@@ -1,0 +1,25 @@
+# Production SEO evidence · V4.2
+
+Open ZENGAZ_V4.2_SEO.html offline. It contains the actual homepage, collection, design, guide, robots and sitemap source as escaped text, along with representative headers and a searchable audit of every public page. In evidence/ use headers.json to associate each URL with its raw response. Verify hashes via SEO_URLS.csv. Tests ran locally with the production hostname passed to the real Pages handler, a local PostgreSQL anon projection and a PostgREST transport adapter. The static build was fetched independently on loopback. No DNS, deployed response or Search Console access is implied.
+
+The offline preview is a noindex navigation shell. It includes all site images and compressed address data. It contains no top-level H1, canonical or JSON-LD. The measured preview is 14,419,532 bytes. The local production homepage response is 71,873 bytes, with external CSS, scripts, images and fonts. Other examples appear in evidence/preview-vs-production.json. The offline file grew due to the address explorer. The public homepage does not request the checkout code or regional data.
+
+## Crawl results
+
+All 56 public URLs returned 200 and meaningful content without JavaScript. Each has a unique title and description, a self canonical, matching og:url, one H1, internal links and parsed JSON-LD. Public pages allow indexing by default. The crawler reached all 56 URLs, 165 local assets and 966 source–destination relationships. The sitemap references 74 product photos. Current catalogue pages contain all 37 product links. Above 48 products, server-rendered numbered pages receive self-canonicals and crawlable links. A larger synthetic fixture tested this branch. Search and sort query variants receive a noindex header and retain the base canonical. Private pages stay outside the sitemap, and staging has blocking headers and robots rules. A canonical or sitemap submission does not guarantee indexing.
+
+Product JSON-LD names the design and SKU with stable images. Organization and WebSite share an entity identifier. A retail price is present in visible HTML. Offer requires eligible stock and live selling plus SEARCH_OFFERS_APPROVED. Without an Offer, rating or review, Product markup may not qualify for rich results. Do not manufacture missing fields. Rich Results Test, live inspection, image indexing and AI search appearance were not verified.
+
+## Query evidence and intent
+
+Reviewed Indonesian-language web search results on 28 December 2026. These were observable result samples, without a controlled Google Indonesia location, rank tracker, Search Console property or keyword-volume subscription. The keyword_hypothesis column in evidence/SEO_URLS.csv is a proposed mapping. It is not measured demand. The previous research workbooks in seo/ remain historical planning sources.
+
+| Query sample | Observed source | Decision |
+|---|---|---|
+| Zengaz Indonesia korek lighter Zengaz jet lighter Indonesia harga toko | [Living With Style](https://livingwithstyle.myolsera.com/catalog/home-essentials/living-with-style-zengaz-jet-frame-lighter-refillable-windproof-long-lasting-korek-api-mancis-isi-ulang-tahan-angin-refill-bisa-isi-ulang/127983754) uses Indonesian and English product terms. [ZENGAZ Worldwide](https://zengaz.com/collections/jet-lighters-1) lists named jet models. | Keep Indonesia brand intent on home and the generic product list on /collections/. Cite the global range on About without assigning unverified models to local SKUs. |
+| korek jet lighter motif koleksi Indonesia zippo produk original katalog Indonesia | [Zippo Box Indonesia](https://www.zbox.id/categories/36057/zippo-designs) displays design identifiers and IDR prices. [KorekApi.ID](https://korekapi.id/) includes wholesale and custom-print intent. | Use collection URLs for motif comparisons, detail URLs for exact design and price, and partnership for business terms. No competing keyword-only or city pages. |
+| Zengaz korek Indonesian marketplace domain searches | Insufficient consistent marketplace listings for the approved SKUs. | Do not assign model certifications, demand or competitor pricing to the catalogue. |
+
+The design comparison guide addresses how the lid divides an illustration. The care guide covers separation, surface documentation and packaging. The safety page covers handling warnings. The wholesale guide explains quote preparation. These topics are linked to distinct canonical destinations. Collection copy appears above the designs. The administration scan checks missing or duplicate titles and descriptions for sitemap URLs. Crawling and intent checks do not measure cannibalization in actual queries.
+
+Technical references include [Google faceted navigation](https://developers.google.com/crawling/docs/faceted-navigation) and [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable). No monthly volume, ranking, difficulty, traffic or conversion figures were available. Use the retained Search Console guide after authorized release.
