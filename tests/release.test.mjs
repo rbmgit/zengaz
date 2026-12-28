@@ -143,7 +143,7 @@ test("Cloudflare Analytics CSP and versioned asset references stay narrow", asyn
   );
   assert.equal(
     (
-      await check("/assets/site.css?v=4.2.0", {
+      await check("/assets/site.css?v=4.2.1", {
         ...env,
         INDEX_PUBLIC: "true",
       })
@@ -151,8 +151,8 @@ test("Cloudflare Analytics CSP and versioned asset references stay narrow", asyn
     null,
   );
   const home = render("/", ps);
-  assert.match(home, /site\.css\?v=4\.2\.0/);
-  assert.match(home, /site\.js\?v=4\.2\.0/);
+  assert.match(home, /site\.css\?v=4\.2\.1/);
+  assert.match(home, /site\.js\?v=4\.2\.1/);
   const firstCard = home.match(/<article class="product card"[\s\S]*?<\/article>/)?.[0];
   assert.ok(firstCard);
   const firstImage = firstCard.match(/<img[^>]*>/)?.[0];

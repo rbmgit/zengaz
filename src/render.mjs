@@ -18,7 +18,7 @@ const e = esc,
   root = "https://zengaz.id",
   art = "/assets/images/brand/",
   ig = "https://www.instagram.com/zengaz.id/",
-  assetVersion = "4.2.0",
+  assetVersion = "4.2.1",
   staticAsset = (x) =>
     x + (x.includes("?") ? "&" : "?") + "v=" + assetVersion,
   arrow = I.right,

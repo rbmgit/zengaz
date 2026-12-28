@@ -1,5 +1,5 @@
 import { esc as e, rup } from "./format.mjs";
-const asset = (x) => x + (x.includes("?") ? "&" : "?") + "v=4.2.0";
+const asset = (x) => x + (x.includes("?") ? "&" : "?") + "v=4.2.1";
 export const privatePaths = [
   "/penawaran",
   "/keranjang",

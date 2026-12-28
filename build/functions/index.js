@@ -848,7 +848,7 @@ function article(a) {
 __name(article, "article");
 
 // ../src/basket.mjs
-var asset = /* @__PURE__ */ __name((x) => x + (x.includes("?") ? "&" : "?") + "v=4.2.0", "asset");
+var asset = /* @__PURE__ */ __name((x) => x + (x.includes("?") ? "&" : "?") + "v=4.2.1", "asset");
 var privatePaths = [
   "/penawaran",
   "/keranjang",
@@ -933,7 +933,7 @@ var icons = {
 // ../src/storefront.mjs
 var brand = "/assets/images/brand/";
 var reset = "/assets/images/reset/";
-var assetVersion = "4.2.0";
+var assetVersion = "4.2.1";
 var ig = "https://www.instagram.com/zengaz.id/";
 var asset2 = /* @__PURE__ */ __name((x) => x + (x.includes("?") ? "&" : "?") + "v=" + assetVersion, "asset");
 var logo = /* @__PURE__ */ __name((white) => `<a class="logo" href="/"><img width="202" height="36" src="${asset2(brand + "logo" + (white ? "-white" : "") + ".png")}" alt="ZENGAZ"><span>INDONESIA</span></a>`, "logo");
@@ -1079,7 +1079,7 @@ var e = esc;
 var root = "https://zengaz.id";
 var art = "/assets/images/brand/";
 var ig2 = "https://www.instagram.com/zengaz.id/";
-var assetVersion2 = "4.2.0";
+var assetVersion2 = "4.2.1";
 var staticAsset = /* @__PURE__ */ __name((x) => x + (x.includes("?") ? "&" : "?") + "v=" + assetVersion2, "staticAsset");
 var arrow = icons.right;
 var icon = /* @__PURE__ */ __name((d) => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">${d}</svg>`, "icon");
@@ -1626,7 +1626,7 @@ async function onRequest(ctx) {
 }
 __name(onRequest, "onRequest");
 
-// ../.wrangler/tmp/pages-afM28Y/functionsRoutes-0.30070887089897125.mjs
+// ../.wrangler/tmp/pages-l9iM17/functionsRoutes-0.21470763885537736.mjs
 var routes = [
   {
     routePath: "/:path*",

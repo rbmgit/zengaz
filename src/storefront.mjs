@@ -2,7 +2,7 @@ import { icons as I } from "./icons.mjs";
 import { esc as e, rup, slug } from "./format.mjs";
 const brand = "/assets/images/brand/",
   reset = "/assets/images/reset/",
-  assetVersion = "4.2.0",
+  assetVersion = "4.2.1",
   ig = "https://www.instagram.com/zengaz.id/";
 const asset = (x) =>
   x + (x.includes("?") ? "&" : "?") + "v=" + assetVersion;
