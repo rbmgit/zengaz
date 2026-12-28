@@ -1,10 +1,10 @@
 {
   "retrieved_at": "2026-12-28",
-  "source_policy": "Only family names, identifiers and display/refill names directly visible in the official range reference are included; no local commercial fields are assigned.",
+  "source_policy": "Only family names, identifiers and official product names directly visible in the official range reference are included; no local commercial fields are assigned.",
   "records": [
     {
       "global_model_identifier": "ZL-1",
-      "official_product_name": "ZL-1",
+      "official_product_name": "Flame Jet Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -18,7 +18,7 @@
     },
     {
       "global_model_identifier": "ZL-2",
-      "official_product_name": "ZL-2",
+      "official_product_name": "Double Jet Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -32,7 +32,7 @@
     },
     {
       "global_model_identifier": "ZL-3",
-      "official_product_name": "ZL-3",
+      "official_product_name": "Mega Jet Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -46,7 +46,7 @@
     },
     {
       "global_model_identifier": "ZL-5",
-      "official_product_name": "ZL-5",
+      "official_product_name": "Slider Jet Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -60,7 +60,7 @@
     },
     {
       "global_model_identifier": "ZL-7",
-      "official_product_name": "ZL-7",
+      "official_product_name": "Slim Jet Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -74,7 +74,7 @@
     },
     {
       "global_model_identifier": "ZL-9",
-      "official_product_name": "ZL-9",
+      "official_product_name": "Twin Jet Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -88,7 +88,7 @@
     },
     {
       "global_model_identifier": "ZL-12",
-      "official_product_name": "ZL-12",
+      "official_product_name": "Royal Jet Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -102,7 +102,7 @@
     },
     {
       "global_model_identifier": "ZL-13",
-      "official_product_name": "ZL-13",
+      "official_product_name": "Wing Jet Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -116,7 +116,7 @@
     },
     {
       "global_model_identifier": "ZL-15",
-      "official_product_name": "ZL-15",
+      "official_product_name": "Summit Pro Jet Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -130,7 +130,7 @@
     },
     {
       "global_model_identifier": "ZL-17",
-      "official_product_name": "ZL-17",
+      "official_product_name": "Angel Jet Double Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -144,7 +144,7 @@
     },
     {
       "global_model_identifier": "ZL-19",
-      "official_product_name": "ZL-19",
+      "official_product_name": "Seven Jet Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -158,7 +158,7 @@
     },
     {
       "global_model_identifier": "ZL-30",
-      "official_product_name": "ZL-30",
+      "official_product_name": "Chip Jet Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -172,7 +172,7 @@
     },
     {
       "global_model_identifier": "ZL-33",
-      "official_product_name": "ZL-33",
+      "official_product_name": "Jet Lighter",
       "product_family": "Jet Lighters",
       "collection": null,
       "verified_attributes": [
@@ -185,8 +185,8 @@
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "ZT-1",
-      "official_product_name": "ZT-1",
+      "global_model_identifier": "ZT-30",
+      "official_product_name": "Novo Jet Torch",
       "product_family": "Jet Torches",
       "collection": null,
       "verified_attributes": [
@@ -199,8 +199,8 @@
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "ZT-2",
-      "official_product_name": "ZT-2",
+      "global_model_identifier": "ZT-68",
+      "official_product_name": "Pure Jet Torch",
       "product_family": "Jet Torches",
       "collection": null,
       "verified_attributes": [
@@ -213,8 +213,8 @@
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "ZT-3",
-      "official_product_name": "ZT-3",
+      "global_model_identifier": "ZT-69",
+      "official_product_name": "Giga Jet Torch",
       "product_family": "Jet Torches",
       "collection": null,
       "verified_attributes": [
@@ -227,8 +227,8 @@
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "ZT-4",
-      "official_product_name": "ZT-4",
+      "global_model_identifier": "ZT-70",
+      "official_product_name": "Torch Jet II",
       "product_family": "Jet Torches",
       "collection": null,
       "verified_attributes": [
@@ -241,8 +241,8 @@
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "90ml",
-      "official_product_name": "90ml",
+      "global_model_identifier": "ZG-18",
+      "official_product_name": "ZG-18",
       "product_family": "Gas Refills",
       "collection": null,
       "verified_attributes": [
@@ -255,8 +255,8 @@
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "300ml",
-      "official_product_name": "300ml",
+      "global_model_identifier": "ZG-110",
+      "official_product_name": "ZG-110",
       "product_family": "Gas Refills",
       "collection": null,
       "verified_attributes": [
@@ -269,8 +269,8 @@
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "400ml",
-      "official_product_name": "400ml",
+      "global_model_identifier": "ZG-300",
+      "official_product_name": "ZG-300",
       "product_family": "Gas Refills",
       "collection": null,
       "verified_attributes": [
@@ -283,8 +283,8 @@
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "3 Tier Display",
-      "official_product_name": "3 Tier Display",
+      "global_model_identifier": "Bullet Display",
+      "official_product_name": "Bullet Display",
       "product_family": "Displays",
       "collection": null,
       "verified_attributes": [
@@ -297,8 +297,8 @@
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "5 Tier Display",
-      "official_product_name": "5 Tier Display",
+      "global_model_identifier": "Cube Display",
+      "official_product_name": "Cube Display",
       "product_family": "Displays",
       "collection": null,
       "verified_attributes": [
@@ -311,8 +311,8 @@
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "6 Tier Display",
-      "official_product_name": "6 Tier Display",
+      "global_model_identifier": "Mini Cube Display",
+      "official_product_name": "Mini Cube Display",
       "product_family": "Displays",
       "collection": null,
       "verified_attributes": [
@@ -325,8 +325,8 @@
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "7 Tier Display",
-      "official_product_name": "7 Tier Display",
+      "global_model_identifier": "Lego Display",
+      "official_product_name": "Lego Display",
       "product_family": "Displays",
       "collection": null,
       "verified_attributes": [
@@ -339,8 +339,8 @@
       "last_verification_date": "2026-12-28"
     },
     {
-      "global_model_identifier": "8 Tier Display",
-      "official_product_name": "8 Tier Display",
+      "global_model_identifier": "Disco Display",
+      "official_product_name": "Disco Display",
       "product_family": "Displays",
       "collection": null,
       "verified_attributes": [

@@ -9,7 +9,7 @@ ZENGAZ has official global and regional catalogue surfaces, plus an Indonesian c
 
 ## Verified source findings
 
-- The official global range page lists 13 Jet Lighters (ZL-1, ZL-2, ZL-3, ZL-5, ZL-7, ZL-9, ZL-12, ZL-13, ZL-15, ZL-17, ZL-19, ZL-30 and ZL-33), four Jet Torches (ZT-1 through ZT-4), three gas refills and five display formats.[1]
+- The official global range page lists 13 Jet Lighters (ZL-1 Flame Jet Lighter, ZL-2 Double Jet Lighter, ZL-3 Mega Jet Lighter, ZL-5 Slider Jet Lighter, ZL-7 Slim Jet Lighter, ZL-9 Twin Jet Lighter, ZL-12 Royal Jet Lighter, ZL-13 Wing Jet Lighter, ZL-15 Summit Pro Jet Lighter, ZL-17 Angel Jet Double Lighter, ZL-19 Seven Jet Lighter, ZL-30 Chip Jet Lighter and ZL-33 Jet Lighter), four Jet Torches (ZT-30 Novo, ZT-68 Pure, ZT-69 Giga and ZT-70 Torch Jet II), three gas refills (ZG-18, ZG-110 and ZG-300) and five display formats (Bullet, Cube, Mini Cube, Lego and Disco).[1]
 - The global site presents claims about international reach, design volume and collaborations. These figures are eligible only as attributed global marketing claims with the source date and geography attached; they are not evidence of Indonesia-specific distribution.[1][2]
 - The regional UK and EU sites provide regional catalogue/product context. Regional wording must not be silently copied into Indonesian warranty, safety, availability or commercial claims.[4][5]
 - A public trademark record for ZENGAZ serial 86289636 records an application date of May 22, 2014 and a registration date of September 22, 2015. The record is a trademark-history source, not proof of founders, manufacturing location or Indonesian corporate structure.[6]
