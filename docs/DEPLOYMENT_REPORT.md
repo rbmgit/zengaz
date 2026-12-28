@@ -5,6 +5,7 @@
 **Worker:** `zengaz`
 **Config:** `wrangler.workers.jsonc`
 **Domain:** https://zengaz.id/
+**Git commit:** `15d8222` (`ZENGAZ V4.3 - Global Brand Authority, SEO and UI Refinement`)
 
 ## Baseline
 
@@ -36,6 +37,18 @@ Deployed successfully on 2026-12-28 at 13:19:05 UTC. New Worker version: `c7a778
 - Editorial page structured data: Article JSON-LD present in the document head; canonical URL correct.
 - Secret names after deployment: only `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_URL`; values were not exposed.
 - API config via curl: HTTP 200 with `configured: true` and no secret values in the response.
+
+## Git synchronization
+
+The local commit is complete. Push to `origin/main` is currently blocked because the configured Git credential manager hangs after GitHub returns HTTP 401; no GitHub token or password was supplied to the agent. The remote remains at `3f58e4c` and no force-push was attempted.
+
+Owner-side retry after authenticating GitHub:
+
+```bash
+cd D:/GITHUB/zengaz
+git push origin main
+git ls-remote origin refs/heads/main
+```
 
 ## Safety gates
 
