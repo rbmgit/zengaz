@@ -37,6 +37,13 @@ test("product cards keep collection label, name, and price in a vertical hierarc
   assert.match(css, /\.names span\s*\{[^}]*display:\s*block/s);
 });
 
+test("catalogue spacing does not change editorial row spacing", () => {
+  assert.doesNotMatch(
+    css,
+    /\.grid\s*,\s*\.editorial\s*\{[^}]*gap:\s*24px\s+var\(--gap\)/s,
+  );
+});
+
 test("product card names wrap without horizontal overflow", () => {
   assert.match(css, /\.productName\s*\{[^}]*overflow-wrap:\s*anywhere/s);
   assert.match(
@@ -48,6 +55,10 @@ test("product card names wrap without horizontal overflow", () => {
 test("all product cards use the new semantic order", () => {
   for (const product of products) {
     const html = card(product, "h2");
+    assert.ok(
+      html.indexOf('class="photo') < html.indexOf('class="collectionLabel"'),
+      `${product.name}: product photography must precede collection label`,
+    );
     assert.match(
       html,
       new RegExp(
