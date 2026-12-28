@@ -1,0 +1,7 @@
+priority,keyword,language,search_intent,target_url,page_role,evidence,verification_status,notes
+P0,Korek api ZENGAZ,id,navigational-commercial,/,brand landing,owner brief + existing brand/catalogue,owner-brief term; volume_not_measured,Use only as brand-intent target; do not claim ranking.
+P0,ZENGAZ Indonesia,id,navigational,/collections/,catalogue landing,owner brief + existing catalogue,owner-brief term; volume_not_measured,Keep brand/country intent consolidated with the catalogue.
+P1,korek api premium,id,commercial,/collections/,catalogue landing,owner brief; product positioning needs owner confirmation,semantic target; volume_not_measured,Do not claim premium material/performance beyond approved product facts.
+P1,korek api jet flame,id,commercial,/collections/,catalogue landing,owner brief; model/specification evidence required,semantic target; volume_not_measured,Only publish for verified models that carry this specification.
+P1,korek api tahan angin,id,commercial,/collections/,catalogue landing,owner brief; model/specification evidence required,semantic target; volume_not_measured,Only publish for verified wind-resistant models; never infer from product photography.
+P1,distributor ZENGAZ,id,commercial,/partnership/,business/wholesale landing,owner brief + existing partnership route,semantic target; volume_not_measured,Keep wholesale/distributor intent separate from consumer catalogue intent.

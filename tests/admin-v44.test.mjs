@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+const admin = fs.readFileSync("public/assets/admin.js", "utf8");
+const build = fs.readFileSync("scripts/build.mjs", "utf8");
+
+test("SEO workspace exposes a truthful Search Console readiness module", () => {
+  assert.match(admin, /gsc:\s*["']Search Console["']/);
+  assert.match(admin, /key === ["']gsc["']/);
+  assert.match(admin, /function\s+searchConsole\s*\(/);
+  assert.match(admin, /sitemap\.xml/);
+  assert.match(admin, /Belum terhubung/);
+});
+
+test("SEO editor persists keyword mapping fields", () => {
+  assert.match(admin, /field\("primary_keyword"/);
+  assert.match(admin, /field\("keyword_cluster"/);
+  assert.match(admin, /field\("search_intent"/);
+});
+
+test("generated admin route includes Search Console", () => {
+  assert.match(build, /["']gsc["']/);
+});

@@ -20,6 +20,7 @@ const pages = {
   customers: "Pelanggan",
   editorial: "Redaksi",
   seo: "SEO",
+  gsc: "Search Console",
   "": "Ringkasan",
   products: "Produk",
   collections: "Koleksi",
@@ -128,6 +129,10 @@ function render() {
     ].includes(key)
   ) {
     if (allow(["OWNER"])) workspace().catch(err);
+    return;
+  }
+  if (key === "gsc") {
+    if (allow(["OWNER"])) searchConsole();
     return;
   }
   switch (key) {
@@ -1251,6 +1256,42 @@ function analytics() {
     ) + "<p>Data pengunjung dan penjualan tidak terhubung.</p>",
   );
 }
+function searchConsole() {
+  content.innerHTML =
+    panel(
+      "Search Console",
+      '<p class="muted">Modul ini tidak membuat atau menampilkan angka Google. Data impresi, klik, CTR, posisi rata-rata dan status indeks baru muncul setelah properti resmi dihubungkan oleh owner.</p>' +
+        '<div class="metrics">' +
+        metric("Status", "Belum terhubung") +
+        metric("Impresi", "—") +
+        metric("Klik", "—") +
+        metric("Posisi rata-rata", "—") +
+        '</div>' +
+        '<div class="actions"><button id="gscscan" class="primary">Periksa sitemap live</button></div><p id="gscstatus" role="status"></p>',
+    ) +
+    panel(
+      "Tindakan owner yang diperlukan",
+      '<ol><li>Verifikasi Domain property <code>zengaz.id</code> di Google Search Console melalui DNS TXT.</li><li>Submit <code>https://zengaz.id/sitemap.xml</code>.</li><li>Berikan akses minimal yang sesuai bila integrasi API akan diaktifkan.</li><li>Export Performance untuk Indonesia, Web dan Image pada window 28 hari penuh.</li></ol><p class="muted">Tanpa authorization owner, aplikasi tidak membaca Search Console dan tidak mengklaim ranking, indexing atau traffic.</p>',
+    ) +
+    panel(
+      "Yang tersedia sekarang",
+      '<ul><li>Editor metadata halaman, canonical, noindex dan sitemap exclusion.</li><li>Pemetaan keyword utama, cluster dan intent pada SEO page records.</li><li>Editorial workflow dan revision history.</li><li>Live sitemap/metadata scan pada modul SEO.</li></ul>',
+    );
+  $("#gscscan").onclick = run(async () => {
+    const xmlResponse = await fetch("/sitemap.xml");
+    const xml = await xmlResponse.text();
+    const doc = new DOMParser().parseFromString(xml, "application/xml");
+    const urls = [...doc.getElementsByTagName("loc")].map((x) => x.textContent);
+    const robots = await fetch("/robots.txt");
+    const robotsText = await robots.text();
+    const status = $("#gscstatus");
+    status.textContent =
+      `Sitemap live: HTTP ${xmlResponse.status} · ${urls.length} URL · robots.txt: HTTP ${robots.status} · ` +
+      (robotsText.includes("https://zengaz.id/sitemap.xml")
+        ? "referensi sitemap OK"
+        : "referensi sitemap tidak ditemukan");
+  });
+}
 async function init() {
   $("#logout").onclick = run(async () => {
     try {
@@ -1599,11 +1640,12 @@ async function workspace() {
   content.innerHTML = panel(
     pages[key],
     `<button id="newdoc">${editorial ? "Tulis artikel" : "Atur halaman"}</button>${editorial ? "" : '<button id="slugEditor">URL produk</button> <button id="redirect">Alihkan URL lama</button> <button id="scan">Periksa sitemap</button><p id="health" role="status"></p>'}${table(
-      ["URL", "Status", "Judul", ""],
+      ["URL", "Status", "Judul", "Keyword utama", ""],
       list.map((d, i) => [
         E(d.id),
         E(d.state),
         E(d.payload.title || d.payload.target),
+        E(d.payload.primary_keyword || "—"),
         `<button data-doc="${i}">Edit</button>`,
       ]),
     )}<details><summary>Riwayat revisi</summary>${history
@@ -1632,6 +1674,11 @@ async function workspace() {
           : field("title", "Judul", x.title) +
             field("description", "Deskripsi", x.description) +
             field("alt", "Alt foto", x.alt) +
+            (k === "seo"
+              ? field("primary_keyword", "Keyword utama", x.primary_keyword, "text", 'maxlength="120"') +
+                field("keyword_cluster", "Cluster keyword", x.keyword_cluster, "text", 'maxlength="120"') +
+                field("search_intent", "Search intent", x.search_intent, "text", 'maxlength="80"')
+              : "") +
             (art
               ? field("image", "Foto /assets/images/…", x.image) +
                 field("author", "Penulis", x.author) +

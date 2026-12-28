@@ -1,46 +1,78 @@
 # Deployment Report
 
-**Release:** ZENGAZ Indonesia V4.3
+**Release:** ZENGAZ Indonesia V4.3.1 — Premium Catalogue Layout Correction
 **Prepared:** 2026-12-28
 **Worker:** `zengaz`
 **Config:** `wrangler.workers.jsonc`
 **Domain:** https://zengaz.id/
-**Git commit:** `15d8222` (`ZENGAZ V4.3 - Global Brand Authority, SEO and UI Refinement`)
 
 ## Baseline
 
-- Baseline deployment version: `ad95947c-8ebe-4bd8-92e6-a9f3f9d209ab` (captured from `wrangler deployments list`).
-- Baseline product capture: `evidence/v43-product-baseline.json`, SHA-256 `446f23c710f4ba4533f609b34649f29f02e4547b21c000337cacc7fad3323aa7`.
+- Rollback deployment version: `ad95947c-8ebe-4bd8-92e6-a9f3f9d209ab`.
+- Previous V4.3 deployment version: `c7a778f2-5c90-443a-bc5e-0d5c26ac8b6a`.
+- Product baseline: `evidence/v43-product-baseline.json`.
 - Baseline: 37 products and 74 image references.
+
+## V4.3.1 implementation
+
+- Rebuilt product card hierarchy as image → collection label → product name → retail price.
+- Removed the catalogue card grid name/price row and the negative-margin collection-label behavior.
+- Reserved a consistent two-line product-name area.
+- Set mobile catalogue gutters to 16 px and row gaps to 24 px.
+- Kept square product photography, compare toggles and quick view.
+- Reworked mobile collection navigation to use native horizontal scrolling without gradient masks or negative-margin clipping.
+- No product data, SEO routes, Supabase configuration, authentication or commerce gates were changed.
 
 ## Pre-deploy verification
 
+- `node --test tests/catalogue-layout.test.mjs`: 3 passed.
 - `npm test`: 29 passed.
 - `npm run build`: passed; 64 public routes generated.
-- `npm run check:edge`: passed after the final editorial rebuild.
-- `npx wrangler deploy --config wrangler.workers.jsonc --name zengaz --dry-run`: passed after the final editorial rebuild; 664 assets read.
-- `npm test`: 29 passed after the final editorial rebuild.
-- Lighthouse: 96–100 category scores across homepage, catalogue and a product page; homepage LCP 2,648 ms in local lab run.
+- `npm run check:edge`: passed; Worker compiled successfully.
+- `npx wrangler deploy --config wrangler.workers.jsonc --name zengaz --dry-run`: passed; 664 assets read.
+- Product baseline comparison: 37 products, 74 images, zero discrepancies.
+- Local browser visual matrix: 320, 360, 375, 390, 414, 430, 768, 1024, 1440 and 1920 px; 37 cards at every viewport, no overflow, square images and correct hierarchy.
 
 ## Deployment status
 
-Deployed successfully on 2026-12-28 at 13:19:05 UTC. New Worker version: `c7a778f2-5c90-443a-bc5e-0d5c26ac8b6a`.
+Deployed successfully on 2026-12-28. New Worker version: `6cd93fa2-67f7-49fd-9eb9-2944712279c2`.
+
+- Worker preview: `https://zengaz.ninjagrain.workers.dev/`
+- Existing Worker name preserved: `zengaz`.
+- Existing production domain preserved: `https://zengaz.id/`.
+- No Pages deployment or new Worker was created.
 
 ## Production verification
 
+- 66 live URLs checked from the 64-URL sitemap plus root/robots/sitemap: all HTTP 200.
 - Homepage: HTTP 200.
 - Sitemap: HTTP 200; 64 `<loc>` entries; no private/admin URLs detected.
 - Robots: HTTP 200 and points to the canonical sitemap.
-- 37 product URLs: all HTTP 200; all exact product names, SKUs and approved prices present; zero identity failures.
-- Five collection URLs and eight new editorial URLs: all HTTP 200.
-- Browser QA at 390 px and 1440 px: 37 cards, zero label overlap, zero hidden collection labels and zero horizontal overflow.
-- Editorial page structured data: Article JSON-LD present in the document head; canonical URL correct.
-- Secret names after deployment: only `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_URL`; values were not exposed.
-- API config via curl: HTTP 200 with `configured: true` and no secret values in the response.
+- 37 product URLs: all HTTP 200; exact product names, SKUs and approved prices present; zero identity failures.
+- Production browser at 390 px: 37 cards, 16 px side gutters, two columns, 24 px row gap, square images and correct vertical hierarchy.
+- Production browser at 1440 px: 37 cards, four columns, square images, aligned price rows and correct vertical hierarchy.
+- Production document overflow: none.
+- Production category mask: `none`.
+- Production compare toggle: verified.
+- Production quick view: verified opens the existing `#quick` dialog.
+- Secret names preserved; values were not exposed.
+- Commerce gates preserved: `PAYMENT_MODE=off`, `B2B_ENABLED=false`, `RFQ_ENABLED=false`.
+
+## Evidence
+
+- Before mobile: `evidence/v43-baseline-catalogue-mobile.png`.
+- Before desktop: `evidence/v43-baseline-catalogue-desktop.png`.
+- After local mobile: `evidence/v431-after-catalogue-mobile-390.png`.
+- After local desktop: `evidence/v431-after-catalogue-desktop-1440.png`.
+- After production mobile: `evidence/v431-live-catalogue-mobile-390.png`.
+- After production desktop: `evidence/v431-live-catalogue-desktop-1440.png`.
+- Detailed QA: `docs/UI_VISUAL_QA.md`.
 
 ## Git synchronization
 
-The local commit is complete. Push to `origin/main` is currently blocked because the configured Git credential manager hangs after GitHub returns HTTP 401; no GitHub token or password was supplied to the agent. The remote remains at `3f58e4c` and no force-push was attempted.
+The V4.3.1 implementation is verified locally and deployed independently of GitHub synchronization. The repository still contains pre-existing owner changes in `build/functions/index.js`, `package-lock.json`, `wrangler.workers.jsonc` and `supabase/.temp/`; these are intentionally not included in the V4.3.1 commit.
+
+GitHub push remains blocked by the configured credential manager hanging after GitHub returns HTTP 401. No token or password was supplied and no force-push was attempted.
 
 Owner-side retry after authenticating GitHub:
 
@@ -52,4 +84,4 @@ git ls-remote origin refs/heads/main
 
 ## Safety gates
 
-`INDEX_PUBLIC=true`, `B2B_ENABLED=false`, `PAYMENT_MODE=off`, `RFQ_ENABLED=false` are preserved in the worker config. No database reset, seed rerun, secret overwrite, new Worker or Pages deployment is authorized by this release.
+`INDEX_PUBLIC=true`, `B2B_ENABLED=false`, `PAYMENT_MODE=off`, `RFQ_ENABLED=false` remain preserved in `wrangler.workers.jsonc`. No database reset, seed rerun, secret overwrite, new Worker or Pages deployment was performed.

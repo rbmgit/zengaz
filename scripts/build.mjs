@@ -69,6 +69,7 @@ for (const r of [
   "stocktake",
   "verification",
   "seo",
+  "gsc",
   "editorial",
   "orders",
   "payments",

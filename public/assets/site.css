@@ -290,7 +290,7 @@ h2 span {
 .editorial {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 30px var(--gap);
+  gap: 24px var(--gap);
 }
 .card {
   position: relative;
@@ -326,31 +326,34 @@ h2 span {
   width: 95%;
   transform: translate(-50%, -50%);
 }
+.collectionLabel {
+  display: block;
+  margin-top: 9px;
+  min-height: 1em;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
 .names {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  justify-content: space-between;
-  min-height: 2.5em;
-  margin-top: 14px;
-  gap: 6px 12px;
+  display: block;
+  margin-top: 4px;
 }
 .productName {
   font-size: 18px;
   letter-spacing: -0.022em;
   font-weight: 620;
+  line-height: 1.15;
+  min-height: calc(2 * 1.15em);
+  overflow-wrap: anywhere;
 }
 .names span {
-  font-size: 16px;
-  font-weight: 560;
-}
-.tile small {
   display: block;
-  min-height: 18px;
-  margin-top: 6px;
-  width: auto;
-  font-size: 13px;
-  color: var(--muted);
+  margin-top: 5px;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 560;
+  white-space: nowrap;
 }
 .switch,
 .spot,
@@ -639,13 +642,6 @@ body:has(dialog[open]) {
   h2 {
     font-size: 3.3vw;
   }
-  .names {
-    display: block;
-  }
-  .names span {
-    display: block;
-    margin-top: 4px;
-  }
 }
 @media (max-width: 900px) {
   .bar {
@@ -687,7 +683,7 @@ body:has(dialog[open]) {
 
 @media (max-width: 700px) {
   :root {
-    --pad: 4.6vw;
+    --pad: 16px;
     --gap: 12px;
   }
   header {
@@ -759,13 +755,15 @@ body:has(dialog[open]) {
     margin: 0;
   }
   .cats {
-    overflow: auto;
-    padding-right: 22px;
-    margin-right: calc(-1 * var(--pad));
-    flex-basis: calc(100% + var(--pad));
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-right: 0;
+    margin-right: 0;
+    flex-basis: 100%;
     min-width: 0;
     scrollbar-width: none;
-    mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent);
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
     gap: 21px;
   }
   .cats button {
@@ -779,14 +777,13 @@ body:has(dialog[open]) {
     gap: 24px var(--gap);
   }
   .names {
-    margin-top: 8px;
+    margin-top: 4px;
   }
   .productName {
     font-size: 16px;
   }
   .names span {
     font-size: 15px;
-    margin-top: 3px;
     color: #45475b;
   }
   .switch {
@@ -1256,12 +1253,10 @@ button.object:focus-visible {
   opacity: 0.6;
 }
 .names {
-  align-items: start;
   line-height: 1.26;
 }
 .productName {
   margin: 0;
-  overflow-wrap: anywhere;
   text-transform: none;
   font-family: Archivo, Arial, sans-serif;
 }
@@ -1270,20 +1265,9 @@ h2.productName {
   font-weight: 620;
 }
 .names span {
+  display: block;
+  margin-top: 5px;
   white-space: nowrap;
-}
-.names span small {
-  display: block;
-  text-align: right;
-  font-size: 12px;
-  font-weight: 450;
-}
-.tile > small {
-  display: block;
-  min-height: 18px;
-  margin-top: 6px;
-  width: auto;
-  overflow-wrap: anywhere;
 }
 .switch {
   height: 44px;
@@ -1638,17 +1622,11 @@ details p {
   cursor: not-allowed;
 }
 @media (max-width: 1150px) {
-  .names {
-    display: block;
-    min-height: 63px;
+  .productName {
+    font-size: clamp(16px, 2.1vw, 18px);
   }
   .names span {
-    margin-top: 5px;
-    display: block;
-  }
-  .names span small {
-    display: inline;
-    font-size: 12px;
+    font-size: 15px;
   }
   .foot nav {
     gap: 14px;
@@ -1694,10 +1672,7 @@ details p {
   .tile h2.productName {
     font-size: 16px;
   }
-  .names span small {
-    font-size: 11px;
-    margin-left: 2px;
-  }
+
   .switch {
     right: 4px;
     top: 4px;
@@ -1725,22 +1700,23 @@ details p {
     background: none;
   }
   .cats {
-    flex-basis: calc(100% + var(--pad));
-    margin-right: calc(-1 * var(--pad));
-    padding-right: var(--pad);
+    flex: 1 1 calc(100% - 48px);
+    max-width: calc(100% - 48px);
+    margin: 0;
+    padding-right: 0;
     gap: 22px;
     justify-content: start;
-    scroll-padding: 0 25px;
+    scroll-padding: 0 12px;
   }
   .cats button {
     font-size: 14px;
     min-height: 44px;
   }
   .cats.can-scroll {
-    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: none;
   }
   .cats.scrolled:not(.can-scroll) {
-    mask-image: linear-gradient(90deg, transparent, #000 24px);
+    mask-image: none;
   }
 
   .bar {
@@ -2681,6 +2657,8 @@ main > .prose:not(:has(+ .about-art)) p {
 }
 .catalogue.index .peek {
   font-size: 14px;
+  min-height: 32px;
+  margin-top: 2px;
   text-underline-offset: 4px;
 }
 #quick #flip,

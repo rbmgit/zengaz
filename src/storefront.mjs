@@ -49,7 +49,7 @@ export function card(p, heading = "h3") {
     .join(" ")
     .toLowerCase();
   return `<article class="product card" data-ready="${p.retail ? "yes" : "no"}" data-available="${p.available ? "yes" : "no"}" data-featured="${p.featured ? 1 : 0}" data-id="${e(p.legacy_id)}" data-sku="${e(p.sku)}" data-price="${e(p.price)}" data-collection="${e(p.collection)}" data-title="${e(p.name)}" data-name="${e(terms)}"><a class="tile" href="${product(p)}"><div class="photo ${classFor(first)}">${img(first, p)}${alt ? `<template>${img(alt, p, false, true)}</template>` : ""}</div>
- <div class="names"><${heading} class="productName">${e(p.name)}</${heading}><span>${price(p)}</span></div><small>${e(p.collection)}</small></a>
+ <small class="collectionLabel">${e(p.collection)}</small><div class="names"><${heading} class="productName">${e(p.name)}</${heading}><span>${price(p)}</span></div></a>
  ${alt ? `<button class="switch" title="Ganti foto" aria-label="Ganti foto ${e(p.name)}" aria-pressed="false">${I.turn}</button>` : ""}${heading === "h2" ? `<a class="peek" data-quick="${e(p.sku)}" href="${product(p)}" aria-label="Lihat cepat ${e(p.name)}">Lihat cepat</a>` : ""}</article>`;
 }
 export const grid = (ps, id = "", heading = "h3") =>
