@@ -41,7 +41,10 @@ export async function onRequest(ctx) {
     return Response.redirect(u.href, 308);
   }
   if (p.startsWith("/api/trade/")) return commerce(request, env, p.slice(11));
-  if (u.search || privatePaths.includes(p))
+  if (
+    (u.search && !p.startsWith("/assets/") && p !== "/favicon.svg") ||
+    privatePaths.includes(p)
+  )
     security["X-Robots-Tag"] = "noindex, follow";
   if (p === "/api/config")
     return json({

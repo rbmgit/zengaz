@@ -125,9 +125,9 @@ test("production JSON-LD covers the store, catalogue, breadcrumbs and every prod
 });
 
 test("Cloudflare Analytics CSP and versioned asset references stay narrow", async () => {
-  const check = (path) =>
+  const check = (path, config = env) =>
     onRequest({
-      env,
+      env: config,
       request: new Request(domain + path),
       next: async () => new Response("sample"),
     });
@@ -140,6 +140,15 @@ test("Cloudflare Analytics CSP and versioned asset references stay narrow", asyn
   assert.match(
     (await check("/assets/site.css")).headers.get("cache-control"),
     /31536000.*immutable/,
+  );
+  assert.equal(
+    (
+      await check("/assets/site.css?v=4.2.0", {
+        ...env,
+        INDEX_PUBLIC: "true",
+      })
+    ).headers.get("x-robots-tag"),
+    null,
   );
   const home = render("/", ps);
   assert.match(home, /site\.css\?v=4\.2\.0/);

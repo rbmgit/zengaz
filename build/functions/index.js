@@ -1417,7 +1417,7 @@ async function onRequest(ctx) {
     return Response.redirect(u.href, 308);
   }
   if (p.startsWith("/api/trade/")) return commerce(request, env, p.slice(11));
-  if (u.search || privatePaths.includes(p))
+  if (u.search && !p.startsWith("/assets/") && p !== "/favicon.svg" || privatePaths.includes(p))
     security["X-Robots-Tag"] = "noindex, follow";
   if (p === "/api/config")
     return json({
@@ -1626,7 +1626,7 @@ async function onRequest(ctx) {
 }
 __name(onRequest, "onRequest");
 
-// ../.wrangler/tmp/pages-1JQC8t/functionsRoutes-0.7962948887205359.mjs
+// ../.wrangler/tmp/pages-afM28Y/functionsRoutes-0.30070887089897125.mjs
 var routes = [
   {
     routePath: "/:path*",
