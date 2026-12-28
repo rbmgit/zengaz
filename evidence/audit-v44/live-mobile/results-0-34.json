@@ -1,0 +1,352 @@
+[
+  {
+    "route": "/",
+    "url": "https://zengaz.id/",
+    "title": "🐴 Not Just a Lighter. A Statement. | ZENGAZ Indonesia",
+    "h1": "NOT JUST A LIGHTER.\nA STATEMENT.",
+    "scrollHeight": 2847,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\root.png"
+  },
+  {
+    "route": "/collections/",
+    "url": "https://zengaz.id/collections/",
+    "title": "🐴 Katalog korek ZENGAZ | ZENGAZ Indonesia",
+    "h1": "SEMUA DESAIN.",
+    "scrollHeight": 7040,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\collections.png"
+  },
+  {
+    "route": "/about/",
+    "url": "https://zengaz.id/about/",
+    "title": "🐴 Tentang ZENGAZ | ZENGAZ Indonesia",
+    "h1": "TENTANG ZENGAZ.",
+    "scrollHeight": 1511,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\about.png"
+  },
+  {
+    "route": "/lookbook/",
+    "url": "https://zengaz.id/lookbook/",
+    "title": "🐴 Lookbook | ZENGAZ Indonesia",
+    "h1": "LOOKBOOK.",
+    "scrollHeight": 1785,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\lookbook.png"
+  },
+  {
+    "route": "/partnership/",
+    "url": "https://zengaz.id/partnership/",
+    "title": "🐴 Kemitraan | ZENGAZ Indonesia",
+    "h1": "KEMITRAAN.",
+    "scrollHeight": 1254,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\partnership.png"
+  },
+  {
+    "route": "/contact/",
+    "url": "https://zengaz.id/contact/",
+    "title": "🐴 Kontak | ZENGAZ Indonesia",
+    "h1": "KONTAK.",
+    "scrollHeight": 911,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\contact.png"
+  },
+  {
+    "route": "/safety/",
+    "url": "https://zengaz.id/safety/",
+    "title": "🐴 Keselamatan produk | ZENGAZ Indonesia",
+    "h1": "KESELAMATAN PRODUK.",
+    "scrollHeight": 1023,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\safety.png"
+  },
+  {
+    "route": "/faq/",
+    "url": "https://zengaz.id/faq/",
+    "title": "🐴 Pertanyaan umum | ZENGAZ Indonesia",
+    "h1": "PERTANYAAN UMUM.",
+    "scrollHeight": 1207,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\faq.png"
+  },
+  {
+    "route": "/panduan/",
+    "url": "https://zengaz.id/panduan/",
+    "title": "🐴 Panduan desain dan pemesanan | ZENGAZ Indonesia",
+    "h1": "PANDUAN.",
+    "scrollHeight": 2578,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\panduan.png"
+  },
+  {
+    "route": "/panduan/merawat-desain/",
+    "url": "https://zengaz.id/panduan/merawat-desain/",
+    "title": "🐴 Menjaga motif korek saat disimpan | ZENGAZ Indonesia",
+    "h1": "MENJAGA MOTIF KOREK SAAT DISIMPAN",
+    "scrollHeight": 1522,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\panduan_merawat_desain.png"
+  },
+  {
+    "route": "/panduan/membaca-motif/",
+    "url": "https://zengaz.id/panduan/membaca-motif/",
+    "title": "🐴 Bagaimana motif berubah saat tutup dibuka? | ZENGAZ Indonesia",
+    "h1": "BAGAIMANA MOTIF BERUBAH SAAT TUTUP DIBUKA?",
+    "scrollHeight": 1488,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\panduan_membaca_motif.png"
+  },
+  {
+    "route": "/panduan/permintaan-grosir/",
+    "url": "https://zengaz.id/panduan/permintaan-grosir/",
+    "title": "🐴 Cara menyusun permintaan harga untuk toko | ZENGAZ Indonesia",
+    "h1": "CARA MENYUSUN PERMINTAAN HARGA UNTUK TOKO",
+    "scrollHeight": 1462,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\panduan_permintaan_grosir.png"
+  },
+  {
+    "route": "/panduan/sejarah-zengaz/",
+    "url": "https://zengaz.id/panduan/sejarah-zengaz/",
+    "title": "🐴 Sejarah ZENGAZ: membaca rekam jejak yang tersedia | ZENGAZ Indonesia",
+    "h1": "SEJARAH ZENGAZ: MEMBACA REKAM JEJAK YANG TERSEDIA",
+    "scrollHeight": 1549,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\panduan_sejarah_zengaz.png"
+  },
+  {
+    "route": "/panduan/zengaz-worldwide/",
+    "url": "https://zengaz.id/panduan/zengaz-worldwide/",
+    "title": "🐴 ZENGAZ Worldwide dan jejak internasional | ZENGAZ Indonesia",
+    "h1": "ZENGAZ WORLDWIDE DAN JEJAK INTERNASIONAL",
+    "scrollHeight": 1481,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\panduan_zengaz_worldwide.png"
+  },
+  {
+    "route": "/panduan/filosofi-desain/",
+    "url": "https://zengaz.id/panduan/filosofi-desain/",
+    "title": "🐴 Filosofi desain ZENGAZ: motif sebagai identitas | ZENGAZ Indonesia",
+    "h1": "FILOSOFI DESAIN ZENGAZ: MOTIF SEBAGAI IDENTITAS",
+    "scrollHeight": 1498,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\panduan_filosofi_desain.png"
+  },
+  {
+    "route": "/panduan/inovasi-teknologi/",
+    "url": "https://zengaz.id/panduan/inovasi-teknologi/",
+    "title": "🐴 Inovasi dan teknologi: apa yang boleh disimpulkan | ZENGAZ Indonesia",
+    "h1": "INOVASI DAN TEKNOLOGI: APA YANG BOLEH DISIMPULKAN",
+    "scrollHeight": 1473,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\panduan_inovasi_teknologi.png"
+  },
+  {
+    "route": "/panduan/koleksi-desain/",
+    "url": "https://zengaz.id/panduan/koleksi-desain/",
+    "title": "🐴 Koleksi desain ZENGAZ Indonesia | ZENGAZ Indonesia",
+    "h1": "KOLEKSI DESAIN ZENGAZ INDONESIA",
+    "scrollHeight": 1456,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\panduan_koleksi_desain.png"
+  },
+  {
+    "route": "/panduan/identifikasi-model/",
+    "url": "https://zengaz.id/panduan/identifikasi-model/",
+    "title": "🐴 Cara mengidentifikasi model ZENGAZ | ZENGAZ Indonesia",
+    "h1": "CARA MENGIDENTIFIKASI MODEL ZENGAZ",
+    "scrollHeight": 1430,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\panduan_identifikasi_model.png"
+  },
+  {
+    "route": "/panduan/kolaborasi-internasional/",
+    "url": "https://zengaz.id/panduan/kolaborasi-internasional/",
+    "title": "🐴 Kolaborasi internasional dan standar pembuktian | ZENGAZ Indonesia",
+    "h1": "KOLABORASI INTERNASIONAL DAN STANDAR PEMBUKTIAN",
+    "scrollHeight": 1473,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\panduan_kolaborasi_internasional.png"
+  },
+  {
+    "route": "/panduan/sustainability-zengaz/",
+    "url": "https://zengaz.id/panduan/sustainability-zengaz/",
+    "title": "🐴 Sustainability ZENGAZ: klaim dan batas bukti | ZENGAZ Indonesia",
+    "h1": "SUSTAINABILITY ZENGAZ: KLAIM DAN BATAS BUKTI",
+    "scrollHeight": 1524,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\panduan_sustainability_zengaz.png"
+  },
+  {
+    "route": "/privacy/",
+    "url": "https://zengaz.id/privacy/",
+    "title": "🐴 Kebijakan privasi | ZENGAZ Indonesia",
+    "h1": "KEBIJAKAN PRIVASI.",
+    "scrollHeight": 1100,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\privacy.png"
+  },
+  {
+    "route": "/terms/",
+    "url": "https://zengaz.id/terms/",
+    "title": "🐴 Ketentuan penggunaan | ZENGAZ Indonesia",
+    "h1": "KETENTUAN PENGGUNAAN.",
+    "scrollHeight": 1100,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\terms.png"
+  },
+  {
+    "route": "/collections/graphic/",
+    "url": "https://zengaz.id/collections/graphic/",
+    "title": "🐴 Korek ZENGAZ · Koleksi Graphic | ZENGAZ Indonesia",
+    "h1": "GRAPHIC.",
+    "scrollHeight": 4830,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\collections_graphic.png"
+  },
+  {
+    "route": "/collections/shark/",
+    "url": "https://zengaz.id/collections/shark/",
+    "title": "🐴 Korek ZENGAZ · Koleksi Shark | ZENGAZ Indonesia",
+    "h1": "SHARK.",
+    "scrollHeight": 1642,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\collections_shark.png"
+  },
+  {
+    "route": "/collections/metal-texture/",
+    "url": "https://zengaz.id/collections/metal-texture/",
+    "title": "🐴 Korek ZENGAZ · Koleksi Metal & Texture | ZENGAZ Indonesia",
+    "h1": "METAL & TEXTURE.",
+    "scrollHeight": 2003,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\collections_metal_texture.png"
+  },
+  {
+    "route": "/collections/slim/",
+    "url": "https://zengaz.id/collections/slim/",
+    "title": "🐴 Korek ZENGAZ · Koleksi Slim | ZENGAZ Indonesia",
+    "h1": "SLIM.",
+    "scrollHeight": 1690,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\collections_slim.png"
+  },
+  {
+    "route": "/collections/clic-by-zengaz/",
+    "url": "https://zengaz.id/collections/clic-by-zengaz/",
+    "title": "🐴 Korek ZENGAZ · Koleksi CLIC by ZENGAZ | ZENGAZ Indonesia",
+    "h1": "CLIC BY ZENGAZ.",
+    "scrollHeight": 1365,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\collections_clic_by_zengaz.png"
+  },
+  {
+    "route": "/product/green-astronaut/",
+    "url": "https://zengaz.id/product/green-astronaut/",
+    "title": "🐴 Korek Green Astronaut · Graphic | ZENGAZ Indonesia",
+    "h1": "Green Astronaut",
+    "scrollHeight": 2575,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\product_green_astronaut.png"
+  },
+  {
+    "route": "/product/neon-symmetry/",
+    "url": "https://zengaz.id/product/neon-symmetry/",
+    "title": "🐴 Korek Neon Symmetry · Graphic | ZENGAZ Indonesia",
+    "h1": "Neon Symmetry",
+    "scrollHeight": 2575,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\product_neon_symmetry.png"
+  },
+  {
+    "route": "/product/blue-astronaut/",
+    "url": "https://zengaz.id/product/blue-astronaut/",
+    "title": "🐴 Korek Blue Astronaut · Graphic | ZENGAZ Indonesia",
+    "h1": "Blue Astronaut",
+    "scrollHeight": 2598,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\product_blue_astronaut.png"
+  },
+  {
+    "route": "/product/blue-doodles/",
+    "url": "https://zengaz.id/product/blue-doodles/",
+    "title": "🐴 Korek Blue Doodles · Graphic | ZENGAZ Indonesia",
+    "h1": "Blue Doodles",
+    "scrollHeight": 2598,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\product_blue_doodles.png"
+  },
+  {
+    "route": "/product/tokyo-pop/",
+    "url": "https://zengaz.id/product/tokyo-pop/",
+    "title": "🐴 Korek Tokyo Pop · Graphic | ZENGAZ Indonesia",
+    "h1": "Tokyo Pop",
+    "scrollHeight": 2575,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\product_tokyo_pop.png"
+  },
+  {
+    "route": "/product/floral-pop/",
+    "url": "https://zengaz.id/product/floral-pop/",
+    "title": "🐴 Korek Floral Pop · Graphic | ZENGAZ Indonesia",
+    "h1": "Floral Pop",
+    "scrollHeight": 2575,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\product_floral_pop.png"
+  },
+  {
+    "route": "/product/vinyl-silhouette/",
+    "url": "https://zengaz.id/product/vinyl-silhouette/",
+    "title": "🐴 Korek Vinyl Silhouette · Graphic | ZENGAZ Indonesia",
+    "h1": "Vinyl Silhouette",
+    "scrollHeight": 2598,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\product_vinyl_silhouette.png"
+  },
+  {
+    "route": "/product/cosmic-octopus/",
+    "url": "https://zengaz.id/product/cosmic-octopus/",
+    "title": "🐴 Korek Cosmic Octopus · Graphic | ZENGAZ Indonesia",
+    "h1": "Cosmic Octopus",
+    "scrollHeight": 2575,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-mobile\\product_cosmic_octopus.png"
+  }
+]

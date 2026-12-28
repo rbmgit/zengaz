@@ -1,37 +1,7 @@
 {
   "home": {
     "version": "13.9.1",
-    "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
-    "form": "mobile",
-    "throttling": "simulate",
-    "scores": {
-      "performance": 97,
-      "accessibility": 100,
-      "best-practices": 100,
-      "seo": 100
-    },
-    "metrics": {
-      "first-contentful-paint": 1206.364,
-      "largest-contentful-paint": 2482.955,
-      "cumulative-layout-shift": 0,
-      "total-blocking-time": 1,
-      "total-byte-weight": 649633
-    },
-    "warnings": [],
-    "failures": [
-      "unminified-css",
-      "unused-css-rules",
-      "cache-insight",
-      "document-latency-insight",
-      "image-delivery-insight",
-      "lcp-discovery-insight",
-      "network-dependency-tree-insight",
-      "render-blocking-insight"
-    ]
-  },
-  "collections": {
-    "version": "13.9.1",
-    "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "form": "mobile",
     "throttling": "simulate",
     "scores": {
@@ -41,11 +11,11 @@
       "seo": 100
     },
     "metrics": {
-      "first-contentful-paint": 1203.138,
-      "largest-contentful-paint": 1878.138,
-      "cumulative-layout-shift": 0,
-      "total-blocking-time": 20.5,
-      "total-byte-weight": 474174
+      "first-contentful-paint": 1356.1298698046721,
+      "largest-contentful-paint": 2032.6623372558402,
+      "cumulative-layout-shift": 0.002124225158208885,
+      "total-blocking-time": 27.5,
+      "total-byte-weight": 722681
     },
     "warnings": [],
     "failures": [
@@ -54,14 +24,43 @@
       "cache-insight",
       "document-latency-insight",
       "forced-reflow-insight",
-      "lcp-discovery-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "collections": {
+    "version": "13.9.1",
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "form": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1505.15371132962,
+      "largest-contentful-paint": 1805.15371132962,
+      "cumulative-layout-shift": 0.0009275256010950036,
+      "total-blocking-time": 35,
+      "total-byte-weight": 520979
+    },
+    "warnings": [],
+    "failures": [
+      "unminified-css",
+      "unused-css-rules",
+      "cache-insight",
+      "document-latency-insight",
+      "forced-reflow-insight",
       "network-dependency-tree-insight",
       "render-blocking-insight"
     ]
   },
   "product": {
     "version": "13.9.1",
-    "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "form": "mobile",
     "throttling": "simulate",
     "scores": {
@@ -71,11 +70,11 @@
       "seo": 100
     },
     "metrics": {
-      "first-contentful-paint": 1052.137,
-      "largest-contentful-paint": 1802.1370000000002,
+      "first-contentful-paint": 1053.7095,
+      "largest-contentful-paint": 1803.7095,
       "cumulative-layout-shift": 0,
-      "total-blocking-time": 11,
-      "total-byte-weight": 256886
+      "total-blocking-time": 27.5,
+      "total-byte-weight": 323133
     },
     "warnings": [],
     "failures": [

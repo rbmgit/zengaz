@@ -94,7 +94,7 @@ __name(validImage, "validImage");
 var tables = "products user_roles inventory_balances inventory_movements warehouses partnership_inquiries price_history site_settings audit_logs stocktake_sessions stocktake_items collections product_images".split(
   " "
 );
-var commands = "manage_trade manage_site save_product batch_products manage_access add_collection add_warehouse record_movement promote_image submit_count review_count reverse_move".split(
+var commands = "manage_trade manage_site save_product batch_products manage_access add_collection add_warehouse record_movement initialize_opening_inventory promote_image submit_count review_count reverse_move".split(
   " "
 );
 function session(request, env) {
@@ -848,6 +848,7 @@ function article(a) {
 __name(article, "article");
 
 // ../src/basket.mjs
+var asset = /* @__PURE__ */ __name((x) => x + (x.includes("?") ? "&" : "?") + "v=4.2.0", "asset");
 var privatePaths = [
   "/penawaran",
   "/keranjang",
@@ -870,7 +871,7 @@ function basket(path, ps, flags3) {
   const street = `<label>Alamat lengkap<textarea name="address" required minlength="5" maxlength="180" rows="2" autocomplete="street-address" placeholder="Jalan, nomor rumah, RT/RW"></textarea></label>${input("notes", "Catatan pengiriman (opsional)", "text", "off", false)}`;
   const stage = /* @__PURE__ */ __name((n, t) => `<h2><span>${n}</span>${t}</h2>`, "stage");
   const items = `<details class="selection" open><summary>${rfq ? "Pilihan grosir" : cart ? "Produk pilihan" : "Ringkasan pesanan"}<span id="brief"></span></summary><div id="items">${ps.filter((p) => rfq || p.price).map(
-    (p) => `<div class="line" hidden data-ready="${p.retail ? "yes" : "no"}" data-key="${esc(p.sku)}" data-unit="${esc(p.price)}"><img width="74" height="74" loading="lazy" src="${esc(p.images[0].thumb || p.images[0].src)}" alt=""><div><strong><a href="/product/${esc(p.slug)}/">${esc(p.name)}</a></strong><small>${esc(p.sku)}</small>${rfq ? "" : rup(p.price)}</div><input type="number" inputmode="numeric" min="1" max="999" aria-label="Jumlah ${esc(p.sku)}"><button aria-label="Hapus ${esc(p.sku)}">\xD7</button></div>`
+    (p) => `<div class="line" hidden data-ready="${p.retail ? "yes" : "no"}" data-key="${esc(p.sku)}" data-unit="${esc(p.price)}"><img width="74" height="74" loading="lazy" src="${esc(asset(p.images[0].thumb || p.images[0].src))}" alt=""><div><strong><a href="/product/${esc(p.slug)}/">${esc(p.name)}</a></strong><small>${esc(p.sku)}</small>${rfq ? "" : rup(p.price)}</div><input type="number" inputmode="numeric" min="1" max="999" aria-label="Jumlah ${esc(p.sku)}"><button aria-label="Hapus ${esc(p.sku)}">\xD7</button></div>`
   ).join(
     ""
   )}</div><p id="sum"></p>${rfq ? "" : `<div class="totals"><span>Pengiriman</span><span id="freight">\u2014</span><strong>Total</strong><strong id="grand">\u2014</strong></div>`}<a href="/collections/">Pilih desain lain \u2197</a></details>`;
@@ -932,8 +933,10 @@ var icons = {
 // ../src/storefront.mjs
 var brand = "/assets/images/brand/";
 var reset = "/assets/images/reset/";
+var assetVersion = "4.2.0";
 var ig = "https://www.instagram.com/zengaz.id/";
-var logo = /* @__PURE__ */ __name((white) => `<a class="logo" href="/"><img width="202" height="36" src="${brand}logo${white ? "-white" : ""}.png" alt="ZENGAZ"><span>INDONESIA</span></a>`, "logo");
+var asset2 = /* @__PURE__ */ __name((x) => x + (x.includes("?") ? "&" : "?") + "v=" + assetVersion, "asset");
+var logo = /* @__PURE__ */ __name((white) => `<a class="logo" href="/"><img width="202" height="36" src="${asset2(brand + "logo" + (white ? "-white" : "") + ".png")}" alt="ZENGAZ"><span>INDONESIA</span></a>`, "logo");
 var close = `<button class="close" type="button" aria-label="Tutup">${icons.close}</button>`;
 var nav = `<a href="/collections/">Koleksi</a><a href="/lookbook/">Lookbook</a><a href="/partnership/">Kemitraan</a>`;
 var header = `<a class="skip" href="#main">Lewati navigasi</a><header id="top">${logo(false)}<nav aria-label="Utama">${nav}</nav>
@@ -954,13 +957,14 @@ var product = /* @__PURE__ */ __name((p) => "/product/" + esc(p.slug) + "/", "pr
 var classFor = /* @__PURE__ */ __name((i) => "pic-" + Number(
   i.src.match(/products\/(?:zengaz-[a-z0-9-]+-)?([0-9]+)\.webp$/)?.[1] || 0
 ), "classFor");
-function img(i, p, main = false, alternate = false) {
+function img(i, p, main = false, alternate = false, priority = false) {
   const sizes = main ? "(max-width:700px) 92vw, 44vw" : "(max-width:700px) 45vw, (max-width:1090px) 32vw, 23vw";
-  return `<img ${main ? 'id="mainPhoto" fetchpriority="high"' : 'loading="lazy"'} src="${esc(i.src)}" ${alternate ? 'fetchpriority="low"' : ""} ${i.thumb && i.standard ? `srcset="${esc(i.thumb)} 400w, ${esc(i.standard)} 800w" sizes="${sizes}"` : ""} width="800" height="800" alt="${esc(p.brand + " " + p.name + " \u2014 " + i.label)}">`;
+  return `<img ${main ? 'id="mainPhoto" fetchpriority="high"' : priority ? 'fetchpriority="high"' : 'loading="lazy"'} src="${esc(asset2(i.src))}" ${alternate ? 'fetchpriority="low"' : ""} ${i.thumb && i.standard ? `srcset="${esc(asset2(i.thumb))} 400w, ${esc(asset2(i.standard))} 800w" sizes="${sizes}"` : ""} width="800" height="800" alt="${esc(p.brand + " " + p.name + " \u2014 " + i.label)}">`;
 }
 __name(img, "img");
 var price = /* @__PURE__ */ __name((p) => p.price ? rup(p.price) : "", "price");
-function card(p, heading = "h3") {
+var stockState = /* @__PURE__ */ __name((p) => p.available === false && p.price ? '<small class="stockState">Stok Habis</small>' : "", "stockState");
+function card(p, heading = "h3", priority = false) {
   const [first, alt] = p.images;
   const terms = [
     p.name,
@@ -971,12 +975,12 @@ function card(p, heading = "h3") {
     p.collection,
     p.checked && p.verification === "verified" ? p.official_model : ""
   ].join(" ").toLowerCase();
-  return `<article class="product card" data-ready="${p.retail ? "yes" : "no"}" data-available="${p.available ? "yes" : "no"}" data-featured="${p.featured ? 1 : 0}" data-id="${esc(p.legacy_id)}" data-sku="${esc(p.sku)}" data-price="${esc(p.price)}" data-collection="${esc(p.collection)}" data-title="${esc(p.name)}" data-name="${esc(terms)}"><a class="tile" href="${product(p)}"><div class="photo ${classFor(first)}">${img(first, p)}${alt ? `<template>${img(alt, p, false, true)}</template>` : ""}</div>
- <small class="collectionLabel">${esc(p.collection)}</small><div class="names"><${heading} class="productName">${esc(p.name)}</${heading}><span>${price(p)}</span></div></a>
+  return `<article class="product card" data-ready="${p.retail ? "yes" : "no"}" data-available="${p.available ? "yes" : "no"}" data-featured="${p.featured ? 1 : 0}" data-id="${esc(p.legacy_id)}" data-sku="${esc(p.sku)}" data-price="${esc(p.price)}" data-collection="${esc(p.collection)}" data-title="${esc(p.name)}" data-name="${esc(terms)}"><a class="tile" href="${product(p)}"><div class="photo ${classFor(first)}">${img(first, p, false, false, priority)}${alt ? `<template>${img(alt, p, false, true)}</template>` : ""}</div>
+ <small class="collectionLabel">${esc(p.collection)}</small><div class="names"><${heading} class="productName">${esc(p.name)}</${heading}><span>${price(p)}</span>${stockState(p)}</div></a>
  ${alt ? `<button class="switch" title="Ganti foto" aria-label="Ganti foto ${esc(p.name)}" aria-pressed="false">${icons.turn}</button>` : ""}${heading === "h2" ? `<a class="peek" data-quick="${esc(p.sku)}" href="${product(p)}" aria-label="Lihat cepat ${esc(p.name)}">Lihat cepat</a>` : ""}</article>`;
 }
 __name(card, "card");
-var grid = /* @__PURE__ */ __name((ps, id = "", heading = "h3") => `<div class="grid" ${id}>${ps.map((p) => card(p, heading)).join("")}</div>`, "grid");
+var grid = /* @__PURE__ */ __name((ps, id = "", heading = "h3") => `<div class="grid" ${id}>${ps.map((p, i) => card(p, heading, i === 0)).join("")}</div>`, "grid");
 var opts = /* @__PURE__ */ __name((arr) => arr.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join(""), "opts");
 var order = [
   3,
@@ -1046,7 +1050,7 @@ function poster(ps) {
     if (!p) return "";
     const src = reset + n + "-";
     const desktop = [32, 12, 19, 33].includes(n);
-    return `<a class="object pose-${n}${desktop ? " desktop" : ""}" data-quick="${p.sku}" href="${product(p)}" aria-label="Lihat ${esc(p.name)}"><img width="256" height="${poseHeight[n]}" src="${src}256.webp" srcset="${src}128.webp 128w, ${src}256.webp 256w, ${src}512.webp 512w" sizes="(max-width:700px) 22vw, 15vw" ${desktop ? 'loading="lazy"' : n === 18 || n === 14 ? 'fetchpriority="high"' : ""} alt=""></a>`;
+    return `<a class="object pose-${n}${desktop ? " desktop" : ""}" data-quick="${p.sku}" href="${product(p)}" aria-label="Lihat ${esc(p.name)}"><img width="256" height="${poseHeight[n]}" src="${asset2(src + "256.webp")}" srcset="${asset2(src + "128.webp")} 128w, ${asset2(src + "256.webp")} 256w, ${asset2(src + "512.webp")} 512w" sizes="(max-width:700px) 22vw, 15vw" ${desktop ? 'loading="lazy"' : n === 18 || n === 14 ? 'fetchpriority="high"' : ""} alt=""></a>`;
   }).join("");
   return `<section class="poster" aria-labelledby="title"><div class="art">${layout2}</div><div class="headline"><h1 id="title">NOT JUST A LIGHTER.<em>A STATEMENT.</em></h1><a class="go" href="#koleksi">Jelajahi koleksi ${icons.down}</a></div></section>`;
 }
@@ -1062,7 +1066,7 @@ function lookbook(ps, home2 = false) {
   const h = home2 ? "h2" : "h1", entries = scenes.filter(([, id]) => design(ps, id));
   const story = entries.map(([n, id]) => {
     const p = design(ps, id);
-    return `<a class="story s${n}" href="${product(p)}" data-quick="${p.sku}" aria-label="Lihat ${esc(p.name)}"><img width="${[1, 4].includes(n) ? 1215 : 1134}" height="${n === 4 ? 1120 : n === 1 ? 1215 : 1134}" src="${brand}edit-${n}.webp" srcset="${brand}compact-${n}.webp 432w, ${brand}small-${n}.webp 640w, ${brand}edit-${n}.webp ${[1, 4].includes(n) ? 1215 : 1134}w" sizes="(max-width:700px) 52vw, 28vw" ${home2 ? 'loading="lazy"' : ""} alt="${esc(p.name)}"><span class="spot">${icons.more}</span></a>`;
+    return `<a class="story s${n}" href="${product(p)}" data-quick="${p.sku}" aria-label="Lihat ${esc(p.name)}"><img width="${[1, 4].includes(n) ? 1215 : 1134}" height="${n === 4 ? 1120 : n === 1 ? 1215 : 1134}" src="${asset2(brand + "edit-" + n + ".webp")}" srcset="${asset2(brand + "compact-" + n + ".webp")} 432w, ${asset2(brand + "small-" + n + ".webp")} 640w, ${asset2(brand + "edit-" + n + ".webp")} ${[1, 4].includes(n) ? 1215 : 1134}w" sizes="(max-width:700px) 52vw, 28vw" ${home2 ? 'loading="lazy"' : ""} alt="${esc(p.name)}"><span class="spot">${icons.more}</span></a>`;
   }).join("");
   return `<section id="lookbook"><div class="bar"><${h}>LOOKBOOK<span>.</span></${h}><a href="${ig}">${icons.ig} @zengaz.id ${icons.out}</a></div>
  <div class="editorial">${story}</div></section>${home2 ? "" : `<section class="section"><h2>Dalam foto<span>.</span></h2>${grid(entries.map(([, id]) => design(ps, id)))}</section>`}${quick}`;
@@ -1075,6 +1079,8 @@ var e = esc;
 var root = "https://zengaz.id";
 var art = "/assets/images/brand/";
 var ig2 = "https://www.instagram.com/zengaz.id/";
+var assetVersion2 = "4.2.0";
+var staticAsset = /* @__PURE__ */ __name((x) => x + (x.includes("?") ? "&" : "?") + "v=" + assetVersion2, "staticAsset");
 var arrow = icons.right;
 var icon = /* @__PURE__ */ __name((d) => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">${d}</svg>`, "icon");
 var org = {
@@ -1083,6 +1089,15 @@ var org = {
   "@id": root + "/#organization",
   url: root + "/",
   logo: root + art + "logo.png",
+  sameAs: [ig2]
+};
+var store = {
+  "@type": "OnlineStore",
+  "@id": root + "/#store",
+  name: "ZENGAZ Indonesia",
+  url: root + "/",
+  logo: root + art + "logo.png",
+  parentOrganization: { "@id": root + "/#organization" },
   sameAs: [ig2]
 };
 var absolute = /* @__PURE__ */ __name((x) => x.startsWith("/") ? root + x : x, "absolute");
@@ -1102,21 +1117,32 @@ function layout(title, body, path = "/", o = {}) {
     "@context": "https://schema.org",
     "@graph": path === "/" ? [
       org,
+      store,
       {
         "@type": "WebSite",
         name: org.name,
         url: org.url,
-        publisher: { "@id": root + "/#organization" },
+        publisher: { "@id": root + "/#store" },
         inLanguage: "id-ID"
-      }
+      },
+      ...o.schema || []
     ] : [bc, ...o.schema || []]
   };
-  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${head}</title><meta name="description" content="${desc}"><link rel="canonical" href="${e(url)}"><meta property="og:title" content="${head}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${e(url)}"><meta property="og:image" content="${e(absolute(o.image || art + "social.webp"))}"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="font" type="font/woff2" href="/assets/barlow.woff2" crossorigin><link rel="icon" href="/favicon.svg"><link rel="preload" as="font" type="font/woff2" href="/assets/archivo.woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">${privatePaths.includes(path.replace(/\/$/, "")) ? '<script defer src="/assets/checkout.js"><\/script>' : ""}<script defer src="/assets/site.js"><\/script>${o.noindex ? '<meta name="robots" content="noindex,nofollow">' : `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}<\/script>`}</head><body id="atas">${header}<main id="main">${path === "/" || o.noindex ? "" : `<nav class="crumb" aria-label="Jejak halaman">${links.slice(0, -1).map(([n, p]) => `<a href="${e(p)}">${e(n)}</a> / `).join("")}${e(o.label || title)}</nav>`}${body}</main>${footer}</body></html>`;
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${head}</title><meta name="description" content="${desc}"><link rel="canonical" href="${e(url)}"><meta property="og:title" content="${head}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${e(url)}"><meta property="og:image" content="${e(absolute(o.image || art + "social.webp"))}"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="font" type="font/woff2" href="${staticAsset("/assets/barlow.woff2")}" crossorigin><link rel="icon" href="${staticAsset("/favicon.svg")}"><link rel="preload" as="font" type="font/woff2" href="${staticAsset("/assets/archivo.woff2")}" crossorigin><link rel="stylesheet" href="${staticAsset("/assets/site.css")}">${privatePaths.includes(path.replace(/\/$/, "")) ? `<script defer src="${staticAsset("/assets/checkout.js")}"><\/script>` : ""}<script defer src="${staticAsset("/assets/site.js")}"><\/script>${o.noindex ? '<meta name="robots" content="noindex,nofollow">' : `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}<\/script>`}</head><body id="atas">${header}<main id="main">${path === "/" || o.noindex ? "" : `<nav class="crumb" aria-label="Jejak halaman">${links.slice(0, -1).map(([n, p]) => `<a href="${e(p)}">${e(n)}</a> / `).join("")}${e(o.label || title)}</nav>`}${body}</main>${footer}</body></html>`;
 }
 __name(layout, "layout");
 var groups = /* @__PURE__ */ __name((ps) => [...new Set(ps.map((p) => p.collection))], "groups");
 var groupPath = /* @__PURE__ */ __name((c) => "/collections/" + slug(c) + "/", "groupPath");
 var prod = /* @__PURE__ */ __name((p) => "/product/" + p.slug + "/", "prod");
+var itemList = /* @__PURE__ */ __name((items) => ({
+  "@type": "ItemList",
+  itemListElement: items.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: root + prod(p),
+    name: p.name
+  }))
+}), "itemList");
 var excerpt = /* @__PURE__ */ __name((html, max = 155) => {
   const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/[↗→]/g, "").trim();
   if (text.length < max)
@@ -1129,8 +1155,8 @@ function detail(p, ps) {
     (a, b) => Number(b.collection === p.collection) - Number(a.collection === p.collection)
   ).slice(0, 4);
   const desc = p.seo_description || `Korek ${p.brand} ${p.name}, ${p.collection} (${p.sku}). ${p.description}`;
-  const body = `<section class="detail"><div class="gallery"><div class="stage" tabindex="0" role="group" aria-label="Galeri foto, gunakan panah kiri atau kanan">${img(p.images[0], p, true)}<button id="zoom" aria-label="Perbesar foto">${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 6v8M6 10h8"/>')}</button>${p.images.length < 2 ? "" : `<button id="prev" aria-label="Foto sebelumnya">${arrow}</button><button id="next" aria-label="Foto berikutnya">${arrow}</button>`}</div><div class="thumbs">${p.images.map((i, n) => `<button class="thumb" aria-pressed="${n === 0}" data-src="${e(i.src)}" data-label="${e(p.name + " \u2014 " + i.label)}"><img src="${e(i.thumb || i.src)}" width="64" height="64" alt="${e(p.name + " \u2014 " + i.label)}"></button>`).join("")}</div><dialog id="lightbox" aria-label="Detail foto"><button id="closeZoom">Tutup \xD7</button><div><img alt="Foto diperbesar"></div></dialog></div>
-<div class="info"><a class="eyebrow" href="${g}">${e(p.collection)} \u2197</a><h1>${e(p.name)}</h1><small>${e(p.brand)} &nbsp; / &nbsp; ${e(p.sku)}</small><p class="price">${p.price ? rup(p.price) : ""}</p><p>${e(p.description)}</p><div class="trade"><small>${p.available ? "Tersedia" : "Belum tersedia secara online"}</small><label>Jumlah <input id="qty" required type="number" value="1" min="1" max="999"></label><button data-buy="${e(p.sku)}" class="go" ${p.retail ? "" : "disabled"}>Beli Sekarang</button><button data-cart="${e(p.sku)}" ${p.retail ? "" : "disabled"}>Tambah ke Keranjang</button><button data-rfq="${e(p.sku)}">Minta penawaran grosir \u2197</button></div><button id="share" class="button go">Bagikan desain ${arrow}</button>
+  const body = `<section class="detail"><div class="gallery"><div class="stage" tabindex="0" role="group" aria-label="Galeri foto, gunakan panah kiri atau kanan">${img(p.images[0], p, true)}<button id="zoom" aria-label="Perbesar foto">${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 6v8M6 10h8"/>')}</button>${p.images.length < 2 ? "" : `<button id="prev" aria-label="Foto sebelumnya">${arrow}</button><button id="next" aria-label="Foto berikutnya">${arrow}</button>`}</div><div class="thumbs">${p.images.map((i, n) => `<button class="thumb" aria-pressed="${n === 0}" data-src="${e(staticAsset(i.src))}" data-label="${e(p.name + " \u2014 " + i.label)}"><img src="${e(staticAsset(i.thumb || i.src))}" width="64" height="64" alt="${e(p.name + " \u2014 " + i.label)}"></button>`).join("")}</div><dialog id="lightbox" aria-label="Detail foto"><button id="closeZoom">Tutup \xD7</button><div><img alt="Foto diperbesar"></div></dialog></div>
+<div class="info"><a class="eyebrow" href="${g}">${e(p.collection)} \u2197</a><h1>${e(p.name)}</h1><small>${e(p.brand)} &nbsp; / &nbsp; ${e(p.sku)}</small><p class="price">${p.price ? rup(p.price) : ""}</p><p>${e(p.description)}</p><div class="trade"><small>${p.available === true ? "Tersedia" : p.available === false && p.price ? "Stok Habis" : "Belum tersedia secara online"}</small><label>Jumlah <input id="qty" required type="number" value="1" min="1" max="999"></label><button data-buy="${e(p.sku)}" class="go" ${p.retail ? "" : "disabled"}>Beli Sekarang</button><button data-cart="${e(p.sku)}" ${p.retail ? "" : "disabled"}>Tambah ke Keranjang</button><button data-rfq="${e(p.sku)}">Minta penawaran grosir \u2197</button></div><button id="share" class="button go">Bagikan desain ${arrow}</button>
 <details open><summary>Detail produk</summary>${verified ? `<p>Model \xB7 ${e(p.official_model)}</p>${Object.entries(
     p.specifications || {}
   ).map(([k, v]) => `<p>${e(k)} \xB7 ${e(v)}</p>`).join("")}` : `<p>${e(collections[p.collection] || p.collection)}</p><a href="/panduan/membaca-motif/">Panduan membandingkan motif \u2197</a>`}</details><details open><summary>Keselamatan</summary><p>Untuk orang dewasa. Jauhkan dari jangkauan anak-anak dan sumber panas. <a href="/safety/">Baca panduan</a> \xB7 <a href="/panduan/merawat-desain/">Perawatan desain</a>.</p></details></div></section><section class="section"><h2>Desain lainnya<span>.</span></h2>${grid(related)}</section>`;
@@ -1151,13 +1177,14 @@ function detail(p, ps) {
         {
           "@type": "Product",
           name: p.name,
-          ...p.offerEligible && p.price && p.available ? {
+          ...p.price ? {
             offers: {
               "@type": "Offer",
               price: p.price,
               priceCurrency: "IDR",
-              availability: "https://schema.org/InStock",
-              url: root + prod(p)
+              ...p.available === true ? { availability: "https://schema.org/InStock" } : p.available === false ? { availability: "https://schema.org/OutOfStock" } : {},
+              url: root + prod(p),
+              seller: { "@id": root + "/#store" }
             }
           } : {},
           sku: p.sku,
@@ -1210,7 +1237,8 @@ function page(path, all) {
     });
   if (path === "/")
     return layout("Not Just a Lighter. A Statement.", home(ps), "/", {
-      desc: "Jelajahi katalog korek ZENGAZ Indonesia, dari grafis berwarna hingga tekstur metalik. Temukan desain pilihan dan informasi kemitraan."
+      desc: "Jelajahi katalog korek ZENGAZ Indonesia, dari grafis berwarna hingga tekstur metalik. Temukan desain pilihan dan informasi kemitraan.",
+      schema: [itemList(ps)]
     });
   if (/^\/product\/[^/]+$/.test(path)) {
     let p = ps.find((x) => x.slug === path.split("/")[2]);
@@ -1229,17 +1257,7 @@ function page(path, all) {
       catalogue(selection, false, c, groups(ps), collections[c]) + pagination,
       path + "/",
       {
-        schema: [
-          {
-            "@type": "ItemList",
-            itemListElement: selection.filter((p) => !c || p.collection === c).map((p, i) => ({
-              "@type": "ListItem",
-              position: i + 1,
-              url: root + prod(p),
-              name: p.name
-            }))
-          }
-        ],
+        schema: [itemList(selection)],
         desc: paged ? "Halaman " + n + " katalog korek ZENGAZ. Mulai dari " + selection[0].name + "." : c ? collections[c] || `Bandingkan desain koleksi ${c} dari ZENGAZ Indonesia.` : "Jelajahi koleksi korek api ZENGAZ Indonesia. Cari motif, kode produk dan foto dari dua sudut.",
         parent: c ? [["Koleksi", "/collections/"]] : []
       }
@@ -1250,7 +1268,7 @@ function page(path, all) {
       desc: "Lihat desain korek ZENGAZ dalam foto kampanye Indonesia dan temukan koleksi yang muncul di setiap foto."
     });
   let title, body;
-  const textPage = /* @__PURE__ */ __name((t, inner) => `<section class="prose"><h1>${e(t)}<span>.</span></h1>${inner}<p><a href="/collections/">Jelajahi koleksi \u2192</a></p></section>${path === "/about" ? `<div class="about-art"><img width="1350" height="1090" src="${art}edit-5.webp" srcset="${art}small-5.webp 640w, ${art}edit-5.webp 1350w" sizes="(max-width:700px) 91vw, 40vw" alt="Motif ilustrasi dan grafis ZENGAZ"><a href="/lookbook/">Lihat lookbook ${arrow}</a></div>` : ""}`, "textPage");
+  const textPage = /* @__PURE__ */ __name((t, inner) => `<section class="prose"><h1>${e(t)}<span>.</span></h1>${inner}<p><a href="/collections/">Jelajahi koleksi \u2192</a></p></section>${path === "/about" ? `<div class="about-art"><img width="1350" height="1090" src="${staticAsset(art + "edit-5.webp")}" srcset="${staticAsset(art + "small-5.webp")} 640w, ${staticAsset(art + "edit-5.webp")} 1350w" sizes="(max-width:700px) 91vw, 40vw" alt="Motif ilustrasi dan grafis ZENGAZ"><a href="/lookbook/">Lihat lookbook ${arrow}</a></div>` : ""}`, "textPage");
   if (path === "/partnership") {
     title = "Kemitraan";
     body = `<section class="b2b-hero"><p class="eyebrow">BUSINESS / INDONESIA</p><h1>KEMITRAAN<span>.</span></h1><p>Jelajahi peluang kemitraan dan pengembangan bisnis bersama ZENGAZ.</p></section><section class="page b2b"><div><h2>Untuk calon mitra</h2><p>Kami membuka komunikasi untuk retailer, wholesaler dan calon mitra bisnis.</p><p>Ketentuan, harga grosir, dan ketersediaan dibahas setelah konfirmasi.</p><p><a href="/penawaran/">Minta penawaran grosir \u2197</a></p><a href="/panduan/permintaan-grosir/">Panduan untuk toko</a></div><form id="b2b" method="post"><p id="paused">Untuk membahas kerja sama, hubungi <a href="https://www.instagram.com/zengaz.id/">@zengaz.id \u2197</a>. Sertakan nama toko, kota, dan jenis koleksi yang diminati.</p><fieldset disabled><h2>Ajukan kemitraan</h2>${[
@@ -1376,7 +1394,7 @@ var defaults = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "X-Frame-Options": "DENY",
-  "Content-Security-Policy": "default-src 'self'; img-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+  "Content-Security-Policy": "default-src 'self'; img-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com/beacon.min.js; style-src 'self'; connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
 };
 async function onRequest(ctx) {
   const { request, env } = ctx, u = new URL(request.url), p = u.pathname.replace(/\/$/, "") || "/";
@@ -1492,7 +1510,7 @@ async function onRequest(ctx) {
     else if (response.ok)
       r.headers.set(
         "Cache-Control",
-        /\.(webp|woff2|png)$/.test(p) ? "public, max-age=86400" : "public, max-age=0, must-revalidate"
+        /^\/assets\//.test(p) || p === "/favicon.svg" ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate"
       );
     return r;
   }
@@ -1608,7 +1626,7 @@ async function onRequest(ctx) {
 }
 __name(onRequest, "onRequest");
 
-// ../.wrangler/tmp/pages-g06wzF/functionsRoutes-0.9804484440814892.mjs
+// ../.wrangler/tmp/pages-1JQC8t/functionsRoutes-0.7962948887205359.mjs
 var routes = [
   {
     routePath: "/:path*",

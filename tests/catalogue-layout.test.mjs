@@ -54,6 +54,15 @@ test("product card names wrap without horizontal overflow", () => {
   );
 });
 
+test("sold-out products keep their product link and show a truthful label", () => {
+  const html = card(
+    { ...products[0], available: false, retail: false },
+    "h2",
+  );
+  assert.match(html, /href="\/product\/[^"]+\/"/);
+  assert.match(html, /Stok Habis/);
+});
+
 test("all product cards use the new semantic order", () => {
   for (const product of products) {
     const html = card(product, "h2");

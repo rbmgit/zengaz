@@ -29,3 +29,8 @@ test("admin labels trade contacts and catalogue coverage truthfully", () => {
   assert.match(admin, /analytics:\s*["']Kualitas katalog["']/);
   assert.match(admin, /Bukan business analytics/);
 });
+
+test("inventory admin exposes the guarded owner opening batch", () => {
+  assert.match(admin, /Inisialisasi stok awal · 37 × 1/);
+  assert.match(admin, /initialize_opening_inventory/);
+});

@@ -4,7 +4,9 @@ cd "$(dirname "$0")/.."
 node scripts/serve.mjs &
 server=$!
 trap 'kill "$server"' EXIT
-folder=$(mktemp -d)
+scratch="${TMPDIR:-/tmp}"
+if [ -d "E:/Hermes/cache/scratch" ]; then scratch="E:/Hermes/cache/scratch"; fi
+folder=$(mktemp -d "$scratch/zengaz-lighthouse.XXXXXX")
 mkdir -p evidence/lighthouse
 for p in home collections product;do
  url=http://127.0.0.1:8080/

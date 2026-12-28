@@ -33,6 +33,7 @@ for (const f of [
   "migrations/002_v3.sql",
   "migrations/003_v4.sql",
   "migrations/004_retail.sql","migrations/005_seo.sql",
+  "migrations/006_inventory_opening.sql",
 ]) {
   try {
     await sql(fs.readFileSync("supabase/" + f, "utf8"));
@@ -80,6 +81,46 @@ const count = async (table, query) =>
   (await query("select * from " + table)).length;
 assert.equal(await count("products", owner), 37);
 assert.equal(await count("product_images", owner), 74);
+assert.equal(await count("inventory_balances", owner), 0);
+const openingBatch = uuid();
+const opening =
+  (await owner("select initialize_opening_inventory($1) result", openingBatch))[0]
+    .result;
+assert.equal(opening.status, "initialized");
+assert.equal(opening.sku_count, 37);
+assert.equal(opening.units, 37);
+assert.equal(
+  (await owner(
+    "select count(*)::int count, coalesce(sum(sellable),0)::int units from inventory_balances where warehouse_id='main'",
+  ))[0].count,
+  37,
+);
+assert.equal(
+  (await owner(
+    "select coalesce(sum(sellable),0)::int units from inventory_balances where warehouse_id='main'",
+  ))[0].units,
+  37,
+);
+assert.equal(
+  (await owner(
+    "select count(*)::int count from inventory_movements where warehouse_id='main' and kind='opening'",
+  ))[0].count,
+  37,
+);
+assert.equal(
+  (await owner(
+    "select count(*)::int count from audit_logs where table_name='inventory_initialization' and record_key=$1",
+    openingBatch,
+  ))[0].count,
+  1,
+);
+await assert.rejects(
+  owner("select initialize_opening_inventory($1)", uuid()),
+  /existing inventory balances|existing opening movements/,
+);
+await sql("delete from audit_logs where table_name='inventory_initialization'");
+await sql("delete from inventory_movements where kind='opening'");
+await sql("delete from inventory_balances");
 assert.equal(await count("inventory_balances", owner), 0);
 const ps = JSON.parse(fs.readFileSync("data/products.json"));
 for (let p of (await owner("select public_catalogue() data"))[0].data) {

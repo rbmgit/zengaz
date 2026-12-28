@@ -30,7 +30,8 @@ http
         base,
         "." + decodeURIComponent(new URL(req.url, "http://localhost").pathname),
       );
-      if (!p.startsWith(base + "/") && p !== base) throw Error();
+      const relative = path.relative(base, p);
+      if (relative.startsWith("..") || path.isAbsolute(relative)) throw Error();
       if (fs.statSync(p).isDirectory()) p = path.join(p, "index.html");
       if (!fs.existsSync(p)) throw Error();
       res.writeHead(200, {

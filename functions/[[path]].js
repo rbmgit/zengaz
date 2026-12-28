@@ -10,7 +10,7 @@ const defaults = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "X-Frame-Options": "DENY",
   "Content-Security-Policy":
-    "default-src 'self'; img-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+    "default-src 'self'; img-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com/beacon.min.js; style-src 'self'; connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
 };
 export async function onRequest(ctx) {
   const { request, env } = ctx,
@@ -159,8 +159,8 @@ export async function onRequest(ctx) {
     else if (response.ok)
       r.headers.set(
         "Cache-Control",
-        /\.(webp|woff2|png)$/.test(p)
-          ? "public, max-age=86400"
+        /^\/assets\//.test(p) || p === "/favicon.svg"
+          ? "public, max-age=31536000, immutable"
           : "public, max-age=0, must-revalidate",
       );
     return r;

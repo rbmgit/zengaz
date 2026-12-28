@@ -285,20 +285,25 @@ test("Only active freight rules for every SKU, location and permitted quantity q
     }),
   );
 });
-test("Approved price visible with commerce off, schema Offer only on explicit eligible live records", async () => {
+test("Approved price and truthful Offer remain visible with commerce off", async () => {
   const { render } = await import("../src/render.mjs");
   const ps = JSON.parse(fs.readFileSync("data/products.json"));
   let p = ps[0];
   const route = "/product/" + p.slug + "/";
   assert.match(render(route, ps), /Rp195.000/);
-  assert.doesNotMatch(render(route, ps), /"offers"/);
+  assert.match(render(route, ps), /"offers"/);
+  assert.match(render(route, ps), /Minta penawaran grosir/);
+  assert.doesNotMatch(render(route, ps), /Stok Habis/);
+  p.available = false;
+  assert.match(render(route, ps), /Stok Habis/);
+  assert.match(render(route, ps), /schema.org\/OutOfStock/);
+  delete p.available;
   Object.assign(p, {
     available: true,
-    retail: true,
-    offerEligible: true,
     checked: true,
   });
   assert.match(render(route, ps), /"price":195000/);
+  assert.match(render(route, ps), /schema.org\/InStock/);
   for (const path of ["/keranjang/", "/checkout/", "/pesanan/", "/akun/"])
     assert.match(render(path, ps), /noindex/);
 });

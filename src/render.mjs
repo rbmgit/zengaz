@@ -18,6 +18,9 @@ const e = esc,
   root = "https://zengaz.id",
   art = "/assets/images/brand/",
   ig = "https://www.instagram.com/zengaz.id/",
+  assetVersion = "4.2.0",
+  staticAsset = (x) =>
+    x + (x.includes("?") ? "&" : "?") + "v=" + assetVersion,
   arrow = I.right,
   icon = (d) =>
     `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">${d}</svg>`;
@@ -27,6 +30,15 @@ const org = {
   "@id": root + "/#organization",
   url: root + "/",
   logo: root + art + "logo.png",
+  sameAs: [ig],
+};
+const store = {
+  "@type": "OnlineStore",
+  "@id": root + "/#store",
+  name: "ZENGAZ Indonesia",
+  url: root + "/",
+  logo: root + art + "logo.png",
+  parentOrganization: { "@id": root + "/#organization" },
   sameAs: [ig],
 };
 const absolute = (x) => (x.startsWith("/") ? root + x : x);
@@ -50,17 +62,19 @@ export function layout(title, body, path = "/", o = {}) {
       path === "/"
         ? [
             org,
+            store,
             {
               "@type": "WebSite",
               name: org.name,
               url: org.url,
-              publisher: { "@id": root + "/#organization" },
+              publisher: { "@id": root + "/#store" },
               inLanguage: "id-ID",
             },
+            ...(o.schema || []),
           ]
         : [bc, ...(o.schema || [])],
   };
-  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${head}</title><meta name="description" content="${desc}"><link rel="canonical" href="${e(url)}"><meta property="og:title" content="${head}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${e(url)}"><meta property="og:image" content="${e(absolute(o.image || art + "social.webp"))}"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="font" type="font/woff2" href="/assets/barlow.woff2" crossorigin><link rel="icon" href="/favicon.svg"><link rel="preload" as="font" type="font/woff2" href="/assets/archivo.woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">${privatePaths.includes(path.replace(/\/$/, "")) ? '<script defer src="/assets/checkout.js"></script>' : ""}<script defer src="/assets/site.js"></script>${o.noindex ? '<meta name="robots" content="noindex,nofollow">' : `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>`}</head><body id="atas">${header}<main id="main">${
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${head}</title><meta name="description" content="${desc}"><link rel="canonical" href="${e(url)}"><meta property="og:title" content="${head}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${e(url)}"><meta property="og:image" content="${e(absolute(o.image || art + "social.webp"))}"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="font" type="font/woff2" href="${staticAsset("/assets/barlow.woff2")}" crossorigin><link rel="icon" href="${staticAsset("/favicon.svg")}"><link rel="preload" as="font" type="font/woff2" href="${staticAsset("/assets/archivo.woff2")}" crossorigin><link rel="stylesheet" href="${staticAsset("/assets/site.css")}">${privatePaths.includes(path.replace(/\/$/, "")) ? `<script defer src="${staticAsset("/assets/checkout.js")}"></script>` : ""}<script defer src="${staticAsset("/assets/site.js")}"></script>${o.noindex ? '<meta name="robots" content="noindex,nofollow">' : `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>`}</head><body id="atas">${header}<main id="main">${
     path === "/" || o.noindex
       ? ""
       : `<nav class="crumb" aria-label="Jejak halaman">${links
@@ -72,6 +86,15 @@ export function layout(title, body, path = "/", o = {}) {
 const groups = (ps) => [...new Set(ps.map((p) => p.collection))];
 const groupPath = (c) => "/collections/" + slug(c) + "/",
   prod = (p) => "/product/" + p.slug + "/";
+const itemList = (items) => ({
+  "@type": "ItemList",
+  itemListElement: items.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: root + prod(p),
+    name: p.name,
+  })),
+});
 const excerpt = (html, max = 155) => {
   const text = html
     .replace(/<[^>]+>/g, " ")
@@ -99,8 +122,8 @@ function detail(p, ps) {
   const desc =
     p.seo_description ||
     `Korek ${p.brand} ${p.name}, ${p.collection} (${p.sku}). ${p.description}`;
-  const body = `<section class="detail"><div class="gallery"><div class="stage" tabindex="0" role="group" aria-label="Galeri foto, gunakan panah kiri atau kanan">${img(p.images[0], p, true)}<button id="zoom" aria-label="Perbesar foto">${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 6v8M6 10h8"/>')}</button>${p.images.length < 2 ? "" : `<button id="prev" aria-label="Foto sebelumnya">${arrow}</button><button id="next" aria-label="Foto berikutnya">${arrow}</button>`}</div><div class="thumbs">${p.images.map((i, n) => `<button class="thumb" aria-pressed="${n === 0}" data-src="${e(i.src)}" data-label="${e(p.name + " — " + i.label)}"><img src="${e(i.thumb || i.src)}" width="64" height="64" alt="${e(p.name + " — " + i.label)}"></button>`).join("")}</div><dialog id="lightbox" aria-label="Detail foto"><button id="closeZoom">Tutup ×</button><div><img alt="Foto diperbesar"></div></dialog></div>
-<div class="info"><a class="eyebrow" href="${g}">${e(p.collection)} ↗</a><h1>${e(p.name)}</h1><small>${e(p.brand)} &nbsp; / &nbsp; ${e(p.sku)}</small><p class="price">${p.price ? rup(p.price) : ""}</p><p>${e(p.description)}</p><div class="trade"><small>${p.available ? "Tersedia" : "Belum tersedia secara online"}</small><label>Jumlah <input id="qty" required type="number" value="1" min="1" max="999"></label><button data-buy="${e(p.sku)}" class="go" ${p.retail ? "" : "disabled"}>Beli Sekarang</button><button data-cart="${e(p.sku)}" ${p.retail ? "" : "disabled"}>Tambah ke Keranjang</button><button data-rfq="${e(p.sku)}">Minta penawaran grosir ↗</button></div><button id="share" class="button go">Bagikan desain ${arrow}</button>
+  const body = `<section class="detail"><div class="gallery"><div class="stage" tabindex="0" role="group" aria-label="Galeri foto, gunakan panah kiri atau kanan">${img(p.images[0], p, true)}<button id="zoom" aria-label="Perbesar foto">${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 6v8M6 10h8"/>')}</button>${p.images.length < 2 ? "" : `<button id="prev" aria-label="Foto sebelumnya">${arrow}</button><button id="next" aria-label="Foto berikutnya">${arrow}</button>`}</div><div class="thumbs">${p.images.map((i, n) => `<button class="thumb" aria-pressed="${n === 0}" data-src="${e(staticAsset(i.src))}" data-label="${e(p.name + " — " + i.label)}"><img src="${e(staticAsset(i.thumb || i.src))}" width="64" height="64" alt="${e(p.name + " — " + i.label)}"></button>`).join("")}</div><dialog id="lightbox" aria-label="Detail foto"><button id="closeZoom">Tutup ×</button><div><img alt="Foto diperbesar"></div></dialog></div>
+<div class="info"><a class="eyebrow" href="${g}">${e(p.collection)} ↗</a><h1>${e(p.name)}</h1><small>${e(p.brand)} &nbsp; / &nbsp; ${e(p.sku)}</small><p class="price">${p.price ? rup(p.price) : ""}</p><p>${e(p.description)}</p><div class="trade"><small>${p.available === true ? "Tersedia" : p.available === false && p.price ? "Stok Habis" : "Belum tersedia secara online"}</small><label>Jumlah <input id="qty" required type="number" value="1" min="1" max="999"></label><button data-buy="${e(p.sku)}" class="go" ${p.retail ? "" : "disabled"}>Beli Sekarang</button><button data-cart="${e(p.sku)}" ${p.retail ? "" : "disabled"}>Tambah ke Keranjang</button><button data-rfq="${e(p.sku)}">Minta penawaran grosir ↗</button></div><button id="share" class="button go">Bagikan desain ${arrow}</button>
 <details open><summary>Detail produk</summary>${
     verified
       ? `<p>Model · ${e(p.official_model)}</p>${Object.entries(
@@ -127,14 +150,19 @@ function detail(p, ps) {
         {
           "@type": "Product",
           name: p.name,
-          ...(p.offerEligible && p.price && p.available
+          ...(p.price
             ? {
                 offers: {
                   "@type": "Offer",
                   price: p.price,
                   priceCurrency: "IDR",
-                  availability: "https://schema.org/InStock",
+                  ...(p.available === true
+                    ? { availability: "https://schema.org/InStock" }
+                    : p.available === false
+                      ? { availability: "https://schema.org/OutOfStock" }
+                      : {}),
                   url: root + prod(p),
+                  seller: { "@id": root + "/#store" },
                 },
               }
             : {}),
@@ -190,6 +218,7 @@ function page(path, all) {
   if (path === "/")
     return layout("Not Just a Lighter. A Statement.", home(ps), "/", {
       desc: "Jelajahi katalog korek ZENGAZ Indonesia, dari grafis berwarna hingga tekstur metalik. Temukan desain pilihan dan informasi kemitraan.",
+      schema: [itemList(ps)],
     });
   if (/^\/product\/[^/]+$/.test(path)) {
     let p = ps.find((x) => x.slug === path.split("/")[2]);
@@ -218,19 +247,7 @@ function page(path, all) {
       catalogue(selection, false, c, groups(ps), collections[c]) + pagination,
       path + "/",
       {
-        schema: [
-          {
-            "@type": "ItemList",
-            itemListElement: selection
-              .filter((p) => !c || p.collection === c)
-              .map((p, i) => ({
-                "@type": "ListItem",
-                position: i + 1,
-                url: root + prod(p),
-                name: p.name,
-              })),
-          },
-        ],
+        schema: [itemList(selection)],
         desc: paged
           ? "Halaman " +
             n +
@@ -251,7 +268,7 @@ function page(path, all) {
     });
   let title, body;
   const textPage = (t, inner) =>
-    `<section class="prose"><h1>${e(t)}<span>.</span></h1>${inner}<p><a href="/collections/">Jelajahi koleksi →</a></p></section>${path === "/about" ? `<div class="about-art"><img width="1350" height="1090" src="${art}edit-5.webp" srcset="${art}small-5.webp 640w, ${art}edit-5.webp 1350w" sizes="(max-width:700px) 91vw, 40vw" alt="Motif ilustrasi dan grafis ZENGAZ"><a href="/lookbook/">Lihat lookbook ${arrow}</a></div>` : ""}`;
+    `<section class="prose"><h1>${e(t)}<span>.</span></h1>${inner}<p><a href="/collections/">Jelajahi koleksi →</a></p></section>${path === "/about" ? `<div class="about-art"><img width="1350" height="1090" src="${staticAsset(art + "edit-5.webp")}" srcset="${staticAsset(art + "small-5.webp")} 640w, ${staticAsset(art + "edit-5.webp")} 1350w" sizes="(max-width:700px) 91vw, 40vw" alt="Motif ilustrasi dan grafis ZENGAZ"><a href="/lookbook/">Lihat lookbook ${arrow}</a></div>` : ""}`;
 
   if (path === "/partnership") {
     title = "Kemitraan";

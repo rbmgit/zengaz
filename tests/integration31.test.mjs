@@ -25,7 +25,7 @@ test("production pages are identical to Worker output for the same projection", 
         !html.includes('style="'),
     );
     assert.equal(html, fs.readFileSync("dist" + p + "index.html", "utf8"));
-    if (p.startsWith("/product/")) assert.ok(!html.includes('"offers":'));
+    if (p.startsWith("/product/")) assert.ok(html.includes('"@type":"Product"'));
   }
   assert.equal(await (await visit("/sitemap.xml")).text(), sitemap(ps));
   assert.match(
@@ -85,12 +85,12 @@ test("canonical robots, CSS revalidation and protected admin responses", async (
     assert.match(res.headers.get("x-robots-tag"), /noindex/);
     assert.equal(res.headers.get("cache-control"), "no-store");
   }
-  assert.match(
+  assert.equal(
     (await check("/assets/site.css")).headers.get("cache-control"),
-    /must-revalidate/,
+    "public, max-age=31536000, immutable",
   );
   assert.match(
     (await check("/assets/barlow.woff2")).headers.get("cache-control"),
-    /max-age=86400/,
+    /max-age=31536000/,
   );
 });

@@ -1073,7 +1073,7 @@ function inventory() {
   content.innerHTML =
     panel(
       "Persediaan per gudang",
-      `<div class="toolbar"><input id="search" aria-label="Cari SKU" placeholder="Nama atau SKU"><select id="wh" aria-label="Gudang">${warehouses.map((w) => `<option value="${E(w.id)}">${E(w.name)}</option>`).join("")}</select>${role !== "READ_ONLY" ? '<button class="primary" id="move">+ Mutasi stok</button>' : ""}<button id="export">Ekspor CSV</button></div><div id="rows"></div>`,
+      `<div class="toolbar"><input id="search" aria-label="Cari SKU" placeholder="Nama atau SKU"><select id="wh" aria-label="Gudang">${warehouses.map((w) => `<option value="${E(w.id)}">${E(w.name)}</option>`).join("")}</select>${role !== "READ_ONLY" ? '<button class="primary" id="move">+ Mutasi stok</button>' : ""}${role === "OWNER" && !demo ? '<button class="primary" id="opening">Inisialisasi stok awal · 37 × 1</button>' : ""}<button id="export">Ekspor CSV</button></div><div id="rows"></div>`,
     ) +
     (role === "OWNER" && !demo
       ? panel(
@@ -1131,6 +1131,21 @@ function inventory() {
       movement();
       $("#movement").elements.warehouse_id.value = $("#wh").value;
     };
+  if ($("#opening"))
+    $("#opening").onclick = run(async () => {
+      if (
+        !confirm(
+          "Inisialisasi 1 unit sellable untuk seluruh 37 SKU di Gudang utama? Saldo atau opening movement yang sudah ada akan membuat batch ditolak.",
+        )
+      )
+        return;
+      const result = await rpc("initialize_opening_inventory", {
+        batch_id: crypto.randomUUID(),
+      });
+      await startLive();
+      notice.textContent =
+        "Stok awal tersimpan: " + result.units + " unit untuk " + result.sku_count + " SKU.";
+    });
   if ($("#warehouse"))
     $("#warehouse").onsubmit = run(async (e) => {
       await rpc("add_warehouse", formData(e.target));

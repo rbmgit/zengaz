@@ -47,7 +47,8 @@ test("all canonical routes, JSON-LD, unique metadata, local assets and internal 
     for (let [, url] of html.matchAll(/(?:src|href|data-src)="(\/[^"]+)"/g))
       links.add(url.split("?")[0]);
     for (let [, set] of html.matchAll(/srcset="([^"]+)"/g))
-      for (let item of set.split(",")) links.add(item.trim().split(" ")[0]);
+      for (let item of set.split(","))
+        links.add(item.trim().split(" ")[0].split("?")[0]);
   }
   for (let path of links)
     assert.ok(
@@ -78,6 +79,76 @@ test("strict routing and inline structured data escaping", () => {
     !render("/product/green-astronaut/", data).includes("<script>bad()"),
   );
   assert.ok(!render("/product/green-astronaut/", data).includes("ZL12"));
+});
+
+test("production JSON-LD covers the store, catalogue, breadcrumbs and every product offer", () => {
+  const data = structuredClone(ps).map((p, i) => ({
+    ...p,
+    checked: true,
+    indexable: true,
+    price_status: "approved",
+    available: i === 0,
+  }));
+  const graph = (html) =>
+    JSON.parse(html.match(/application\/ld\+json">([^<]+)/)[1])["@graph"];
+  const home = graph(render("/", data));
+  assert.ok(home.some((x) => x["@type"] === "Organization"));
+  assert.ok(home.some((x) => x["@type"] === "OnlineStore"));
+  assert.ok(home.some((x) => x["@type"] === "WebSite"));
+  assert.equal(
+    home.find((x) => x["@type"] === "ItemList").itemListElement.length,
+    37,
+  );
+  const catalogue = graph(render("/collections/", data));
+  assert.ok(catalogue.some((x) => x["@type"] === "BreadcrumbList"));
+  assert.equal(
+    catalogue.find((x) => x["@type"] === "ItemList").itemListElement.length,
+    37,
+  );
+  for (const p of data) {
+    const product = graph(render("/product/" + p.slug + "/", data)).find(
+      (x) => x["@type"] === "Product",
+    );
+    assert.equal(product.name, p.name);
+    assert.equal(product.sku, p.sku);
+    assert.equal(product.offers.price, p.price);
+    assert.equal(product.offers.priceCurrency, "IDR");
+    assert.equal(product.image.length, 2);
+    assert.match(product.url, /^https:\/\/zengaz\.id\/product\//);
+    assert.equal(
+      product.offers.availability,
+      p.available
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
+    );
+  }
+});
+
+test("Cloudflare Analytics CSP and versioned asset references stay narrow", async () => {
+  const check = (path) =>
+    onRequest({
+      env,
+      request: new Request(domain + path),
+      next: async () => new Response("sample"),
+    });
+  const csp = (await check("/assets/site.css")).headers.get(
+    "content-security-policy",
+  );
+  assert.match(csp, /script-src[^;]*static\.cloudflareinsights\.com\/beacon\.min\.js/);
+  assert.match(csp, /connect-src[^;]*cloudflareinsights\.com/);
+  assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval/);
+  assert.match(
+    (await check("/assets/site.css")).headers.get("cache-control"),
+    /31536000.*immutable/,
+  );
+  const home = render("/", ps);
+  assert.match(home, /site\.css\?v=4\.2\.0/);
+  assert.match(home, /site\.js\?v=4\.2\.0/);
+  const firstCard = home.match(/<article class="product card"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(firstCard);
+  const firstImage = firstCard.match(/<img[^>]*>/)?.[0];
+  assert.match(firstImage, /fetchpriority="high"/);
+  assert.doesNotMatch(firstImage, /loading="lazy"/);
 });
 test("credentials, methods, origin, invalid media, no bearer and denied routes", async () => {
   assert.ok(!(await (await call("/api/config")).text()).includes("fixture"));

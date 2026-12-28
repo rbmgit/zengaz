@@ -2,9 +2,12 @@ import { icons as I } from "./icons.mjs";
 import { esc as e, rup, slug } from "./format.mjs";
 const brand = "/assets/images/brand/",
   reset = "/assets/images/reset/",
+  assetVersion = "4.2.0",
   ig = "https://www.instagram.com/zengaz.id/";
+const asset = (x) =>
+  x + (x.includes("?") ? "&" : "?") + "v=" + assetVersion;
 const logo = (white) =>
-  `<a class="logo" href="/"><img width="202" height="36" src="${brand}logo${white ? "-white" : ""}.png" alt="ZENGAZ"><span>INDONESIA</span></a>`;
+  `<a class="logo" href="/"><img width="202" height="36" src="${asset(brand + "logo" + (white ? "-white" : "") + ".png")}" alt="ZENGAZ"><span>INDONESIA</span></a>`;
 const close = `<button class="close" type="button" aria-label="Tutup">${I.close}</button>`;
 const nav = `<a href="/collections/">Koleksi</a><a href="/lookbook/">Lookbook</a><a href="/partnership/">Kemitraan</a>`;
 export const header = `<a class="skip" href="#main">Lewati navigasi</a><header id="top">${logo(false)}<nav aria-label="Utama">${nav}</nav>
@@ -28,14 +31,18 @@ const classFor = (i) =>
   Number(
     i.src.match(/products\/(?:zengaz-[a-z0-9-]+-)?([0-9]+)\.webp$/)?.[1] || 0,
   );
-export function img(i, p, main = false, alternate = false) {
+export function img(i, p, main = false, alternate = false, priority = false) {
   const sizes = main
     ? "(max-width:700px) 92vw, 44vw"
     : "(max-width:700px) 45vw, (max-width:1090px) 32vw, 23vw";
-  return `<img ${main ? 'id="mainPhoto" fetchpriority="high"' : 'loading="lazy"'} src="${e(i.src)}" ${alternate ? 'fetchpriority="low"' : ""} ${i.thumb && i.standard ? `srcset="${e(i.thumb)} 400w, ${e(i.standard)} 800w" sizes="${sizes}"` : ""} width="800" height="800" alt="${e(p.brand + " " + p.name + " — " + i.label)}">`;
+  return `<img ${main ? 'id="mainPhoto" fetchpriority="high"' : priority ? 'fetchpriority="high"' : 'loading="lazy"'} src="${e(asset(i.src))}" ${alternate ? 'fetchpriority="low"' : ""} ${i.thumb && i.standard ? `srcset="${e(asset(i.thumb))} 400w, ${e(asset(i.standard))} 800w" sizes="${sizes}"` : ""} width="800" height="800" alt="${e(p.brand + " " + p.name + " — " + i.label)}">`;
 }
 const price = (p) => (p.price ? rup(p.price) : "");
-export function card(p, heading = "h3") {
+const stockState = (p) =>
+  p.available === false && p.price
+    ? '<small class="stockState">Stok Habis</small>'
+    : "";
+export function card(p, heading = "h3", priority = false) {
   const [first, alt] = p.images;
   const terms = [
     p.name,
@@ -48,12 +55,12 @@ export function card(p, heading = "h3") {
   ]
     .join(" ")
     .toLowerCase();
-  return `<article class="product card" data-ready="${p.retail ? "yes" : "no"}" data-available="${p.available ? "yes" : "no"}" data-featured="${p.featured ? 1 : 0}" data-id="${e(p.legacy_id)}" data-sku="${e(p.sku)}" data-price="${e(p.price)}" data-collection="${e(p.collection)}" data-title="${e(p.name)}" data-name="${e(terms)}"><a class="tile" href="${product(p)}"><div class="photo ${classFor(first)}">${img(first, p)}${alt ? `<template>${img(alt, p, false, true)}</template>` : ""}</div>
- <small class="collectionLabel">${e(p.collection)}</small><div class="names"><${heading} class="productName">${e(p.name)}</${heading}><span>${price(p)}</span></div></a>
+  return `<article class="product card" data-ready="${p.retail ? "yes" : "no"}" data-available="${p.available ? "yes" : "no"}" data-featured="${p.featured ? 1 : 0}" data-id="${e(p.legacy_id)}" data-sku="${e(p.sku)}" data-price="${e(p.price)}" data-collection="${e(p.collection)}" data-title="${e(p.name)}" data-name="${e(terms)}"><a class="tile" href="${product(p)}"><div class="photo ${classFor(first)}">${img(first, p, false, false, priority)}${alt ? `<template>${img(alt, p, false, true)}</template>` : ""}</div>
+ <small class="collectionLabel">${e(p.collection)}</small><div class="names"><${heading} class="productName">${e(p.name)}</${heading}><span>${price(p)}</span>${stockState(p)}</div></a>
  ${alt ? `<button class="switch" title="Ganti foto" aria-label="Ganti foto ${e(p.name)}" aria-pressed="false">${I.turn}</button>` : ""}${heading === "h2" ? `<a class="peek" data-quick="${e(p.sku)}" href="${product(p)}" aria-label="Lihat cepat ${e(p.name)}">Lihat cepat</a>` : ""}</article>`;
 }
 export const grid = (ps, id = "", heading = "h3") =>
-  `<div class="grid" ${id}>${ps.map((p) => card(p, heading)).join("")}</div>`;
+  `<div class="grid" ${id}>${ps.map((p, i) => card(p, heading, i === 0)).join("")}</div>`;
 const opts = (arr) =>
   arr.map(([k, v]) => `<option value="${e(k)}">${e(v)}</option>`).join("");
 const order = [
@@ -120,7 +127,7 @@ function poster(ps) {
       if (!p) return "";
       const src = reset + n + "-";
       const desktop = [32, 12, 19, 33].includes(n);
-      return `<a class="object pose-${n}${desktop ? " desktop" : ""}" data-quick="${p.sku}" href="${product(p)}" aria-label="Lihat ${e(p.name)}"><img width="256" height="${poseHeight[n]}" src="${src}256.webp" srcset="${src}128.webp 128w, ${src}256.webp 256w, ${src}512.webp 512w" sizes="(max-width:700px) 22vw, 15vw" ${desktop ? 'loading="lazy"' : n === 18 || n === 14 ? 'fetchpriority="high"' : ""} alt=""></a>`;
+      return `<a class="object pose-${n}${desktop ? " desktop" : ""}" data-quick="${p.sku}" href="${product(p)}" aria-label="Lihat ${e(p.name)}"><img width="256" height="${poseHeight[n]}" src="${asset(src + "256.webp")}" srcset="${asset(src + "128.webp")} 128w, ${asset(src + "256.webp")} 256w, ${asset(src + "512.webp")} 512w" sizes="(max-width:700px) 22vw, 15vw" ${desktop ? 'loading="lazy"' : n === 18 || n === 14 ? 'fetchpriority="high"' : ""} alt=""></a>`;
     })
     .join("");
   return `<section class="poster" aria-labelledby="title"><div class="art">${layout}</div><div class="headline"><h1 id="title">NOT JUST A LIGHTER.<em>A STATEMENT.</em></h1><a class="go" href="#koleksi">Jelajahi koleksi ${I.down}</a></div></section>`;
@@ -138,7 +145,7 @@ export function lookbook(ps, home = false) {
   const story = entries
     .map(([n, id]) => {
       const p = design(ps, id);
-      return `<a class="story s${n}" href="${product(p)}" data-quick="${p.sku}" aria-label="Lihat ${e(p.name)}"><img width="${[1, 4].includes(n) ? 1215 : 1134}" height="${n === 4 ? 1120 : n === 1 ? 1215 : 1134}" src="${brand}edit-${n}.webp" srcset="${brand}compact-${n}.webp 432w, ${brand}small-${n}.webp 640w, ${brand}edit-${n}.webp ${[1, 4].includes(n) ? 1215 : 1134}w" sizes="(max-width:700px) 52vw, 28vw" ${home ? 'loading="lazy"' : ""} alt="${e(p.name)}"><span class="spot">${I.more}</span></a>`;
+      return `<a class="story s${n}" href="${product(p)}" data-quick="${p.sku}" aria-label="Lihat ${e(p.name)}"><img width="${[1, 4].includes(n) ? 1215 : 1134}" height="${n === 4 ? 1120 : n === 1 ? 1215 : 1134}" src="${asset(brand + "edit-" + n + ".webp")}" srcset="${asset(brand + "compact-" + n + ".webp")} 432w, ${asset(brand + "small-" + n + ".webp")} 640w, ${asset(brand + "edit-" + n + ".webp")} ${[1, 4].includes(n) ? 1215 : 1134}w" sizes="(max-width:700px) 52vw, 28vw" ${home ? 'loading="lazy"' : ""} alt="${e(p.name)}"><span class="spot">${I.more}</span></a>`;
     })
     .join("");
   return `<section id="lookbook"><div class="bar"><${h}>LOOKBOOK<span>.</span></${h}><a href="${ig}">${I.ig} @zengaz.id ${I.out}</a></div>

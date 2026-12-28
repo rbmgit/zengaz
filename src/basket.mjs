@@ -1,4 +1,5 @@
 import { esc as e, rup } from "./format.mjs";
+const asset = (x) => x + (x.includes("?") ? "&" : "?") + "v=4.2.0";
 export const privatePaths = [
   "/penawaran",
   "/keranjang",
@@ -25,7 +26,7 @@ export function basket(path, ps, flags) {
     .filter((p) => rfq || p.price)
     .map(
       (p) =>
-        `<div class="line" hidden data-ready="${p.retail ? "yes" : "no"}" data-key="${e(p.sku)}" data-unit="${e(p.price)}"><img width="74" height="74" loading="lazy" src="${e(p.images[0].thumb || p.images[0].src)}" alt=""><div><strong><a href="/product/${e(p.slug)}/">${e(p.name)}</a></strong><small>${e(p.sku)}</small>${rfq ? "" : rup(p.price)}</div><input type="number" inputmode="numeric" min="1" max="999" aria-label="Jumlah ${e(p.sku)}"><button aria-label="Hapus ${e(p.sku)}">×</button></div>`,
+        `<div class="line" hidden data-ready="${p.retail ? "yes" : "no"}" data-key="${e(p.sku)}" data-unit="${e(p.price)}"><img width="74" height="74" loading="lazy" src="${e(asset(p.images[0].thumb || p.images[0].src))}" alt=""><div><strong><a href="/product/${e(p.slug)}/">${e(p.name)}</a></strong><small>${e(p.sku)}</small>${rfq ? "" : rup(p.price)}</div><input type="number" inputmode="numeric" min="1" max="999" aria-label="Jumlah ${e(p.sku)}"><button aria-label="Hapus ${e(p.sku)}">×</button></div>`,
     )
     .join(
       "",

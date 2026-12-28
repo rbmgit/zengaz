@@ -1,0 +1,220 @@
+[
+  {
+    "route": "/",
+    "url": "https://zengaz.id/",
+    "title": "🐴 Not Just a Lighter. A Statement. | ZENGAZ Indonesia",
+    "h1": "NOT JUST A LIGHTER.\nA STATEMENT.",
+    "scrollHeight": 2539,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\root.png"
+  },
+  {
+    "route": "/collections/",
+    "url": "https://zengaz.id/collections/",
+    "title": "🐴 Katalog korek ZENGAZ | ZENGAZ Indonesia",
+    "h1": "SEMUA DESAIN.",
+    "scrollHeight": 5346,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\collections.png"
+  },
+  {
+    "route": "/about/",
+    "url": "https://zengaz.id/about/",
+    "title": "🐴 Tentang ZENGAZ | ZENGAZ Indonesia",
+    "h1": "TENTANG ZENGAZ.",
+    "scrollHeight": 1012,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\about.png"
+  },
+  {
+    "route": "/lookbook/",
+    "url": "https://zengaz.id/lookbook/",
+    "title": "🐴 Lookbook | ZENGAZ Indonesia",
+    "h1": "LOOKBOOK.",
+    "scrollHeight": 1536,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\lookbook.png"
+  },
+  {
+    "route": "/partnership/",
+    "url": "https://zengaz.id/partnership/",
+    "title": "🐴 Kemitraan | ZENGAZ Indonesia",
+    "h1": "KEMITRAAN.",
+    "scrollHeight": 1000,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\partnership.png"
+  },
+  {
+    "route": "/contact/",
+    "url": "https://zengaz.id/contact/",
+    "title": "🐴 Kontak | ZENGAZ Indonesia",
+    "h1": "KONTAK.",
+    "scrollHeight": 1000,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\contact.png"
+  },
+  {
+    "route": "/safety/",
+    "url": "https://zengaz.id/safety/",
+    "title": "🐴 Keselamatan produk | ZENGAZ Indonesia",
+    "h1": "KESELAMATAN PRODUK.",
+    "scrollHeight": 1000,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\safety.png"
+  },
+  {
+    "route": "/faq/",
+    "url": "https://zengaz.id/faq/",
+    "title": "🐴 Pertanyaan umum | ZENGAZ Indonesia",
+    "h1": "PERTANYAAN UMUM.",
+    "scrollHeight": 1000,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\faq.png"
+  },
+  {
+    "route": "/panduan/",
+    "url": "https://zengaz.id/panduan/",
+    "title": "🐴 Panduan desain dan pemesanan | ZENGAZ Indonesia",
+    "h1": "PANDUAN.",
+    "scrollHeight": 2097,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\panduan.png"
+  },
+  {
+    "route": "/panduan/merawat-desain/",
+    "url": "https://zengaz.id/panduan/merawat-desain/",
+    "title": "🐴 Menjaga motif korek saat disimpan | ZENGAZ Indonesia",
+    "h1": "MENJAGA MOTIF KOREK SAAT DISIMPAN",
+    "scrollHeight": 1198,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\panduan_merawat_desain.png"
+  },
+  {
+    "route": "/panduan/membaca-motif/",
+    "url": "https://zengaz.id/panduan/membaca-motif/",
+    "title": "🐴 Bagaimana motif berubah saat tutup dibuka? | ZENGAZ Indonesia",
+    "h1": "BAGAIMANA MOTIF BERUBAH SAAT TUTUP DIBUKA?",
+    "scrollHeight": 1225,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\panduan_membaca_motif.png"
+  },
+  {
+    "route": "/panduan/permintaan-grosir/",
+    "url": "https://zengaz.id/panduan/permintaan-grosir/",
+    "title": "🐴 Cara menyusun permintaan harga untuk toko | ZENGAZ Indonesia",
+    "h1": "CARA MENYUSUN PERMINTAAN HARGA UNTUK TOKO",
+    "scrollHeight": 1225,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\panduan_permintaan_grosir.png"
+  },
+  {
+    "route": "/panduan/sejarah-zengaz/",
+    "url": "https://zengaz.id/panduan/sejarah-zengaz/",
+    "title": "🐴 Sejarah ZENGAZ: membaca rekam jejak yang tersedia | ZENGAZ Indonesia",
+    "h1": "SEJARAH ZENGAZ: MEMBACA REKAM JEJAK YANG TERSEDIA",
+    "scrollHeight": 1263,
+    "broken": [],
+    "errors": [],
+    "evidence": "D:/GITHUB/zengaz/evidence/audit-v44/live-desktop\\panduan_sejarah_zengaz.png"
+  },
+  {
+    "route": "/panduan/zengaz-worldwide/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/panduan/filosofi-desain/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/panduan/inovasi-teknologi/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/panduan/koleksi-desain/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/panduan/identifikasi-model/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/panduan/kolaborasi-internasional/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/panduan/sustainability-zengaz/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/privacy/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/terms/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/collections/graphic/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/collections/shark/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/collections/metal-texture/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/collections/slim/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/collections/clic-by-zengaz/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/product/green-astronaut/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/product/neon-symmetry/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/product/blue-astronaut/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/product/blue-doodles/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/product/tokyo-pop/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/product/floral-pop/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/product/vinyl-silhouette/",
+    "error": "RuntimeError: no close frame received or sent"
+  },
+  {
+    "route": "/product/cosmic-octopus/",
+    "error": "RuntimeError: no close frame received or sent"
+  }
+]
