@@ -42,6 +42,8 @@ test("catalogue spacing does not change editorial row spacing", () => {
     css,
     /\.grid\s*,\s*\.editorial\s*\{[^}]*gap:\s*24px\s+var\(--gap\)/s,
   );
+  assert.match(css, /\.editorial\s*\{[^}]*gap:\s*var\(--gap\)/s);
+  assert.match(css, /\.editorial\s*\{\s*gap:\s*8px\s*;/s);
 });
 
 test("product card names wrap without horizontal overflow", () => {
@@ -55,8 +57,10 @@ test("product card names wrap without horizontal overflow", () => {
 test("all product cards use the new semantic order", () => {
   for (const product of products) {
     const html = card(product, "h2");
+    const photoIndex = html.indexOf('class="photo');
+    const labelIndex = html.indexOf('class="collectionLabel"');
     assert.ok(
-      html.indexOf('class="photo') < html.indexOf('class="collectionLabel"'),
+      photoIndex >= 0 && labelIndex >= 0 && photoIndex < labelIndex,
       `${product.name}: product photography must precede collection label`,
     );
     assert.match(
