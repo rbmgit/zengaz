@@ -75,6 +75,17 @@ test("DOKU channels use the explicit approved allowlist", () => {
   assert.deepEqual(enabled({ ...base, DOKU_METHODS: "QRIS,UNKNOWN" }), {
     QRIS: "QRIS",
   });
+  assert.deepEqual(
+    enabled({
+      ...base,
+      DOKU_METHODS:
+        "VIRTUAL_ACCOUNT_BSS,VIRTUAL_ACCOUNT_SINARMAS",
+    }),
+    {
+      VIRTUAL_ACCOUNT_BSS: "BSS Virtual Account",
+      VIRTUAL_ACCOUNT_SINARMAS: "Sinarmas Virtual Account",
+    },
+  );
 });
 
 test("DOKU Checkout create signs the documented request and validates the signed response", async (t) => {

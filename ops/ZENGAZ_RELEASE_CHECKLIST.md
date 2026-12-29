@@ -51,8 +51,11 @@ Payment activation is a separate approval from catalogue deployment. Before chan
 
 - [ ] Provide the exact GitHub repository URL and confirm permission to push `integration/zengaz-v6-doku`; no force-push and no `main` overwrite.
 - [ ] When ready, run `ops/backup-production.ps1` locally and enter the production database password into the terminal prompt; never send it in chat.
-- [ ] Provide DOKU sandbox credentials through the approved secret channel, plus the merchant ID, approved method IDs, webhook registration, and sandbox account confirmation for HANRE CO SUPPLY.
+- [ ] Provide DOKU sandbox credentials through the approved secret channel, plus the merchant ID, approved method IDs, webhook registration, and sandbox account confirmation for HANRE CO SUPPLY. Resolve the DOKU Sandbox `Business not found` account-link issue before sandbox network testing.
+- [ ] Provide the exact production Virtual Account method IDs shown as active for HANRE CO SUPPLY. QRIS remains excluded while its status is `UPDATING`.
+- [ ] Provide one existing production invoice for the non-mutating DOKU status check; credentials must be entered locally, not into chat.
 - [ ] Provide the isolated staging hostname/Worker, Supabase project, staging `JOB_TOKEN`, and synthetic test data/actor.
-- [ ] Approve a protected scheduler for `/api/trade/sweep` and name the operator who will receive queue/reconciliation alerts.
-- [ ] Approve the exact production Worker target and commit before any deployment; separately approve live payment activation.
+- [ ] Provide owner-approved `SHIPPING_LANES` JSON with lane references and expiry; no shipping lane is inferred.
+- [ ] Approve a protected scheduler for `POST https://zengaz.id/api/trade/sweep` and name the operator who will receive queue/reconciliation alerts.
+- [ ] Approve the exact production Worker target, migration, and commit before any deployment; separately approve the restricted read-only smoke and live payment activation.
 

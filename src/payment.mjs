@@ -13,6 +13,8 @@ export const channels = Object.freeze({
   VIRTUAL_ACCOUNT_BANK_DANAMON: "Danamon Virtual Account",
   VIRTUAL_ACCOUNT_BNC: "BNC Virtual Account",
   VIRTUAL_ACCOUNT_BTN: "BTN Virtual Account",
+  VIRTUAL_ACCOUNT_BSS: "BSS Virtual Account",
+  VIRTUAL_ACCOUNT_SINARMAS: "Sinarmas Virtual Account",
   EMONEY_SHOPEE_PAY: "ShopeePay",
   EMONEY_SHOPEEPAY: "ShopeePay",
   EMONEY_OVO: "OVO",

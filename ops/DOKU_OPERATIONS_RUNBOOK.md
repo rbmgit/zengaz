@@ -5,7 +5,7 @@
 - Worker config keeps `PAYMENT_MODE=off`, `DOKU_METHODS=""`, and `DOKU_MERCHANT_APPROVED=false`.
 - `POST /api/trade/notify` verifies the raw-body signature and queues a candidate in `payment_notifications`.
 - The candidate stores the provider request ID, invoice, amount, transaction ID, body hash, candidate status, `reconcile_after`, `attempts`, and `reconciled` state.
-- `POST /api/trade/sweep` requires `Authorization: Bearer JOB_TOKEN` and processes due candidates through the DOKU status API before the Supabase payment RPC.
+- `POST /api/trade/sweep` requires `Authorization: Bearer <JOB_TOKEN>` and processes due candidates through the DOKU status API before the Supabase payment RPC.
 - Duplicate notification request IDs are idempotent.
 - Automatic expiry now releases only unclaimed orders and expired quotes. A claimed payment hold is fail-closed and requires provider reconciliation or a reviewed admin action.
 
@@ -15,6 +15,18 @@
 - `ops/apply-doku-migration-staging.ps1` applies migration `007_doku_checkout.sql` only to a non-production target, prompts for the database password in the terminal, and verifies the created table, index, column, and service RPC grant.
 - `ops/wrangler.staging.example.jsonc` is a no-secret staging template with indexing disabled and sandbox payment mode.
 - `ops/backup-production.ps1` creates a password-prompted PostgreSQL custom-format backup without storing `PGPASSWORD`.
+- `ops/verify-doku-status.ps1` performs only DOKU `GET /orders/v1/status/{invoice}` with locally supplied credentials; it never creates or captures a payment.
+- `ops/validate-va-shipping-config.ps1` accepts only explicitly approved Virtual Account IDs and shipping lanes; it rejects QRIS and missing approval references.
+- `ops/production-readonly-smoke.ps1` is dry-plan by default. Its optional execution path checks public pages and expects malformed `POST /api/trade/order` to fail closed with HTTP 503; it never submits a real order.
+
+## Production endpoints and gates
+
+- Register the DOKU production notification URL exactly as `https://zengaz.id/api/trade/notify`.
+- The reconciliation scheduler must call `POST https://zengaz.id/api/trade/sweep` with `Authorization: Bearer <JOB_TOKEN>`; do not run it until the owner approves the scheduler and alert recipient.
+- The current source keeps `PAYMENT_MODE=off` and `DOKU_METHODS=""`; no live payment configuration was changed here.
+- Configure only the Virtual Account method IDs copied from the HANRE CO SUPPLY DOKU dashboard. The validator rejects QRIS while its dashboard status is `UPDATING`; no channel approval is inferred from the source allowlist.
+- `SHIPPING_LANES` must contain owner-approved production lanes with a reference, future expiry, service, SKU list, and explicit `approved=true`. Empty or guessed lanes remain blocked.
+- The DOKU Sandbox dashboard currently reports `Business not found`; sandbox API testing remains blocked until DOKU links the sandbox business/account or support confirms the correct sandbox merchant context.
 
 ## Scheduler audit
 
