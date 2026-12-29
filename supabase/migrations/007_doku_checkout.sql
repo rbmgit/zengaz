@@ -3,6 +3,8 @@ begin;
 alter table public.trades
   add column if not exists provider_invoice text
     generated always as ('ZG' || number::text) stored;
+alter table public.trades
+  add column if not exists claim_until timestamptz;
 create unique index if not exists trades_provider_invoice_key
   on public.trades(provider_invoice);
 
@@ -13,8 +15,21 @@ create table if not exists public.payment_notifications(
   trade uuid not null references public.trades,
   provider_status text not null,
   body_hash text not null default '',
+  candidate_status text not null default 'pending',
+  transaction_id text not null default '',
+  reconcile_after timestamptz not null default (now()+interval '60 seconds'),
+  reconciled boolean not null default false,
+  reconciled_at timestamptz,
+  attempts int not null default 0,
   received timestamptz not null default now()
 );
+alter table public.payment_notifications
+  add column if not exists candidate_status text not null default 'pending',
+  add column if not exists transaction_id text not null default '',
+  add column if not exists reconcile_after timestamptz not null default (now()+interval '60 seconds'),
+  add column if not exists reconciled boolean not null default false,
+  add column if not exists reconciled_at timestamptz,
+  add column if not exists attempts int not null default 0;
 alter table public.payment_notifications enable row level security;
 revoke all on public.payment_notifications from public, anon, authenticated;
 
@@ -43,6 +58,9 @@ declare
   event jsonb:='{}';
   notification_id text:=nullif(trim(d->>'request_id'),'');
   provider_status text:=upper(nullif(trim(d->>'provider_status'),''));
+  notification_status text:=nullif(trim(d->>'status'),'');
+  notification_transaction text:=nullif(trim(d->>'transaction'),'');
+  claim_recovered boolean:=false;
 begin
   if length(d::text)>50000 or op is null then raise exception 'Invalid'; end if;
   if admin_mode and not public.has_role(array['OWNER']) then raise exception 'Forbidden'; end if;
@@ -58,12 +76,25 @@ begin
     return coalesce((select jsonb_agg(jsonb_build_object('number',number,'total',total,'status',status,'tracking',tracking)) from public.trades where customer=(d->>'customer')::uuid),'[]');
   end if;
   if op='sweep' then
-    for t in select * from public.trades where deadline<=now() and (status='quoted' or (status='pending_payment' and not claimed)) order by deadline limit 50 for update skip locked loop
+    for t in select * from public.trades where deadline<=now() and (status='quoted' or (status='pending_payment' and (not claimed or claim_until is null or claim_until<=now()))) order by deadline limit 50 for update skip locked loop
       if t.kind='order' then perform public.move_trade(t,'release',a); end if;
       update public.trades set status=case when kind='order' then 'cancelled' else 'expired' end,updated=now() where id=t.id;
       insert into public.trade_events(trade,action,actor) values(t.id,'expired',a);
     end loop;
-    return 'true';
+    return jsonb_build_object(
+      'expired',true,
+      'notifications',coalesce((
+        with due as (
+          select n.request_id,n.invoice,n.transaction_id,n.body_hash,tr.total as amount
+          from public.payment_notifications n
+          join public.trades tr on tr.id=n.trade
+          where not n.reconciled and n.reconcile_after<=now()
+          order by n.reconcile_after
+          limit 50
+          for update of n skip locked
+        ) select jsonb_agg(to_jsonb(due)) from due
+      ),'[]'::jsonb)
+    );
   end if;
   if op in ('order','quote','convert','estimate') then
     if admin_mode then raise exception 'Use gated endpoint'; end if;
@@ -121,9 +152,23 @@ begin
   else
     if op in ('read','cancel','claim') and not admin_mode then
       select * into strict t from public.trades where ticket=ticket_id for update;
+    elsif op='notification' and not admin_mode then
+      if notification_id is null or length(notification_id)>200 or notification_status is null or notification_transaction is null or (d->>'amount')::bigint is null then raise exception 'Invalid notification'; end if;
+      select * into strict t from public.trades where provider_invoice=d->>'invoice' for update;
+      if (d->>'amount')::bigint is distinct from t.total then raise exception 'Mismatch'; end if;
+      insert into public.payment_notifications(provider,request_id,invoice,trade,provider_status,body_hash,candidate_status,transaction_id)
+        values('DOKU',notification_id,d->>'invoice',t.id,provider_status,coalesce(d->>'body_hash',''),notification_status,notification_transaction)
+        on conflict(request_id) do nothing;
+      return jsonb_build_object('queued',true,'request_id',notification_id);
+    elsif op='notification_retry' and not admin_mode then
+      if notification_id is null then raise exception 'Invalid notification'; end if;
+      update public.payment_notifications
+        set attempts=attempts+1,reconcile_after=now()+interval '60 seconds'
+        where request_id=notification_id and not reconciled;
+      return jsonb_build_object('queued',true,'request_id',notification_id);
     elsif op='provider' and not admin_mode then
       if notification_id is null or length(notification_id)>200 then raise exception 'Invalid notification'; end if;
-      if exists(select 1 from public.payment_notifications where request_id=notification_id) then
+      if exists(select 1 from public.payment_notifications where request_id=notification_id and coalesce(d->>'reconcile','')<>'true') then
         return jsonb_build_object(
           'duplicate',true,
           'status',(select status from public.trades where id=(select trade from public.payment_notifications where request_id=notification_id))
@@ -155,13 +200,28 @@ begin
       else raise exception 'Invalid quote transition'; end if;
     elsif t.kind='order' then
       if op='claim' and not admin_mode and state='pending_payment' and t.deadline>now() then
-        if t.claimed and t.payment_url is null then raise exception 'Await reconciliation'; end if;
-        update public.trades set claimed=true where id=t.id;
+        claim_recovered:=t.claimed and t.payment_url is null and coalesce(t.claim_until,'infinity')<=now();
+        if t.claimed and t.payment_url is null and not claim_recovered then raise exception 'Await reconciliation'; end if;
+        update public.trades set claimed=true,claim_until=now()+interval '5 minutes' where id=t.id;
+        t.claimed:=true;
+        t.claim_until:=now()+interval '5 minutes';
       elsif op='attach' and t.claimed and not admin_mode and state='pending_payment' and t.payment_url is null and t.deadline>now() then
         t.payment_url:=d->>'url';
+        t.claimed:=false;
+        t.claim_until:=null;
       elsif op='provider' and not admin_mode then
         if provider_status is null or (d->>'amount')::bigint is distinct from t.total or (t.provider_id is not null and t.provider_id is distinct from (d->>'transaction') and not (state='pending_payment' and d->>'status'='pending' and provider_status='FAILED')) or nullif(d->>'transaction','') is null then raise exception 'Mismatch'; end if;
-        if t.provider_id is not null and t.payment_state=d->>'status' then return jsonb_build_object('duplicate',true,'status',state); end if;
+        if t.provider_id is not null and t.payment_state=d->>'status' then
+          if t.payment_url is null and nullif(d->>'url','') is not null and state='pending_payment' then
+            update public.trades set payment_url=d->>'url',claimed=false,claim_until=null,updated=now() where id=t.id;
+          end if;
+          return jsonb_build_object('duplicate',true,'status',state);
+        end if;
+        if t.payment_url is null and nullif(d->>'url','') is not null and state='pending_payment' then
+          t.payment_url:=d->>'url';
+          t.claimed:=false;
+          t.claim_until:=null;
+        end if;
         if state='refunded' or state='cancelled' and d->>'status'<>'paid' or state<>'pending_payment' and d->>'status' in ('denied','pending','expired','cancelled') then return '{}'::jsonb; end if;
         if provider_status='FAILED' and d->>'status'='pending' then
           t.payment_state:='pending';
@@ -178,7 +238,10 @@ begin
           elsif d->>'status'='paid' and state='cancelled' then event:=event||'{"review":true}'::jsonb;
           end if;
         end if;
-      elsif op='cancel' and state='pending_payment' and not t.claimed then state:='cancelled'; perform public.move_trade(t,'release',a);
+      elsif op='unclaim' and not admin_mode and state='pending_payment' and t.payment_url is null then
+        t.claimed:=false;
+        t.claim_until:=null;
+      elsif op='cancel' and state='pending_payment' and not t.claimed and t.payment_url is null then state:='cancelled'; perform public.move_trade(t,'release',a);
       elsif admin_mode and t.payment_state in ('review','refund_review') and op in ('processing','ready_to_ship','shipped','delivered') then raise exception 'Reconcile payment before fulfillment';
       elsif admin_mode and op='processing' and state='paid' then state:=op;
       elsif admin_mode and op='ready_to_ship' and state='processing' then state:=op;
@@ -190,14 +253,23 @@ begin
         t.payment_state:='refunded'; state:='refunded'; event:=jsonb_build_object('receipt',d->>'proof','restock',d->>'restock');
       else raise exception 'Invalid transition'; end if;
     else raise exception 'Invalid action'; end if;
-    update public.trades set payment_state=t.payment_state,status=state,lines=t.lines,total=t.total,shipping=t.shipping,terms=t.terms,deadline=t.deadline,payment_url=t.payment_url,provider_id=t.provider_id,tracking=t.tracking,updated=now() where id=t.id returning * into t;
+    update public.trades set payment_state=t.payment_state,status=state,lines=t.lines,total=t.total,shipping=t.shipping,terms=t.terms,deadline=t.deadline,payment_url=t.payment_url,provider_id=t.provider_id,tracking=t.tracking,claimed=t.claimed,claim_until=t.claim_until,updated=now() where id=t.id returning * into t;
   end if;
   if op='provider' and not admin_mode then
-    insert into public.payment_notifications(provider,request_id,invoice,trade,provider_status,body_hash)
-      values('DOKU',notification_id,d->>'invoice',t.id,provider_status,coalesce(d->>'body_hash',''));
+    update public.payment_notifications n
+      set reconciled=true,
+          reconciled_at=now(),
+          provider_status=coalesce(nullif(trim(d->>'provider_status'),''),n.provider_status),
+          body_hash=coalesce(d->>'body_hash',n.body_hash)
+      where request_id=notification_id;
+    if not found then
+      insert into public.payment_notifications(provider,request_id,invoice,trade,provider_status,body_hash,candidate_status,transaction_id,reconciled,reconciled_at)
+        values('DOKU',notification_id,d->>'invoice',t.id,provider_status,coalesce(d->>'body_hash',''),d->>'status',d->>'transaction',true,now());
+    end if;
   end if;
   insert into public.trade_events(trade,action,actor,detail) values(t.id,op,a,event);
-  return to_jsonb(t)-'ticket'-'contact'-'customer';
+  return (to_jsonb(t)-'ticket'-'contact'-'customer') ||
+    case when op='claim' then jsonb_build_object('claim_recovered',claim_recovered) else '{}'::jsonb end;
 end
 $function$;
 

@@ -101,6 +101,10 @@ async function digest(raw) {
   );
 }
 
+export async function bodyHash(raw) {
+  return digest(raw);
+}
+
 async function hmac(secret, component) {
   const key = await crypto.subtle.importKey(
     "raw",
@@ -194,10 +198,14 @@ function messageOK(data) {
 export function normalize(data, invoice, expected) {
   const order = orderOf(data),
     transaction = transactionOf(data),
+    payment = paymentOf(data),
     actualInvoice = String(order.invoice_number || ""),
     amount = numberValue(order.amount),
     currency = order.currency || "IDR",
     status = String(transaction.status || order.status || "").toUpperCase(),
+    checkoutUrl = String(
+      payment.url || payment.payment_url || rootOf(data).payment_url || "",
+    ),
     transactionId = String(
       transaction.id ||
         transaction.transaction_id ||
@@ -229,6 +237,7 @@ export function normalize(data, invoice, expected) {
     amount,
     status: mapped,
     provider_status: status,
+    ...(checkoutUrl ? { url: checkoutUrl } : {}),
   };
 }
 
@@ -272,7 +281,11 @@ export function provider(env) {
       body: body === undefined ? undefined : raw,
     });
     const responseRaw = await response.text();
-    if (!response.ok) throw Error("Provider");
+    if (!response.ok) {
+      const error = Error(response.status === 404 ? "Provider not found" : "Provider");
+      error.code = response.status === 404 ? "PROVIDER_NOT_FOUND" : "PROVIDER";
+      throw error;
+    }
     const responseTimestamp = header(response.headers, "Response-Timestamp"),
       responseClient = header(response.headers, "Client-Id"),
       responseId = header(response.headers, "Request-Id"),
@@ -344,6 +357,31 @@ export function provider(env) {
       );
       if (!(minutes >= 1)) throw Error("Expired");
       const contact = t.contact || {};
+      const lineItems = [
+        ...(t.lines || []).map((line) => ({
+          id: line.sku,
+          name: line.name || line.sku,
+          quantity: line.qty,
+          price: line.unit,
+          sku: line.sku,
+        })),
+        ...(t.shipping > 0
+          ? [
+              {
+                id: "SHIPPING",
+                name: t.service || "Shipping",
+                quantity: 1,
+                price: t.shipping,
+                sku: "SHIPPING",
+              },
+            ]
+          : []),
+      ];
+      if (
+        lineItems.reduce((sum, line) => sum + line.price * line.quantity, 0) !==
+        t.total
+      )
+        throw Error("Invalid order");
       const body = {
         order: {
           amount: t.total,
@@ -354,13 +392,7 @@ export function provider(env) {
           language: "ID",
           auto_redirect: true,
           disable_retry_payment: false,
-          line_items: (t.lines || []).map((line) => ({
-            id: line.sku,
-            name: line.name || line.sku,
-            quantity: line.qty,
-            price: line.unit,
-            sku: line.sku,
-          })),
+          line_items: lineItems,
         },
         payment: {
           payment_due_date: minutes,

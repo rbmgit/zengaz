@@ -268,7 +268,7 @@ test("DOKU notification HMAC rejects tampering and production remains gated", as
   );
 });
 
-test("commerce notification verifies raw HMAC, rechecks DOKU status, and sends an idempotent event", async (t) => {
+test("commerce notification verifies raw HMAC, queues a candidate, and sends an idempotent event", async (t) => {
   const requestId = randomUUID();
   const transactionId = randomUUID();
   const timestamp = new Date().toISOString();
@@ -331,7 +331,80 @@ test("commerce notification verifies raw HMAC, rechecks DOKU status, and sends a
   );
   assert.equal(response.status, 200);
   assert.equal(events.length, 1);
+  assert.equal((await response.json()).queued, true);
+  assert.equal(events[0].op, "notification");
   assert.equal(events[0].invoice, invoice);
   assert.equal(events[0].status, "paid");
   assert.equal(events[0].request_id, requestId);
+});
+
+test("commerce sweep rechecks queued DOKU notifications and marks reconciliation", async (t) => {
+  const notificationId = randomUUID();
+  const transactionId = randomUUID();
+  const events = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    const parsed = new URL(url);
+    if (parsed.hostname === "api-sandbox.doku.com") {
+      const response = {
+        message: ["SUCCESS"],
+        response: {
+          order: { invoice_number: invoice, amount: 370100, currency: "IDR" },
+          transaction: { status: "SUCCESS", transaction_id: transactionId },
+        },
+      };
+      const request = {
+        id: options.headers["Request-Id"],
+        target: parsed.pathname,
+      };
+      return signedResponse(response, request, request.target, "GET");
+    }
+    if (parsed.pathname === "/rest/v1/rpc/service_trade") {
+      const event = JSON.parse(options.body).d;
+      events.push(event);
+      return Response.json(
+        event.op === "sweep"
+          ? {
+              notifications: [
+                {
+                  request_id: notificationId,
+                  invoice,
+                  amount: 370100,
+                  body_hash: "fixture-hash",
+                },
+              ],
+            }
+          : {},
+      );
+    }
+    throw Error("unexpected fixture URL");
+  });
+  const env = {
+    ...base,
+    JOB_TOKEN: "job-fixture",
+    TRADE_ACTOR: randomUUID(),
+    SUPABASE_URL: "https://db.invalid",
+    SUPABASE_SERVICE_ROLE_KEY: "service-fixture",
+    TURNSTILE_SITE_KEY: "site",
+    TURNSTILE_SECRET_KEY: "turnstile",
+    PRIVACY_APPROVED: "true",
+    SHIPPING_LANES: "[]",
+  };
+  const response = await commerce(
+    new Request("https://stage.invalid/api/trade/sweep", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        authorization: "Bearer job-fixture",
+      },
+      body: "{}",
+    }),
+    env,
+    "sweep",
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true, reconciled: 1 });
+  assert.equal(events.length, 2);
+  assert.equal(events[1].request_id, notificationId);
+  assert.equal(events[1].reconcile, "true");
+  assert.equal(events[1].status, "paid");
 });

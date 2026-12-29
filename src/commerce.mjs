@@ -1,6 +1,13 @@
 import { region } from "./regions.mjs";
 import { bounded, limited, json, session } from "./gateway.mjs";
-import { provider, live, sandbox as sandboxReady, enabled } from "./payment.mjs";
+import {
+  provider,
+  live,
+  sandbox as sandboxReady,
+  enabled,
+  normalize,
+  bodyHash,
+} from "./payment.mjs";
 const idPattern =
   /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 export function flags(env, url) {
@@ -162,6 +169,36 @@ export async function commerce(req, env, op) {
     if (!r.ok) throw Error("Conflict");
     return r.json();
   };
+  const reconcileClaim = async (t) => {
+    if (!t.claim_recovered) return null;
+    try {
+      const event = await provider(env).status({
+        invoice: t.provider_invoice || "ZG" + t.number,
+        total: t.total,
+      });
+      if (event.url) {
+        await rpc({ op: "attach", id: t.id, url: event.url });
+        return event.url;
+      }
+      await rpc({
+        ...event,
+        request_id: crypto.randomUUID(),
+        reconcile: "true",
+      });
+      throw Error("Await reconciliation");
+    } catch (error) {
+      if (error.code === "PROVIDER_NOT_FOUND") return null;
+      throw error;
+    }
+  };
+  const createPayment = async (t) => {
+    if (t.payment_url) return t.payment_url;
+    const recovered = await reconcileClaim(t);
+    if (recovered) return recovered;
+    const url = await provider(env).create(t);
+    await rpc({ op: "attach", id: t.id, url });
+    return url;
+  };
   try {
     const raw = new TextDecoder().decode(await bounded(req, 20000)),
       b = JSON.parse(raw);
@@ -174,20 +211,35 @@ export async function commerce(req, env, op) {
         req.headers.get("authorization") !== "Bearer " + env.JOB_TOKEN
       )
         return json({}, 403);
-      return json(await rpc({ op }));
+      const swept = await rpc({ op });
+      let reconciled = 0;
+      for (const notification of swept.notifications || []) {
+        try {
+          const event = await provider(env).status({
+            invoice: notification.invoice,
+            total: notification.amount,
+          });
+          await rpc({
+            ...event,
+            request_id: notification.request_id,
+            body_hash: notification.body_hash,
+            reconcile: "true",
+          });
+          reconciled++;
+        } catch {
+          await rpc({
+            op: "notification_retry",
+            request_id: notification.request_id,
+          });
+        }
+      }
+      return json({ ok: true, reconciled });
     }
     if (hook) {
       const pay = provider(env);
       const notification = b.response || b,
         order = notification.order || {},
-        transaction = notification.transaction || {},
-        invoice = String(order.invoice_number || ""),
-        notificationTransaction = String(
-          transaction.id ||
-            transaction.transaction_id ||
-            transaction.original_request_id ||
-            "",
-        );
+        invoice = String(order.invoice_number || "");
       if (
         !/^ZG[0-9]+$/.test(invoice) ||
         !(await pay.verifyNotification({
@@ -197,20 +249,14 @@ export async function commerce(req, env, op) {
         }))
       )
         return json({}, 403);
-      const event = await pay.status({ invoice });
-      if (
-        event.amount !== Number(order.amount) ||
-        (notificationTransaction && event.transaction !== notificationTransaction)
-      )
-        return json({}, 409);
+      const candidate = normalize(b, invoice, Number(order.amount));
       await rpc({
-        ...event,
+        ...candidate,
+        op: "notification",
         request_id: req.headers.get("Request-Id"),
-        ...(event.provider_status === "FAILED"
-          ? { status: "pending" }
-          : {}),
+        body_hash: await bodyHash(raw),
       });
-      return json({ ok: true });
+      return json({ ok: true, queued: true });
     }
     if (["reconcile", "expire", "convert"].includes(op)) {
       const s = session(req, env),
@@ -282,9 +328,7 @@ export async function commerce(req, env, op) {
         return json(result);
       try {
         const t = await rpc({ op: "claim", ticket: b.ticket });
-        if (t.payment_url) return json({ ...result, url: t.payment_url });
-        const url = await provider(env).create(t);
-        await rpc({ op: "attach", id: t.id, url });
+        const url = await createPayment(t);
         return json({ ...result, url });
       } catch {
         return json({ ...result, attention: true }, 202);
@@ -295,9 +339,7 @@ export async function commerce(req, env, op) {
       return json(await rpc({ op, ticket: b.ticket }));
     if (op === "pay") {
       const t = await rpc({ op: "claim", ticket: b.ticket });
-      if (t.payment_url) return json({ url: t.payment_url });
-      const url = await provider(env).create(t);
-      await rpc({ op: "attach", url, id: t.id });
+      const url = await createPayment(t);
       return json({ url });
     }
     return json({}, 404);

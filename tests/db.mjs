@@ -5,7 +5,7 @@ import { randomUUID as uuid } from "node:crypto";
 // Local disposable cluster only. Create a fresh database, never use an existing application.
 const cfg = {
   host: "127.0.0.1",
-  port: 5438,
+  port: Number(process.env.LOCAL_DB_PORT || 5438),
   user: "postgres",
   database: "postgres",
 };
