@@ -15,8 +15,8 @@ export default {
     });
   },
   async scheduled(event, env, ctx) {
-    if (!env.JOB_TOKEN) return;
-    const origin = env.COMMERCE_ORIGIN || "https://zengaz.id";
+    if (!env.JOB_TOKEN || !env.COMMERCE_ORIGIN) return;
+    const origin = env.COMMERCE_ORIGIN;
     ctx.waitUntil(
       (async () => {
         const response = await fetch(origin + "/api/trade/sweep", {

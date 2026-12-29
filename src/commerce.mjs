@@ -138,7 +138,7 @@ export function payload(b, op, env, managed = null) {
         ? quoteShipping(managed, { contact, lines })
         : route(env, contact, lines);
   return {
-    op,
+    op: op === "owner-test" ? "order" : op,
     ticket: b.ticket,
     lines,
     contact,
@@ -410,7 +410,13 @@ export async function commerce(req, env, op) {
       const t = (await res.json()).trades.find((x) => x.id === b.id);
       if (!t) return s.reply({}, 404);
       if (op === "convert") {
-        const lane = route(env, t.contact, t.lines),
+        const lane = managed?.unavailable
+          ? (() => {
+              throw Error("Commerce configuration unavailable");
+            })()
+          : managed
+            ? quoteShipping(managed, { contact: t.contact, lines: t.lines })
+            : route(env, t.contact, t.lines),
           method = Object.keys(ok.methods)[0];
         if (t.shipping !== lane.shipping) return s.reply({}, 409);
         const ticket = crypto.randomUUID();

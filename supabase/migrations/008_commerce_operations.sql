@@ -193,7 +193,7 @@ begin
   elsif op='record_webhook' then
     insert into public.payment_webhook_logs(provider,request_id,invoice,signature_valid,body_hash,status,detail)
     values(coalesce(nullif(d->>'provider',''),'DOKU'),left(d->>'request_id',200),left(coalesce(d->>'invoice',''),120),coalesce((d->>'signature_valid')::boolean,false),left(coalesce(d->>'body_hash',''),200),coalesce(d->>'status','error'),'{}'::jsonb)
-    on conflict(provider,request_id) do update set invoice=excluded.invoice,signature_valid=excluded.signature_valid,body_hash=excluded.body_hash,status=excluded.status,detail=excluded.detail,processed_at=case when excluded.status in ('accepted','processed') then now() else payment_webhook_logs.processed_at end;
+    on conflict(provider,request_id) do update set invoice=excluded.invoice,signature_valid=excluded.signature_valid,body_hash=excluded.body_hash,status=excluded.status,detail=excluded.detail,processed_at=case when excluded.status='processed' then now() else payment_webhook_logs.processed_at end;
     return jsonb_build_object('ok',true);
   elsif op='start_reconciliation' then
     run_id:=coalesce(nullif(d->>'id','')::uuid,gen_random_uuid());

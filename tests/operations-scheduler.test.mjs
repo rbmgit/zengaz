@@ -30,7 +30,7 @@ test("scheduled worker does nothing without a job token", async (t) => {
   const waits = [];
   await worker.scheduled(
     { cron: "*/5 * * * *" },
-    { COMMERCE_ORIGIN: "https://zengaz.id" },
+    {},
     { waitUntil: (promise) => waits.push(promise) },
   );
   assert.equal(calls, 0);
