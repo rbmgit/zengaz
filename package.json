@@ -13,17 +13,19 @@
     "test:db": "bash tests/local-db.sh",
     "test:metrics": "bash tests/lighthouse.sh",
     "hero": "node scripts/hero.mjs",
-    "test:visual": "node tests/visual.mjs"
+    "test:visual": "node tests/visual.mjs",
+    "review": "npm run build && node scripts/global-preview.mjs && node scripts/serve.mjs --review",
+    "review:html": "npm run build && node scripts/global-preview.mjs && node scripts/preview.mjs --global"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
     "axe-core": "4.14.1",
-    "pg": "8.23.1",
+    "esbuild": "0.28.2",
     "lighthouse": "13.9.1",
-    "wrangler": "4.177.0",
+    "pg": "8.23.1",
     "sharp": "0.35.5",
-    "esbuild": "0.28.2"
+    "wrangler": "4.177.0"
   }
 }

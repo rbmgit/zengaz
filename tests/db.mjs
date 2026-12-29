@@ -34,6 +34,7 @@ for (const f of [
   "migrations/003_v4.sql",
   "migrations/004_retail.sql","migrations/005_seo.sql",
   "migrations/006_inventory_opening.sql",
+  "migrations/007_global.sql","migrations/007_global.sql",
 ]) {
   try {
     await sql(fs.readFileSync("supabase/" + f, "utf8"));
@@ -68,6 +69,7 @@ const connect = async (role) => {
 const owner = await connect("OWNER"),
   op = await connect("WAREHOUSE_OPERATOR"),
   cat = await connect("CATALOGUE_ADMIN");
+await (await import("./global-db.mjs")).testGlobal(owner,op,cat,sql)
 const action = (query, kind, quantity, params = {}) =>
   query("select record_movement($1) id", {
     kind,

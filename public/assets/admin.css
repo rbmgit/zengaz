@@ -723,3 +723,5 @@ pre,
     padding: 5px;
   }
 }
+
+#gthumbs{display:flex;flex-wrap:wrap;gap:8px}#gthumbs figure{margin:5px;text-align:center}#gthumbs img{height:95px;object-fit:contain}#geditor textarea{width:100%;min-height:85px}

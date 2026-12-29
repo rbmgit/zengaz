@@ -1,7 +1,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-const base = path.resolve("dist");
+const base = path.resolve(process.argv.includes("--review")?"review":"dist");
 let mime = {
   ".woff2": "font/woff2",
   ".html": "text/html; charset=utf-8",

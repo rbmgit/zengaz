@@ -1,8 +1,9 @@
 import { gzipSync } from "node:zlib";
 import fs from "node:fs";
-const read = (f) => fs.readFileSync("dist/" + f, "utf8");
+const dir=process.argv.includes("--global")?"review":"dist";
+const read = (f) => fs.readFileSync(dir+"/" + f, "utf8");
 const assets = {};
-for (let file of fs.readdirSync("dist/assets", { recursive: true })) {
+for (let file of fs.readdirSync(dir+"/assets", { recursive: true })) {
   let f = file.split("\\").join("/");
   if (!/\.(webp|png|woff2)$/.test(f) || /-800.webp$/.test(f)) continue;
   let mime = f.endsWith("woff2")
@@ -14,7 +15,7 @@ for (let file of fs.readdirSync("dist/assets", { recursive: true })) {
     "data:" +
     mime +
     ";base64," +
-    fs.readFileSync("dist/assets/" + f).toString("base64");
+    fs.readFileSync(dir+"/assets/" + f).toString("base64");
 }
 fs.mkdirSync("previews", { recursive: true });
 for (let mode of ["public", "admin"]) {
@@ -22,7 +23,7 @@ for (let mode of ["public", "admin"]) {
     name = admin ? "admin" : "site",
     home = admin ? "/admin/" : "/",
     pages = {};
-  for (let file of fs.readdirSync("dist", { recursive: true })) {
+  for (let file of fs.readdirSync(dir, { recursive: true })) {
     let f = file.split("\\").join("/");
     if (!f.endsWith("index.html") || f.startsWith("admin/") !== admin) continue;
     pages["/" + f.slice(0, -10)] = read(f)
@@ -38,12 +39,14 @@ for (let mode of ["public", "admin"]) {
           !k.includes("-zoom") &&
           (!k.includes("/reset/") || k.endsWith("-512.webp")) &&
           (!admin ||
-            k.includes("-400") ||
+            k.includes("/g27/") || k.includes("-400") ||
             k.includes("logo") ||
             k.includes("woff2")),
       ),
     ),
-    css: read("assets/" + name + ".css"),
+    css: (read("assets/" + name + ".css")+(admin?"":read("assets/global27.css"))).replaceAll("?v=4.2.1",""),
+    globalScript:admin?"":read("assets/global27.js"),
+    catalog:admin&&dir==="review"?JSON.parse(read("local-global.json")):[],
     script:
       (admin ? "" : read("assets/checkout.js") + ";") +
       read("assets/" + name + ".js"),
@@ -51,7 +54,7 @@ for (let mode of ["public", "admin"]) {
       ? {}
       : Object.fromEntries(
           fs
-            .readdirSync("dist/assets/regions")
+            .readdirSync(dir+"/assets/regions")
             .filter((n) => n.endsWith(".json"))
             .map((n) => [
               n.split(".")[0],
@@ -60,10 +63,10 @@ for (let mode of ["public", "admin"]) {
         ),
     seed: admin ? JSON.parse(fs.readFileSync("data/products.json")) : [],
   };
-  function app({ pages, home, assets, css, script, seed, regionFiles }) {
+  function app({ pages, home, assets, css, script, seed, regionFiles, globalScript, catalog }) {
     let frame = document.querySelector("iframe");
     window.previewAssets = assets;
-    window.previewSeed = seed;
+    window.previewSeed = seed; window.catalog=catalog;
     window.regionFiles = regionFiles;
     function show() {
       let [path, q = ""] = location.hash.slice(1).split("?");
@@ -85,6 +88,7 @@ for (let mode of ["public", "admin"]) {
       ])
         for (let el of tree.querySelectorAll("img,[data-src]")) {
           el.removeAttribute("srcset");
+          for (let a of ["src","data-src"])if(el.hasAttribute(a))el.setAttribute(a,el.getAttribute(a).split("?")[0]);
           for (let attr of ["src", "data-src"])
             if (el.getAttribute(attr)?.includes("/reset/"))
               el.setAttribute(
@@ -99,9 +103,9 @@ for (let mode of ["public", "admin"]) {
       window.query = q;
       code.type = "module";
       code.textContent =
-        `window.previewPath=parent.route;window.previewQuery=parent.query;window.previewAssets=parent.previewAssets;window.previewSeed=parent.previewSeed;
+        `window.previewPath=parent.route;window.previewQuery=parent.query;window.previewAssets=parent.previewAssets;window.previewSeed=parent.previewSeed;window.catalog=parent.catalog;
 document.addEventListener('click',ev=>{let h=ev.target.closest('a')?.getAttribute('href');if(ev.defaultPrevented||ev.target.closest('[data-quick]')||ev.target.closest('.seek')&&document.querySelector('#products'))return;if(h?.startsWith('#')){ev.preventDefault();document.getElementById(h.slice(1))?.scrollIntoView();return}if(!h?.startsWith('/'))return;ev.preventDefault();if(h==='/'&&parent.route.startsWith('/admin/'))parent.location.href='public-preview.html';else if(h===parent.location.hash.slice(1))window.scrollTo(0,0);else parent.location.hash=h});` +
-        script;
+        script+(path.startsWith('/global-catalogue/')?';(()=>{'+globalScript+'})();':'');
       doc.body.append(code);
       frame.srcdoc = "<!doctype html>" + doc.documentElement.outerHTML;
     }

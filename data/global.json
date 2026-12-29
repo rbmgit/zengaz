@@ -1,0 +1,2354 @@
+[
+  {
+    "id": "ZL-29",
+    "code": "ZL-29",
+    "name": "Revolv Jet",
+    "image": 238,
+    "description": "Kepala putar memungkinkan arah nyala disesuaikan tanpa mengubah posisi genggaman.",
+    "category": "Jet",
+    "pages": [
+      7
+    ],
+    "entries": [
+      {
+        "page": 7,
+        "title": "Rubberized",
+        "pack": "Pyramid",
+        "size": "110 x 34 x 24 mm",
+        "article": "97291EU",
+        "images": [
+          242,
+          250,
+          246,
+          254
+        ],
+        "caption": "",
+        "warning": "Revolv / Revole",
+        "quantity": 48,
+        "carton": 96,
+        "inner": "48 pcs",
+        "variants": [
+          246,
+          254
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ecojet-2-flip-jet",
+    "code": "",
+    "name": "Ecojet 2 (Flip Jet)",
+    "image": 321,
+    "description": "Bodi pipih dengan tutup lipat. Enam motif ditampilkan bersama kemasan Pyramid Display.",
+    "category": "Jet",
+    "pages": [
+      8
+    ],
+    "entries": [
+      {
+        "page": 8,
+        "title": "Assorted Designs",
+        "pack": "Pyramid",
+        "size": "74 x 32 x 15 mm",
+        "article": "97510EU",
+        "images": [
+          293,
+          297,
+          301,
+          305,
+          309,
+          313,
+          317
+        ],
+        "caption": "",
+        "warning": "Footer ZL-29 Revolve Jet berbeda dari judul Ecojet 2",
+        "quantity": 24,
+        "carton": 96,
+        "inner": "24 pcs",
+        "variants": [
+          297,
+          301,
+          305,
+          309,
+          313,
+          317
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZL-12M",
+    "code": "ZL-12M",
+    "name": "Royal Jet Metal",
+    "image": 461,
+    "description": "Permukaan metal memantulkan cahaya pada tepi bodi. Dua booklet memperlihatkan gradasi warna dan tekstur yang berbeda.",
+    "category": "Jet",
+    "pages": [
+      11,
+      12,
+      13
+    ],
+    "entries": [
+      {
+        "page": 11,
+        "title": "Metal",
+        "pack": "Booklet",
+        "size": "68 x 40 x 16 mm",
+        "article": "97120EU",
+        "images": [
+          453,
+          457
+        ],
+        "caption": "",
+        "warning": "Cube dalam uraian vs Booklet",
+        "quantity": 12,
+        "carton": 96,
+        "inner": "8 pcs",
+        "variants": []
+      },
+      {
+        "page": 12,
+        "title": "Metal Colors",
+        "pack": "Booklet",
+        "size": "",
+        "article": "97122EU",
+        "images": [
+          498,
+          502,
+          486,
+          526,
+          506,
+          534,
+          530,
+          482,
+          514,
+          518,
+          522,
+          510,
+          490
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 96,
+        "inner": "8 pcs",
+        "variants": [
+          502,
+          486,
+          526,
+          506,
+          534,
+          530,
+          482,
+          514,
+          518,
+          522,
+          510,
+          490
+        ]
+      },
+      {
+        "page": 13,
+        "title": "Metal Assorted",
+        "pack": "Booklet",
+        "size": "",
+        "article": "97120EU",
+        "images": [
+          557,
+          577,
+          581,
+          605,
+          585,
+          565,
+          609,
+          561,
+          593,
+          597,
+          601,
+          589,
+          569
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 96,
+        "inner": "8 pcs",
+        "variants": [
+          577,
+          581,
+          605,
+          585,
+          565,
+          609,
+          561,
+          593,
+          597,
+          601,
+          589,
+          569
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZL-12",
+    "code": "ZL-12",
+    "name": "Royal Jet",
+    "image": 664,
+    "description": "Dua bidang lebar menjadi kanvas ilustrasi. Bandingkan seri Cube, Mini Cube, dan Bullet dengan edisi warna matte.",
+    "category": "Jet",
+    "pages": [
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      69,
+      70,
+      71,
+      72,
+      73
+    ],
+    "entries": [
+      {
+        "page": 14,
+        "title": "Cube • Mixed Designs",
+        "pack": "Cube",
+        "size": "68 x 40 x 16 mm",
+        "article": "97433EU",
+        "images": [
+          660,
+          644,
+          648,
+          652,
+          656
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": [
+          644,
+          648,
+          652,
+          656
+        ]
+      },
+      {
+        "page": 16,
+        "title": "Series 32",
+        "pack": "Cube",
+        "size": "",
+        "article": "97433EU",
+        "images": [
+          718,
+          722,
+          726
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": []
+      },
+      {
+        "page": 17,
+        "title": "Series 31",
+        "pack": "Cube",
+        "size": "",
+        "article": "97433EU",
+        "images": [
+          751,
+          755,
+          759
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": []
+      },
+      {
+        "page": 18,
+        "title": "Series 30",
+        "pack": "Cube",
+        "size": "",
+        "article": "97433EU",
+        "images": [
+          782,
+          786
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": []
+      },
+      {
+        "page": 19,
+        "title": "Series 29",
+        "pack": "Cube",
+        "size": "",
+        "article": "97433EU",
+        "images": [
+          809
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": []
+      },
+      {
+        "page": 20,
+        "title": "Series 28",
+        "pack": "Cube",
+        "size": "",
+        "article": "97433EU",
+        "images": [
+          832
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": []
+      },
+      {
+        "page": 21,
+        "title": "Series 27",
+        "pack": "Cube",
+        "size": "",
+        "article": "97433EU",
+        "images": [
+          855
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": []
+      },
+      {
+        "page": 22,
+        "title": "Series 23",
+        "pack": "Cube",
+        "size": "",
+        "article": "97433EU",
+        "images": [
+          878
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": []
+      },
+      {
+        "page": 23,
+        "title": "Series 22",
+        "pack": "Cube",
+        "size": "",
+        "article": "97433EU",
+        "images": [
+          901
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": []
+      },
+      {
+        "page": 24,
+        "title": "Series 21",
+        "pack": "Cube",
+        "size": "",
+        "article": "97433EU",
+        "images": [
+          924
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": []
+      },
+      {
+        "page": 25,
+        "title": "Deal 3 • A + B + C + D",
+        "pack": "Cube",
+        "size": "",
+        "article": "97433EU DL",
+        "images": [
+          947,
+          951,
+          955,
+          959
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": []
+      },
+      {
+        "page": 26,
+        "title": "Mini Cube • Mixed Designs",
+        "pack": "Mini Cube",
+        "size": "68 x 40 x 16 mm",
+        "article": "97440EU",
+        "images": [
+          1006,
+          990,
+          994,
+          998,
+          1002
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": [
+          990,
+          994,
+          998,
+          1002
+        ]
+      },
+      {
+        "page": 27,
+        "title": "Series 14",
+        "pack": "Mini Cube",
+        "size": "",
+        "article": "97440EU",
+        "images": [
+          1033,
+          1037,
+          1041
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": []
+      },
+      {
+        "page": 28,
+        "title": "Series 13",
+        "pack": "Mini Cube",
+        "size": "",
+        "article": "97440EU",
+        "images": [
+          1064,
+          1068,
+          1072
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": []
+      },
+      {
+        "page": 29,
+        "title": "Series 12",
+        "pack": "Mini Cube",
+        "size": "",
+        "article": "97440EU",
+        "images": [
+          1095,
+          1099,
+          1103
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": []
+      },
+      {
+        "page": 30,
+        "title": "Series 11",
+        "pack": "Mini Cube",
+        "size": "",
+        "article": "97440EU",
+        "images": [
+          1122
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": []
+      },
+      {
+        "page": 31,
+        "title": "Series 9",
+        "pack": "Mini Cube",
+        "size": "",
+        "article": "97440EU",
+        "images": [
+          1141
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": []
+      },
+      {
+        "page": 32,
+        "title": "Series 8",
+        "pack": "Mini Cube",
+        "size": "",
+        "article": "97440EU",
+        "images": [
+          1160
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": []
+      },
+      {
+        "page": 33,
+        "title": "Series 6",
+        "pack": "Mini Cube",
+        "size": "",
+        "article": "97440EU",
+        "images": [
+          1179
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": []
+      },
+      {
+        "page": 34,
+        "title": "Series 5",
+        "pack": "Mini Cube",
+        "size": "",
+        "article": "97440EU",
+        "images": [
+          1198
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": []
+      },
+      {
+        "page": 35,
+        "title": "Series 4",
+        "pack": "Mini Cube",
+        "size": "",
+        "article": "97440EU",
+        "images": [
+          1217
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": []
+      },
+      {
+        "page": 36,
+        "title": "Series 3",
+        "pack": "Mini Cube",
+        "size": "",
+        "article": "97440EU",
+        "images": [
+          1236
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": []
+      },
+      {
+        "page": 37,
+        "title": "Series 4",
+        "pack": "Bullet",
+        "size": "",
+        "article": "97436EU",
+        "images": [
+          1257,
+          1261,
+          1265,
+          1269,
+          1273
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 144,
+        "inner": "16 pcs",
+        "variants": [
+          1261,
+          1265,
+          1269,
+          1273
+        ]
+      },
+      {
+        "page": 38,
+        "title": "Series 5",
+        "pack": "Bullet",
+        "size": "",
+        "article": "97436EU",
+        "images": [
+          1294,
+          1298,
+          1302,
+          1306,
+          1310
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 144,
+        "inner": "16 pcs",
+        "variants": [
+          1298,
+          1302,
+          1306,
+          1310
+        ]
+      },
+      {
+        "page": 39,
+        "title": "Series 6",
+        "pack": "Bullet",
+        "size": "",
+        "article": "97436EU",
+        "images": [
+          1331,
+          1335,
+          1339,
+          1343,
+          1347
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 144,
+        "inner": "16 pcs",
+        "variants": [
+          1335,
+          1339,
+          1343,
+          1347
+        ]
+      },
+      {
+        "page": 69,
+        "title": "Comic Design",
+        "pack": "Tray",
+        "size": "68 x 40 x 16 mm",
+        "article": "97430EU",
+        "images": [
+          9069,
+          10690,
+          10691,
+          10692,
+          10693
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          10690,
+          10691,
+          10692,
+          10693
+        ]
+      },
+      {
+        "page": 70,
+        "title": "Matt Black",
+        "pack": "Tray",
+        "size": "68 x 40 x 16 mm",
+        "article": "97431EU",
+        "images": [
+          3513,
+          9070
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": []
+      },
+      {
+        "page": 71,
+        "title": "Matt White",
+        "pack": "Tray",
+        "size": "68 x 40 x 16 mm",
+        "article": "97432EU",
+        "images": [
+          3593,
+          9071
+        ],
+        "caption": "",
+        "warning": "97431EU vs 97432EU",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": []
+      },
+      {
+        "page": 72,
+        "title": "Matt Red",
+        "pack": "Tray",
+        "size": "68 x 40 x 16 mm",
+        "article": "97442EU",
+        "images": [
+          3626,
+          3628
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": []
+      },
+      {
+        "page": 73,
+        "title": "Matt Blue",
+        "pack": "Tray",
+        "size": "68 x 40 x 16 mm",
+        "article": "97443EU",
+        "images": [
+          3661,
+          3663
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": []
+      }
+    ]
+  },
+  {
+    "id": "ZL-33",
+    "code": "ZL-33",
+    "name": "Baggy Jet",
+    "image": 1378,
+    "description": "Sudut yang membulat membingkai motif grafis. Koleksi ini mencakup dua seri Mini Cube dan satu pilihan motif campuran.",
+    "category": "Jet",
+    "pages": [
+      40,
+      41,
+      42,
+      43
+    ],
+    "entries": [
+      {
+        "page": 40,
+        "title": "Baggy Jet",
+        "pack": "Mini Cube",
+        "size": "66 x 40 x 17 mm",
+        "article": "97030EU",
+        "images": [
+          1384,
+          5633,
+          5630,
+          5650,
+          5639
+        ],
+        "caption": "",
+        "warning": "Cube vs Mini Cube",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": [
+          5633,
+          5630,
+          5650,
+          5639
+        ]
+      },
+      {
+        "page": 41,
+        "title": "Cannabis S1",
+        "pack": "Mini Cube",
+        "size": "",
+        "article": "97030EU-S1",
+        "images": [
+          1403
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": []
+      },
+      {
+        "page": 42,
+        "title": "Cannabis S2",
+        "pack": "Mini Cube",
+        "size": "",
+        "article": "97030EU-S2",
+        "images": [
+          1422
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 16,
+        "carton": 128,
+        "inner": "16 pcs",
+        "variants": []
+      },
+      {
+        "page": 43,
+        "title": "Mixed Design Deal 7",
+        "pack": "Tray",
+        "size": "",
+        "article": "97918EU-7",
+        "images": [
+          1445,
+          1449,
+          1457,
+          1453,
+          1461,
+          5650,
+          1465,
+          5639,
+          1473,
+          1469,
+          1477,
+          5633,
+          5630,
+          1485,
+          1489,
+          1481,
+          1493,
+          1497,
+          1501,
+          1505,
+          1509,
+          1513,
+          1517,
+          1521
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          1445,
+          1449,
+          1457,
+          1453,
+          1461,
+          5650,
+          1465,
+          5639,
+          1473,
+          1469,
+          1477,
+          5633,
+          5630,
+          1485,
+          1489,
+          1481,
+          1493,
+          1497,
+          1501,
+          1505,
+          1509,
+          1513,
+          1517,
+          1521
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZL-19",
+    "code": "ZL-19",
+    "name": "Seven Jet",
+    "image": 1560,
+    "description": "Tutup lipat dan sakelar pengunci nyala melengkapi bentuk kepala yang menonjol di atas gagang bermotif.",
+    "category": "Jet",
+    "pages": [
+      44,
+      45
+    ],
+    "entries": [
+      {
+        "page": 44,
+        "title": "Seven Jet",
+        "pack": "Cube",
+        "size": "85 x 58 x 18 mm",
+        "article": "91900EU",
+        "images": [
+          1556,
+          1540,
+          1544,
+          1552,
+          1548
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": null,
+        "carton": null,
+        "inner": "",
+        "variants": [
+          1540,
+          1544,
+          1552,
+          1548
+        ]
+      },
+      {
+        "page": 45,
+        "title": "Series 4",
+        "pack": "Cube",
+        "size": "",
+        "article": "91900EU-S4",
+        "images": [
+          1583,
+          1587
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": []
+      }
+    ]
+  },
+  {
+    "id": "ZL-7",
+    "code": "ZL-7",
+    "name": "Slim Jet",
+    "image": 1608,
+    "description": "Profil ramping tersedia dalam versi bermotif dan warna solid. Katalog menyebut teknologi Safe Fixed Flame pada model ini.",
+    "category": "Jet",
+    "pages": [
+      46,
+      47,
+      54
+    ],
+    "entries": [
+      {
+        "page": 46,
+        "title": "Slim Jet",
+        "pack": "Cube / Tray",
+        "size": "83 x 27 x 18 mm",
+        "article": "",
+        "images": [
+          1615
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": null,
+        "carton": null,
+        "inner": "",
+        "variants": []
+      },
+      {
+        "page": 47,
+        "title": "Series 3",
+        "pack": "Cube",
+        "size": "",
+        "article": "97373EU",
+        "images": [
+          1638
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 48,
+        "carton": 192,
+        "inner": "48 pcs",
+        "variants": []
+      },
+      {
+        "page": 54,
+        "title": "Metallic / Rubberized",
+        "pack": "Tray",
+        "size": "83 x 27 x 18 mm",
+        "article": "97372EU",
+        "images": [
+          9054,
+          2233,
+          2231,
+          2229
+        ],
+        "caption": "",
+        "warning": "ZL-07 / ZL-7",
+        "quantity": 18,
+        "carton": 144,
+        "inner": "18 pcs",
+        "variants": [
+          2233,
+          2231,
+          2229
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZL-1",
+    "code": "ZL-1",
+    "name": "Flame Jet",
+    "image": 1721,
+    "description": "Bentuk silinder dengan tutup engsel hadir dalam tiga kelompok warna dan lapisan permukaan.",
+    "category": "Jet",
+    "pages": [
+      48,
+      49,
+      50
+    ],
+    "entries": [
+      {
+        "page": 48,
+        "title": "Rubberized",
+        "pack": "Tray",
+        "size": "72 x 25mm",
+        "article": "97300EU",
+        "images": [
+          9048,
+          1719,
+          1715
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          1719,
+          1715
+        ]
+      },
+      {
+        "page": 49,
+        "title": "Metallic",
+        "pack": "Tray",
+        "size": "72 x 25mm",
+        "article": "97301EU",
+        "images": [
+          9049,
+          1813,
+          1821,
+          1817,
+          1809
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          1813,
+          1821,
+          1817,
+          1809
+        ]
+      },
+      {
+        "page": 50,
+        "title": "Fancy Colors",
+        "pack": "Tray",
+        "size": "72 x 25mm",
+        "article": "97302EU",
+        "images": [
+          9050,
+          1930,
+          1932,
+          1928
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          1930,
+          1932,
+          1928
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZL-4",
+    "code": "ZL-4",
+    "name": "Case Jet",
+    "image": 2004,
+    "description": "Selubung luar dan tutup lebar membentuk profil ringkas dengan tekstur pada sisi genggaman.",
+    "category": "Jet",
+    "pages": [
+      51
+    ],
+    "entries": [
+      {
+        "page": 51,
+        "title": "Rubberized",
+        "pack": "Tray",
+        "size": "62 x 39 x 16mm",
+        "article": "97340EU",
+        "images": [
+          9051,
+          2015,
+          2013
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          2015,
+          2013
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZL-5",
+    "code": "ZL-5",
+    "name": "Slider Jet",
+    "image": 5975,
+    "description": "Mekanisme geser dipadukan dengan bentuk persegi panjang dan pilihan lapisan rubberized atau metalik.",
+    "category": "Jet",
+    "pages": [
+      52,
+      53
+    ],
+    "entries": [
+      {
+        "page": 52,
+        "title": "Rubberized",
+        "pack": "Tray",
+        "size": "72 x 34 x 22mm",
+        "article": "97350EU",
+        "images": [
+          2054,
+          2062,
+          2056,
+          2060
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          2062,
+          2056,
+          2060
+        ]
+      },
+      {
+        "page": 53,
+        "title": "Metallic",
+        "pack": "Tray",
+        "size": "72 x 34 x 22mm",
+        "article": "97351EU",
+        "images": [
+          2113,
+          2101,
+          2097,
+          2105,
+          2109
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          2101,
+          2097,
+          2105,
+          2109
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZL-9",
+    "code": "ZL-9",
+    "name": "Twin Jet",
+    "image": 2361,
+    "description": "Dua titik nyala berdampingan di bawah satu penutup. Pilihan warna kontras dengan bagian kepala hitam.",
+    "category": "Jet",
+    "pages": [
+      55
+    ],
+    "entries": [
+      {
+        "page": 55,
+        "title": "Rubberized",
+        "pack": "Tray",
+        "size": "71 x 37 x 20mm",
+        "article": "97380EU",
+        "images": [
+          9055,
+          2346,
+          2348,
+          2350
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          2346,
+          2348,
+          2350
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZL-10",
+    "code": "ZL-10",
+    "name": "Maxi Jet",
+    "image": 2610,
+    "description": "Rangkaian desain ilustratif dari karakter komik hingga pola kulit hewan. Setiap koleksi memiliki susunan motif tersendiri.",
+    "category": "Jet",
+    "pages": [
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64
+    ],
+    "entries": [
+      {
+        "page": 56,
+        "title": "Rubberized",
+        "pack": "Tray",
+        "size": "67 x 40 x 20mm",
+        "article": "97310EU",
+        "images": [
+          9056,
+          9100,
+          9101,
+          9102,
+          9103,
+          9104,
+          9105
+        ],
+        "caption": "",
+        "warning": "97310EU juga di ZL-34",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          9100,
+          9101,
+          9102,
+          9103,
+          9104,
+          9105
+        ]
+      },
+      {
+        "page": 57,
+        "title": "Hungry & Guttler",
+        "pack": "Tray",
+        "size": "",
+        "article": "97316EU",
+        "images": [
+          2663,
+          10570,
+          10571,
+          10572,
+          9057
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          10570,
+          10571,
+          10572,
+          9057
+        ]
+      },
+      {
+        "page": 58,
+        "title": "Zombies & Faces",
+        "pack": "Tray",
+        "size": "",
+        "article": "97321EU",
+        "images": [
+          2702,
+          2706,
+          2710,
+          2714,
+          2718,
+          2722,
+          2726,
+          2730,
+          2734
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          2706,
+          2710,
+          2714,
+          2718,
+          2722,
+          2726,
+          2730,
+          2734
+        ]
+      },
+      {
+        "page": 59,
+        "title": "Tattoo • White & Black",
+        "pack": "Tray",
+        "size": "",
+        "article": "97322EU",
+        "images": [
+          2775,
+          2783,
+          2795,
+          2791,
+          2803,
+          2767,
+          2759,
+          2779,
+          2787,
+          2799,
+          2763,
+          2807,
+          2771
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          2783,
+          2795,
+          2791,
+          2803,
+          2767,
+          2759,
+          2779,
+          2787,
+          2799,
+          2763,
+          2807,
+          2771
+        ]
+      },
+      {
+        "page": 60,
+        "title": "Cannabis Design",
+        "pack": "Tray",
+        "size": "",
+        "article": "97323EU",
+        "images": [
+          2848,
+          2852,
+          2868,
+          2872,
+          2876,
+          2880,
+          2832,
+          2836,
+          2840,
+          2844,
+          2856,
+          2860,
+          2864
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          2852,
+          2868,
+          2872,
+          2876,
+          2880,
+          2832,
+          2836,
+          2840,
+          2844,
+          2856,
+          2860,
+          2864
+        ]
+      },
+      {
+        "page": 61,
+        "title": "Skulls & Bones",
+        "pack": "Tray",
+        "size": "",
+        "article": "97325EU",
+        "images": [
+          2929,
+          2905,
+          2909,
+          2913,
+          2917,
+          2921,
+          2925
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          2905,
+          2909,
+          2913,
+          2917,
+          2921,
+          2925
+        ]
+      },
+      {
+        "page": 62,
+        "title": "Animal Skin",
+        "pack": "Tray",
+        "size": "",
+        "article": "97331EU",
+        "images": [
+          2978,
+          2954,
+          2958,
+          2962,
+          2966,
+          2970,
+          2974
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          2954,
+          2958,
+          2962,
+          2966,
+          2970,
+          2974
+        ]
+      },
+      {
+        "page": 63,
+        "title": "Comic Design",
+        "pack": "Tray",
+        "size": "",
+        "article": "97334EU",
+        "images": [
+          3017,
+          10630,
+          10631,
+          10632,
+          9063
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          10630,
+          10631,
+          10632,
+          9063
+        ]
+      },
+      {
+        "page": 64,
+        "title": "Comic Design S2",
+        "pack": "Tray",
+        "size": "",
+        "article": "97334EU-S2",
+        "images": [
+          3066,
+          3042,
+          3046,
+          3050,
+          3054,
+          3058,
+          3062
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          3042,
+          3046,
+          3050,
+          3054,
+          3058,
+          3062
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZL-34",
+    "code": "ZL-34",
+    "name": "Maxi Jet",
+    "image": 3103,
+    "description": "Versi Maxi Jet berukuran 66 × 40 × 18 mm. Koleksi Alien & Space, Smiley, dan Sports masing-masing memperlihatkan enam desain.",
+    "category": "Jet",
+    "pages": [
+      65,
+      66,
+      67,
+      68
+    ],
+    "entries": [
+      {
+        "page": 65,
+        "title": "Rubberized",
+        "pack": "Tray",
+        "size": "66 x 40 x 18mm",
+        "article": "97310EU",
+        "images": [
+          3131,
+          3127,
+          3119,
+          3123,
+          3107,
+          3111,
+          3115
+        ],
+        "caption": "",
+        "warning": "97310EU juga di ZL-10",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          3127,
+          3119,
+          3123,
+          3107,
+          3111,
+          3115
+        ]
+      },
+      {
+        "page": 66,
+        "title": "Alien & Space",
+        "pack": "Tray",
+        "size": "",
+        "article": "97326EU",
+        "images": [
+          3156,
+          3160,
+          3164,
+          3168,
+          3172,
+          3176,
+          3180
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          3160,
+          3164,
+          3168,
+          3172,
+          3176,
+          3180
+        ]
+      },
+      {
+        "page": 67,
+        "title": "Smiley",
+        "pack": "Tray",
+        "size": "",
+        "article": "97400EU",
+        "images": [
+          3209,
+          3213,
+          3217,
+          3221,
+          3225,
+          3229,
+          3233
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          3213,
+          3217,
+          3221,
+          3225,
+          3229,
+          3233
+        ]
+      },
+      {
+        "page": 68,
+        "title": "Sports",
+        "pack": "Tray",
+        "size": "",
+        "article": "97401EU",
+        "images": [
+          3262,
+          3266,
+          3270,
+          3274,
+          3278,
+          3282,
+          3286
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          3266,
+          3270,
+          3274,
+          3278,
+          3282,
+          3286
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZL-14",
+    "code": "ZL-14",
+    "name": "Angle Jet",
+    "image": 3708,
+    "description": "Kepala bersudut berpadu dengan gagang bergambar. Dua baris contoh memperlihatkan variasi grafisnya.",
+    "category": "Jet",
+    "pages": [
+      74
+    ],
+    "entries": [
+      {
+        "page": 74,
+        "title": "Rubberized Designs",
+        "pack": "Tray",
+        "size": "50 x 23 x 85mm",
+        "article": "97850EU",
+        "images": [
+          3712,
+          3720,
+          3740,
+          3696,
+          3700,
+          3704,
+          3716,
+          3724,
+          3728,
+          3732,
+          3736
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 20,
+        "carton": 240,
+        "inner": "20 pcs",
+        "variants": [
+          3720,
+          3740,
+          3696,
+          3700,
+          3704,
+          3716,
+          3724,
+          3728,
+          3732,
+          3736
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZL-17",
+    "code": "ZL-17",
+    "name": "Dual Flame Jet",
+    "image": 3773,
+    "description": "Model dengan dua jenis nyala dan empat kombinasi gradasi warna pada gagang.",
+    "category": "Jet",
+    "pages": [
+      75
+    ],
+    "entries": [
+      {
+        "page": 75,
+        "title": "Metallic Bi-color",
+        "pack": "Tray",
+        "size": "50 x 23 x 85 mm",
+        "article": "97851EU",
+        "images": [
+          3777,
+          3781,
+          3785,
+          3789,
+          3793
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 20,
+        "carton": 240,
+        "inner": "20 pcs",
+        "variants": [
+          3781,
+          3785,
+          3789,
+          3793
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZT-30",
+    "code": "ZT-30",
+    "name": "Novo Torch Jet",
+    "image": 3849,
+    "description": "Gagang lebar menopang kepala pendek. Katalog menampilkan dua pilihan warna dan kemasan display.",
+    "category": "Torch",
+    "pages": [
+      76
+    ],
+    "entries": [
+      {
+        "page": 76,
+        "title": "Rubberized / Metallic",
+        "pack": "Display",
+        "size": "105 x 68 x 30mm",
+        "article": "97394EU",
+        "images": [
+          9076,
+          3853,
+          3859
+        ],
+        "caption": "",
+        "warning": "Barcode inner dan karton sama",
+        "quantity": 6,
+        "carton": 48,
+        "inner": "12 pcs",
+        "variants": [
+          3853,
+          3859
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZT-60",
+    "code": "ZT-60",
+    "name": "Angle Torch Jet Plus",
+    "image": 4340,
+    "description": "Bentuk kepala miring dengan empat warna cerah yang kontras dengan bagian atas berwarna hitam.",
+    "category": "Torch",
+    "pages": [
+      77
+    ],
+    "entries": [
+      {
+        "page": 77,
+        "title": "Rubberized / Candy Colors",
+        "pack": "Display",
+        "size": "111 x 62 x 28mm",
+        "article": "97395EU",
+        "images": [
+          9077,
+          4344,
+          4348,
+          4352,
+          4356
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 6,
+        "carton": 96,
+        "inner": "24 pcs",
+        "variants": [
+          4344,
+          4348,
+          4352,
+          4356
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZT-70",
+    "code": "ZT-70",
+    "name": "Torch Jet",
+    "image": 4411,
+    "description": "Alas lebar dan gagang melengkung membedakan bentuknya dari seri Angle. Dikemas dalam blister.",
+    "category": "Torch",
+    "pages": [
+      78
+    ],
+    "entries": [
+      {
+        "page": 78,
+        "title": "Candy Colors",
+        "pack": "Blister",
+        "size": "115 x 74 x 30mm",
+        "article": "97752EU",
+        "images": [
+          4431,
+          4415,
+          4419,
+          4427,
+          4423
+        ],
+        "caption": "",
+        "warning": "97751 EU vs 97752EU",
+        "quantity": 1,
+        "carton": 96,
+        "inner": "12 pcs",
+        "variants": [
+          4415,
+          4419,
+          4427,
+          4423
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZT-68",
+    "code": "ZT-68",
+    "name": "Pure Torch Jet Plus",
+    "image": 4473,
+    "description": "Dudukan lepas pasang dan pilihan nyala soft atau jet melengkapi bodi tinggi model Pure.",
+    "category": "Torch",
+    "pages": [
+      79
+    ],
+    "entries": [
+      {
+        "page": 79,
+        "title": "Pure Torch Jet Plus",
+        "pack": "Box",
+        "size": "153 x 77 x 37mm",
+        "article": "97368EU",
+        "images": [
+          4477,
+          4481,
+          4489,
+          4485
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 1,
+        "carton": 48,
+        "inner": "8 pcs",
+        "variants": [
+          4481,
+          4489,
+          4485
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZT-69",
+    "code": "ZT-69",
+    "name": "Giga Torch Jet Plus",
+    "image": 4538,
+    "description": "Tombol berada di bagian depan gagang. Model ini memiliki pilihan nyala soft dan jet.",
+    "category": "Torch",
+    "pages": [
+      80
+    ],
+    "entries": [
+      {
+        "page": 80,
+        "title": "Giga Torch Jet Plus",
+        "pack": "Box",
+        "size": "123 x 105 x 31mm",
+        "article": "97369EU",
+        "images": [
+          4542,
+          4546,
+          4550,
+          4554
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 1,
+        "carton": 48,
+        "inner": "8 pcs",
+        "variants": [
+          4546,
+          4550,
+          4554
+        ]
+      }
+    ]
+  },
+  {
+    "id": "display",
+    "code": "",
+    "name": "Display",
+    "image": 685,
+    "description": "Cube Display disusun bertingkat untuk menampilkan motif di bagian depan. LEGO Display menggunakan susunan rak dan kartu kepala.",
+    "category": "Presentasi",
+    "pages": [
+      15,
+      87
+    ],
+    "entries": [
+      {
+        "page": 15,
+        "title": "Cube Display",
+        "pack": "Cube",
+        "size": "",
+        "article": "",
+        "images": [
+          687,
+          689,
+          691,
+          693
+        ],
+        "caption": "Kemasan bertingkat menampilkan beberapa baris desain. Urutan gambar menunjukkan perubahan dari kemasan tertutup menjadi rak pajang.",
+        "warning": "",
+        "quantity": null,
+        "carton": null,
+        "inner": "",
+        "variants": []
+      },
+      {
+        "page": 87,
+        "title": "LEGO Display",
+        "pack": "LEGO",
+        "size": "",
+        "article": "LEGO DIS",
+        "images": [
+          4871,
+          4877,
+          4879
+        ],
+        "caption": "Format dua tingkat dengan kartu bagian atas. Katalog mencantumkan tapak 145 × 145 tanpa satuan yang jelas.",
+        "warning": "Satuan tapak tidak disebut",
+        "quantity": 1,
+        "carton": 12,
+        "inner": "1 pcs",
+        "variants": []
+      }
+    ]
+  },
+  {
+    "id": "cerita-zengaz",
+    "code": "",
+    "name": "Cerita ZENGAZ",
+    "image": 173,
+    "description": "Dari ilustrasi pada bodi hingga karakter Ziggy, identitas visual ZENGAZ menghubungkan desain produk dan cara koleksi ditampilkan di toko.",
+    "category": "Identitas",
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "entries": [
+      {
+        "page": 2,
+        "title": "ZENGAZ Products",
+        "pack": "",
+        "size": "",
+        "article": "",
+        "images": [
+          23,
+          25
+        ],
+        "caption": "Bentuk, warna, dan ilustrasi menjadi pembeda antarseri korek serta torch ZENGAZ.",
+        "warning": "",
+        "quantity": null,
+        "carton": null,
+        "inner": "",
+        "variants": []
+      },
+      {
+        "page": 3,
+        "title": "Jangkauan internasional",
+        "pack": "",
+        "size": "",
+        "article": "",
+        "images": [],
+        "caption": "Katalog memuat peta kehadiran merek di sejumlah negara. Informasi distribusi lokal perlu dikonfirmasi terpisah.",
+        "warning": "",
+        "quantity": null,
+        "carton": null,
+        "inner": "",
+        "variants": []
+      },
+      {
+        "page": 4,
+        "title": "Teknologi dan fitur",
+        "pack": "",
+        "size": "",
+        "article": "",
+        "images": [],
+        "caption": "Simbol pada lembar produk membedakan tipe nyala dan kemampuan isi ulang. Fitur dapat berbeda menurut model.",
+        "warning": "",
+        "quantity": null,
+        "carton": null,
+        "inner": "",
+        "variants": []
+      },
+      {
+        "page": 5,
+        "title": "Ziggy",
+        "pack": "",
+        "size": "",
+        "article": "",
+        "images": [
+          177
+        ],
+        "caption": "Ziggy, maskot berbentuk bunglon, muncul pada sampul dan materi display.",
+        "warning": "",
+        "quantity": null,
+        "carton": null,
+        "inner": "",
+        "variants": []
+      },
+      {
+        "page": 6,
+        "title": "Tree-Nation",
+        "pack": "",
+        "size": "",
+        "article": "",
+        "images": [
+          195
+        ],
+        "caption": "Edisi ini memperkenalkan kolaborasi dengan Tree-Nation. Penerapannya pada pembelian di Indonesia belum dikonfirmasi.",
+        "warning": "",
+        "quantity": null,
+        "carton": null,
+        "inner": "",
+        "variants": []
+      }
+    ]
+  },
+  {
+    "id": "vertex-cutter",
+    "code": "",
+    "name": "Vertex Cutter",
+    "image": 349,
+    "description": "Katalog menampilkan bentuk tertutup dan terbuka serta beberapa warna dalam kemasan hadiah.",
+    "category": "Aksesori",
+    "pages": [
+      9
+    ],
+    "entries": [
+      {
+        "page": 9,
+        "title": "Vertex Cutter",
+        "pack": "Giftbox",
+        "size": "72 (94 when opened) x 23 x 23 mm",
+        "article": "ZEGCT-BOX",
+        "images": [
+          377,
+          361,
+          357,
+          369,
+          365
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 1,
+        "carton": 20,
+        "inner": "no innerbox",
+        "variants": []
+      }
+    ]
+  },
+  {
+    "id": "premium-filters",
+    "code": "",
+    "name": "Premium Filters",
+    "image": 416,
+    "description": "Ilustrasi memperlihatkan detail filter, sisi depan dan belakang kotak, serta display.",
+    "category": "Aksesori",
+    "pages": [
+      10
+    ],
+    "entries": [
+      {
+        "page": 10,
+        "title": "Premium Filters",
+        "pack": "Box / Display",
+        "size": "",
+        "article": "97801EU",
+        "images": [
+          412,
+          408,
+          404
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 1,
+        "carton": 192,
+        "inner": "24 pcs",
+        "variants": []
+      }
+    ]
+  },
+  {
+    "id": "grinder",
+    "code": "",
+    "name": "Grinder",
+    "image": 4593,
+    "description": "Dua format pajangan menghadirkan susunan motif yang berbeda.",
+    "category": "Aksesori",
+    "pages": [
+      81,
+      82
+    ],
+    "entries": [
+      {
+        "page": 81,
+        "title": "Grinder Cube",
+        "pack": "Cube",
+        "size": "54 x 54 x 25 mm",
+        "article": "GRCEU",
+        "images": [
+          4597,
+          4601,
+          4605,
+          4609,
+          4613,
+          4617,
+          4585,
+          4621,
+          4589
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 27,
+        "carton": 108,
+        "inner": "27 pcs",
+        "variants": [
+          4601,
+          4605,
+          4609,
+          4613,
+          4617,
+          4585,
+          4621,
+          4589
+        ]
+      },
+      {
+        "page": 82,
+        "title": "Grinder POS",
+        "pack": "POS",
+        "size": "54 x 54 x 25 mm",
+        "article": "GRPEU",
+        "images": [
+          4679,
+          4687,
+          4691,
+          4655,
+          4667,
+          4647,
+          4659,
+          4671,
+          4683,
+          4663,
+          4675,
+          4651
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 12,
+        "carton": 144,
+        "inner": "12 pcs",
+        "variants": [
+          4655,
+          4667,
+          4647,
+          4659,
+          4671,
+          4683,
+          4663,
+          4675,
+          4651
+        ]
+      }
+    ]
+  },
+  {
+    "id": "refill-gas",
+    "code": "",
+    "name": "Refill Gas",
+    "image": 4726,
+    "description": "Katalog membedakan format saku dan dua ukuran Premium.",
+    "category": "Aksesori",
+    "pages": [
+      83,
+      84,
+      85
+    ],
+    "entries": [
+      {
+        "page": 83,
+        "title": "Refill Gas 18 ml",
+        "pack": "Display",
+        "size": "18ml",
+        "article": "70018EU",
+        "images": [
+          4722
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 1,
+        "carton": 200,
+        "inner": "25 pcs",
+        "variants": []
+      },
+      {
+        "page": 84,
+        "title": "Premium Gas 110 ml",
+        "pack": "Tray",
+        "size": "110ml",
+        "article": "70110EU",
+        "images": [
+          4755,
+          6907
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 1,
+        "carton": 96,
+        "inner": "12 pcs",
+        "variants": []
+      },
+      {
+        "page": 85,
+        "title": "Premium Gas 250 ml",
+        "pack": "Tray",
+        "size": "250ml",
+        "article": "70250EU AH",
+        "images": [
+          9085
+        ],
+        "caption": "",
+        "warning": "",
+        "quantity": 1,
+        "carton": 48,
+        "inner": "8 pcs",
+        "variants": []
+      }
+    ]
+  },
+  {
+    "id": "petrol-fluid",
+    "code": "",
+    "name": "Petrol Fluid",
+    "image": 9086,
+    "description": "Kemasan isi ulang 133 ml tampil dengan panel grafis biru dan merah muda.",
+    "category": "Aksesori",
+    "pages": [
+      86
+    ],
+    "entries": [
+      {
+        "page": 86,
+        "title": "Petrol Fluid 133 ml",
+        "pack": "Tray",
+        "size": "133ml",
+        "article": "70133EU",
+        "images": [],
+        "caption": "",
+        "warning": "",
+        "quantity": 1,
+        "carton": 72,
+        "inner": "12 pcs",
+        "variants": []
+      }
+    ]
+  }
+]
