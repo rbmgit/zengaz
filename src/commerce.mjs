@@ -1,5 +1,6 @@
 import { region } from "./regions.mjs";
 import { bounded, limited, json, session } from "./gateway.mjs";
+import { quoteShipping, shippingReady } from "./shipping.mjs";
 import {
   provider,
   live,
@@ -10,7 +11,7 @@ import {
 } from "./payment.mjs";
 const idPattern =
   /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-export function flags(env, url) {
+export function flags(env, url, managed = null) {
   const site = env.TURNSTILE_SITE_KEY;
   const permitted = !!(
     env.SUPABASE_URL &&
@@ -31,6 +32,11 @@ export function flags(env, url) {
     (production || sandbox) &&
     env.TRADE_ACTOR
   );
+  const managedReady = managed
+    ? managed.unavailable !== true &&
+      managed.checkout_public === true &&
+      managed.shipping_ready === true
+    : lanes(env).length > 0;
   return {
     site,
     methods,
@@ -40,7 +46,7 @@ export function flags(env, url) {
       payments &&
       permitted &&
       Object.keys(methods).length &&
-      lanes(env).length
+      managedReady
     ),
     rfq: permitted && env.RFQ_ENABLED === "true",
   };
@@ -78,7 +84,7 @@ function route(env, c, lines) {
   if (!lane) throw Error("Destination");
   return { shipping: lane.fee, service: lane.service };
 }
-export function payload(b, op, env) {
+export function payload(b, op, env, managed = null) {
   const contact = {};
   for (const k of [
     "name",
@@ -106,7 +112,7 @@ export function payload(b, op, env) {
   )
     throw Error();
   if (
-    op === "order" &&
+    ["order", "owner-test"].includes(op) &&
     (!Number.isSafeInteger(b.expected) ||
       contact.name.length < 2 ||
       contact.address.length < 5 ||
@@ -123,22 +129,54 @@ export function payload(b, op, env) {
       throw Error();
     return { sku, qty };
   });
+  if (managed?.unavailable && op !== "quote")
+    throw Error("Commerce configuration unavailable");
+  const managedShipping =
+    op === "quote"
+      ? { shipping: 0 }
+      : managed && (managed.shipping_ready ?? shippingReady(managed))
+        ? quoteShipping(managed, { contact, lines })
+        : route(env, contact, lines);
   return {
     op,
     ticket: b.ticket,
     lines,
     contact,
-    ...(op === "quote" ? { shipping: 0 } : route(env, contact, lines)),
-    ...(op === "order"
+    ...managedShipping,
+    ...(["order", "owner-test"].includes(op)
       ? { method: "doku_checkout", expected: b.expected }
       : {}),
   };
 }
+async function managedConfig(env) {
+  if (env.COMMERCE_CONFIG_DB !== "true" || !env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY)
+    return null;
+  try {
+    const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/public_commerce_config", {
+      method: "POST",
+      headers: {
+        apikey: env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_SERVICE_ROLE_KEY,
+        authorization: "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY,
+        "Content-Type": "application/json",
+      },
+      body: "{}",
+    });
+    if (!r.ok) return { unavailable: true };
+    const value = await r.json();
+    return value && typeof value === "object" && !Array.isArray(value)
+      ? value
+      : { unavailable: true };
+  } catch {
+    return { unavailable: true };
+  }
+}
 export async function commerce(req, env, op) {
   const u = new URL(req.url),
-    ok = flags(env, u),
+    managed = await managedConfig(env),
+    ok = flags(env, u, managed),
     hook = op === "notify",
-    job = op === "sweep";
+    job = op === "sweep",
+    ownerTest = op === "owner-test";
   if (req.method !== "POST") return json({}, 405);
   if (!hook && !job && req.headers.get("origin") !== u.origin)
     return json({}, 403);
@@ -148,7 +186,7 @@ export async function commerce(req, env, op) {
     !ok.retail &&
     !(
       ok.payments &&
-      ["notify", "read", "sweep", "reconcile", "expire", "cancel"].includes(op)
+      ["notify", "read", "sweep", "reconcile", "expire", "cancel", "owner-test"].includes(op)
     ) &&
     !(ok.rfq && ["quote", "read"].includes(op))
   )
@@ -168,6 +206,20 @@ export async function commerce(req, env, op) {
     });
     if (!r.ok) throw Error("Conflict");
     return r.json();
+  };
+  const commerceRpc = async (d) => {
+    if (env.COMMERCE_CONFIG_DB !== "true") return null;
+    const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/manage_commerce", {
+      method: "POST",
+      redirect: "error",
+      headers: {
+        apikey: env.SUPABASE_PUBLISHABLE_KEY || key,
+        authorization: "Bearer " + key,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ d }),
+    });
+    return r.ok ? r.json() : null;
   };
   const reconcileClaim = async (t) => {
     if (!t.claim_recovered) return null;
@@ -199,63 +251,154 @@ export async function commerce(req, env, op) {
     await rpc({ op: "attach", id: t.id, url });
     return url;
   };
+  const markDokuVerified = async (event) => {
+    if (event?.status !== "paid") return true;
+    const result = await commerceRpc({
+      op: "mark_doku_verified",
+      invoice: event.invoice,
+    });
+    return env.COMMERCE_CONFIG_DB !== "true" || !!result;
+  };
   try {
     const raw = new TextDecoder().decode(await bounded(req, 20000)),
       b = JSON.parse(raw);
-    if (["estimate", "order", "quote"].includes(op))
+    if (["estimate", "order", "quote", "owner-test"].includes(op))
       await region(env, u.origin, b);
-    if (op === "estimate") return json(await rpc(payload(b, op, env)));
+    if (op === "estimate")
+      return json(await rpc(payload(b, op, env, managed)));
+    if (ownerTest) {
+      if (!ok.live || !managed?.shipping_ready || managed.payment_test_enabled !== true)
+        return json({}, 409);
+      const owner = session(req, env),
+        user = await owner.call("/auth/v1/user");
+      if (!user.ok) return owner.reply({}, 401);
+      const account = await user.json(),
+        role = await owner.call(
+          "/rest/v1/user_roles?select=role&user_id=eq." +
+            encodeURIComponent(account.id) +
+            "&role=eq.OWNER",
+        );
+      if (!role.ok || !(await role.json()).some((x) => x.role === "OWNER"))
+        return owner.reply({}, 403);
+      const data = payload(b, op, env, managed);
+      const claim = await owner.call(
+        "/rest/v1/rpc/manage_commerce",
+        "POST",
+        { d: { op: "claim_test_order", ticket: b.ticket } },
+      );
+      if (!claim.ok) return owner.reply({}, claim.status === 409 ? 409 : 503);
+      const claimed = await claim.json();
+      data.customer = account.id;
+      data.test_claim_id = claimed.claim_id;
+      const result = await rpc(data);
+      if (result.status !== "pending_payment") return owner.reply(result);
+      try {
+        const t = await rpc({ op: "claim", ticket: b.ticket });
+        const url = await createPayment(t);
+          return owner.reply({ ...result, url, owner_test: true });
+      } catch {
+        return owner.reply({ ...result, attention: true, owner_test: true }, 202);
+      }
+    }
     if (job) {
       if (
         !env.JOB_TOKEN ||
         req.headers.get("authorization") !== "Bearer " + env.JOB_TOKEN
       )
         return json({}, 403);
-      const swept = await rpc({ op });
-      let reconciled = 0;
-      for (const notification of swept.notifications || []) {
-        try {
-          const event = await provider(env).status({
-            invoice: notification.invoice,
-            total: notification.amount,
-          });
-          await rpc({
-            ...event,
-            request_id: notification.request_id,
-            body_hash: notification.body_hash,
-            reconcile: "true",
-          });
-          reconciled++;
-        } catch {
-          await rpc({
-            op: "notification_retry",
-            request_id: notification.request_id,
-          });
+      const run = await commerceRpc({ op: "start_reconciliation", actor: "scheduler" });
+      try {
+        const swept = await rpc({ op });
+        let reconciled = 0,
+          retried = 0;
+        for (const notification of swept.notifications || []) {
+          try {
+            const event = await provider(env).status({
+              invoice: notification.invoice,
+              total: notification.amount,
+            });
+            await rpc({
+              ...event,
+              request_id: notification.request_id,
+              body_hash: notification.body_hash,
+              reconcile: "true",
+            });
+            if (!(await markDokuVerified(event)))
+              throw Error("Verification ledger unavailable");
+            reconciled++;
+          } catch {
+            await rpc({
+              op: "notification_retry",
+              request_id: notification.request_id,
+            });
+            retried++;
+          }
         }
+        if (run?.id)
+          await commerceRpc({
+            op: "finish_reconciliation",
+            id: run.id,
+            status: "completed",
+            reconciled,
+            retried,
+          });
+        return json({ ok: true, reconciled });
+      } catch (error) {
+        if (run?.id)
+          await commerceRpc({
+            op: "finish_reconciliation",
+            id: run.id,
+            status: "error",
+            error: String(error?.message || error).slice(0, 500),
+          });
+        throw error;
       }
-      return json({ ok: true, reconciled });
     }
     if (hook) {
       const pay = provider(env);
       const notification = b.response || b,
         order = notification.order || {},
-        invoice = String(order.invoice_number || "");
-      if (
-        !/^ZG[0-9]+$/.test(invoice) ||
-        !(await pay.verifyNotification({
+        invoice = String(order.invoice_number || ""),
+        requestId = req.headers.get("Request-Id") || crypto.randomUUID(),
+        digest = await bodyHash(raw),
+        signatureValid =
+          /^ZG[0-9]+$/.test(invoice) &&
+          (await pay.verifyNotification({
           body: raw,
           headers: req.headers,
           target: "/api/trade/notify",
-        }))
-      )
+          }));
+      const log = await commerceRpc({
+        op: "record_webhook",
+        provider: "DOKU",
+        request_id: requestId,
+        invoice,
+        signature_valid: signatureValid,
+        body_hash: digest,
+        status: signatureValid ? "accepted" : "rejected",
+      });
+      if (env.COMMERCE_CONFIG_DB === "true" && !log) return json({}, 503);
+      if (!signatureValid)
         return json({}, 403);
       const candidate = normalize(b, invoice, Number(order.amount));
       await rpc({
         ...candidate,
         op: "notification",
-        request_id: req.headers.get("Request-Id"),
-        body_hash: await bodyHash(raw),
+        request_id: requestId,
+        body_hash: digest,
       });
+      if (!(await markDokuVerified(candidate))) return json({}, 503);
+      const processedLog = await commerceRpc({
+        op: "record_webhook",
+        provider: "DOKU",
+        request_id: requestId,
+        invoice,
+        signature_valid: true,
+        body_hash: digest,
+        status: "processed",
+      });
+      if (env.COMMERCE_CONFIG_DB === "true" && !processedLog)
+        return json({}, 503);
       return json({ ok: true, queued: true });
     }
     if (["reconcile", "expire", "convert"].includes(op)) {
@@ -297,7 +440,7 @@ export async function commerce(req, env, op) {
       ).then((r) => r.json());
       if (!proof.success || proof.hostname !== u.hostname || b.consent !== "on")
         return json({}, 403);
-      const data = op === "mine" ? { op } : payload(b, op, env);
+      const data = op === "mine" ? { op } : payload(b, op, env, managed);
       if (op === "mine" || (op === "order" && b.password)) {
         const auth = await fetch(
           env.SUPABASE_URL + "/auth/v1/token?grant_type=password",

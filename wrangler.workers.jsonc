@@ -16,8 +16,14 @@
                  "DOKU_MERCHANT_APPROVED":  "false",
                  "RFQ_ENABLED":  "false",
                  "PRIVACY_APPROVED":  "false",
-                 "GLOBAL_PUBLIC":  "true"
+                 "GLOBAL_PUBLIC":  "true",
+                 "COMMERCE_CONFIG_DB":  "true",
+                 "COMMERCE_ORIGIN":  "https://zengaz.id"
              },
+    // Set with `wrangler secret put JOB_TOKEN`; never commit its value.
+    "triggers":  {
+                     "crons": ["*/5 * * * *"]
+                 },
     "compatibility_flags":  [
                                 "fetch_redirect_error"
                             ]

@@ -224,7 +224,7 @@ export async function onRequest(ctx) {
       item.slug = current.slug;
     }
     const resolvePath = (x) => aliases.get(x) || x;
-    ps.flags = flags(env, u);
+    ps.flags = flags(env, u, data.commerce || null);
     for (const x of ps) {
       x.retail = !!(ps.flags.retail && x.available && x.checked && x.price);
       x.offerEligible =

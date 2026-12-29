@@ -35,7 +35,8 @@ for (const f of [
   "migrations/004_retail.sql","migrations/005_seo.sql",
   "migrations/006_inventory_opening.sql",
   "migrations/007_global.sql",
-  "migrations/007_doku_checkout.sql"
+  "migrations/007_doku_checkout.sql",
+  "migrations/008_commerce_operations.sql"
 ]) {
   try {
     await sql(fs.readFileSync("supabase/" + f, "utf8"));
@@ -70,6 +71,59 @@ const connect = async (role) => {
 const owner = await connect("OWNER"),
   op = await connect("WAREHOUSE_OPERATOR"),
   cat = await connect("CATALOGUE_ADMIN");
+const service = await session();
+await service.query("set role service_role");
+await service.query("select set_config('request.jwt.claim.role','service_role',false)");
+const serviceCommerce =
+  (await service.query("select public.public_commerce_config() data")).rows[0].data;
+assert.equal(serviceCommerce.doku_verified_at, null);
+assert.equal(serviceCommerce.payment_test_enabled, false);
+assert.ok(
+  (
+    await service.query("select public.manage_commerce($1) data", [
+      JSON.stringify({ op: "start_reconciliation", actor: "test" }),
+    ])
+  ).rows[0].data.id,
+);
+assert.equal(
+  (await owner("select to_regclass('public.shipping_zones') name"))[0].name,
+  "shipping_zones",
+);
+assert.equal(
+  (await owner("select to_regclass('public.payment_webhook_logs') name"))[0].name,
+  "payment_webhook_logs",
+);
+const commerceInitial =
+  (await owner("select manage_commerce($1) data", { op: "read" }))[0].data;
+assert.equal(commerceInitial.checkout_public, false);
+assert.equal(commerceInitial.payment_test_used, false);
+await owner("select manage_commerce($1)", {
+  op: "save_controls",
+  payment_test_enabled: true,
+});
+const paymentTestTicket = uuid();
+const firstClaim =
+  (await owner("select manage_commerce($1) data", {
+    op: "claim_test_order",
+    ticket: paymentTestTicket,
+  }))[0].data;
+const retryClaim =
+  (await owner("select manage_commerce($1) data", {
+    op: "claim_test_order",
+    ticket: paymentTestTicket,
+  }))[0].data;
+assert.equal(retryClaim.claim_id, firstClaim.claim_id);
+await assert.rejects(
+  owner("select manage_commerce($1)", {
+    op: "claim_test_order",
+    ticket: uuid(),
+  }),
+  /Payment test unavailable/,
+);
+await assert.rejects(
+  op("select manage_commerce($1)", { op: "read" }),
+  /Forbidden/,
+);
 await (await import("./global-db.mjs")).testGlobal(owner,op,cat,sql)
 const action = (query, kind, quantity, params = {}) =>
   query("select record_movement($1) id", {
@@ -199,6 +253,10 @@ for (let role in users) {
 }
 const anon = await session();
 await anon.query("set role anon");
+await assert.rejects(
+  anon.query("select public.public_commerce_config() data"),
+  /permission denied/,
+);
 await (await import("./edge-evidence.mjs")).capture(anon)
 await assert.rejects(anon.query("select * from products"), /permission denied/);
 await assert.rejects(
