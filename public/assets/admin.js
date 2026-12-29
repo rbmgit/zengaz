@@ -13,6 +13,7 @@ const $ = (s) => document.querySelector(s),
     ),
   rp = (n) => "Rp" + Number(n).toLocaleString("id-ID");
 const pages = {
+  global: "Katalog Global",
   verification: "Verifikasi",
   quotes: "Penawaran",
   orders: "Pesanan",
@@ -104,6 +105,7 @@ function download(rows, name) {
 }
 function render() {
   const access = {
+    global: ["CATALOGUE_ADMIN"],
     products: ["READ_ONLY", "CATALOGUE_ADMIN", "WAREHOUSE_OPERATOR"],
     collections: ["READ_ONLY", "CATALOGUE_ADMIN"],
     inventory: ["WAREHOUSE_OPERATOR", "READ_ONLY"],
@@ -136,6 +138,7 @@ function render() {
     return;
   }
   switch (key) {
+    case "global": if (allow(["OWNER","CATALOGUE_ADMIN"])) globalEditor().catch(err); break;
     case "":
       overview();
       break;
@@ -1834,4 +1837,64 @@ async function workspace() {
         [...inbound].filter((u) => !urls.includes(u)).join(", ");
     });
   }
+}
+
+var localGlobal
+async function globalEditor(active=''){
+ const owner=role==='OWNER'
+ if(demo&&!localGlobal)localGlobal={rows:(window.catalog||await (await fetch('/local-global.json')).json()).map(doc=>({doc,revision:1,active:false})),events:[]}
+ const {rows,events}=demo?localGlobal:await rpc('global_workspace',{})
+ const row=rows.find(x=>x.doc.id===active)||rows[0]
+ content.innerHTML=`<h2>Global / 2027</h2><p>Referensi internasional · tidak memengaruhi stok atau harga.</p><label>Impor draf dari berkas katalog<input type="file" id="gfile" accept=".json"></label><div id="importInfo"></div>
+ <label>Model<select id="gmodel">${rows.map(x=>`<option value="${E(x.doc.id)}" ${row===x?'selected':''}>${E(x.doc.name)} · ${E(x.doc.id)} · ${x.active?'Aktif':'Draf'}</option>`).join('')}</select></label><div id="gedit"></div>
+ <details><summary>Riwayat perubahan (${events.length})</summary>${table(['Model','Revisi','Aksi','Tanggal'],events.map(x=>[E(x.id),x.revision,E(x.action),E(x.created_at)]))}</details>`
+ async function save(doc,expected,operation){
+   if(!demo)return rpc('global_save',{doc,expected,operation})
+   const old=rows.find(r=>r.doc.id===doc.id)
+   if(operation==='publish'&&(!doc.reviewed||JSON.stringify(doc)!==JSON.stringify(old.doc)))throw Error('Simpan dan tinjau draf dahulu')
+   const next={doc,revision:expected+1,active:operation==='draft'?!!old?.active:operation==='publish'}
+   if(old)Object.assign(old,next);else rows.push(next)
+   events.unshift({id:doc.id,action:operation,revision:next.revision,created_at:new Date().toISOString()})
+ }
+ $('#gfile').onchange=run(async ev=>{
+   const docs=JSON.parse(await ev.target.files[0].text())
+   if(!Array.isArray(docs)||docs.some(x=>!x.id||!x.entries?.length||!x.name))throw Error('Format tidak sesuai')
+   const known=new Set(rows.map(r=>r.doc.id.toLowerCase()))
+   const fresh=docs.filter(x=>!known.has(x.id.toLowerCase())&&known.add(x.id.toLowerCase()))
+   $('#importInfo').innerHTML=`<p>${fresh.length} baru · ${docs.length-fresh.length} duplikat dilewati</p><p>${fresh.map(x=>E(x.name)).join(', ')}</p><button id="gimport" ${fresh.length?'':'disabled'}>Impor sebagai draf</button>`
+   $('#gimport').onclick=run(async()=>{for(const x of fresh)await save({...x,reviewed:false},0,'draft');await globalEditor()})
+ })
+ $('#gmodel').onchange=()=>globalEditor($('#gmodel').value).catch(err)
+ if(!row)return
+ const doc=structuredClone(row.doc)
+ const input=(k,l,o=doc)=>`<label>${l}<input name="${k}" value="${E(o[k])}"></label>`
+ $('#gedit').innerHTML=`<form id="geditor"><h2>${E(doc.name)} / r${row.revision}</h2><div class="formgrid">${input('name','Nama')}${input('code','Kode')}${input('category','Kategori')}${input('image','ID foto utama')}${input('seo','Judul SEO')}${input('mapping','SKU kandidat internal')}</div><label>Deskripsi<textarea name="description">${E(doc.description)}</textarea></label>
+ <h3>Seri, desain dan kemasan</h3><select id="gentry">${doc.entries.map((a,i)=>`<option value="${i}">Hlm. ${a.page} · ${E(a.title)}</option>`).join('')}</select><div id="gfields"></div>
+<button type="button" id="gplus">Tambah seri</button> <button type="button" id="gminus">Hapus seri dari draf</button><div id="gthumbs"></div>
+ <label><input type="checkbox" name="reviewed" ${doc.reviewed?'checked':''}> Sumber, hak publikasi, dan kepatuhan telah ditinjau</label>
+ <button type="submit" value="draft">Simpan draf</button> ${owner?'<button type="submit" value="publish">Setujui publikasi</button> <button type="submit" value="withdraw">Tarik publikasi</button>':''}</form>`
+ const form=$('#geditor')
+ function entryFields(){
+   const a=doc.entries[$('#gentry').value]
+   $('#gfields').innerHTML=`<div class="formgrid">${Object.entries({page:'Halaman PDF',title:'Seri / desain',pack:'Kemasan',article:'Artikel',size:'Ukuran',quantity:'Isi',inner:'Inner',carton:'Karton',images:'ID foto, pisahkan dengan koma',variants:'ID varian',caption:'Keterangan',warning:'Konflik sumber'}).map(([k,l])=>input(k,l,a)).join('')}</div>`
+   $('#gthumbs').innerHTML=demo?a.images.map(id=>'<figure><img width="82" alt="Foto '+Number(id)+'" src="'+E(window.previewAssets?.['/assets/g27/'+Number(id)+'.webp']||'/assets/g27/'+Number(id)+'.webp')+'"><figcaption>'+Number(id)+'</figcaption></figure>').join(''):''
+   for(const x of $('#gfields').querySelectorAll('input'))x.oninput=()=>{a[x.name]=['images','variants'].includes(x.name)?x.value.split(',').filter(Boolean).map(Number):['quantity','carton','page'].includes(x.name)?Number(x.value)||null:x.value}
+ }
+ function resetEntries(n){
+  $('#gentry').innerHTML=doc.entries.map((a,i)=>'<option value="'+i+'">Hlm. '+E(a.page)+' · '+E(a.title)+'</option>').join('')
+  $('#gentry').value=n
+  entryFields()
+ }
+ $('#gplus').onclick=()=>{doc.entries.push({page:null,title:'Seri baru',images:[],variants:[]});resetEntries(doc.entries.length-1)}
+ $('#gminus').onclick=()=>{if(doc.entries.length>1){doc.entries.splice(Number($('#gentry').value),1);resetEntries(0)}}
+ entryFields();$('#gentry').onchange=entryFields
+ form.onsubmit=run(async ev=>{
+   for(const k of ['name','code','category','description','image','seo','mapping'])doc[k]=k==='image'?Number(form.elements[k].value):form.elements[k].value
+   doc.reviewed=form.elements.reviewed.checked
+   doc.pages=doc.entries.map(x=>x.page)
+   if(new Set(doc.pages).size!==doc.pages.length||doc.pages.some(p=>!Number.isInteger(p)||p<2||p>87))throw Error('Halaman PDF harus unik dan berada di antara 2 dan 87')
+   if(ev.submitter.value==='publish'&&!confirm('Terbitkan draf yang telah disetujui?'))return
+   await save(doc,row.revision,ev.submitter.value)
+   await globalEditor(doc.id);notice.textContent=demo?'Perubahan tersimpan di sesi demo.':'Perubahan tersimpan.'
+ })
 }

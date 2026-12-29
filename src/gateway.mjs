@@ -74,7 +74,7 @@ const tables =
     " ",
   );
 const commands =
-  "manage_trade manage_site save_product batch_products manage_access add_collection add_warehouse record_movement initialize_opening_inventory promote_image submit_count review_count reverse_move".split(
+  "global_save global_workspace manage_trade manage_site save_product batch_products manage_access add_collection add_warehouse record_movement initialize_opening_inventory promote_image submit_count review_count reverse_move".split(
     " ",
   );
 export function session(request, env) {

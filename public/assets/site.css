@@ -1,13 +1,13 @@
 @font-face {
   font-display: swap;
   font-family: Archivo;
-  src: url(/assets/archivo.woff2);
+  src: url(/assets/archivo.woff2?v=4.2.1);
   font-weight: 100 900;
 }
 @font-face {
   font-display: swap;
   font-family: Barlow;
-  src: url(/assets/barlow.woff2);
+  src: url(/assets/barlow.woff2?v=4.2.1);
   font-weight: 700;
 }
 :root {
@@ -2761,3 +2761,4 @@ header .tools .seek {
     gap: 12px;
   }
 }
+@media(max-width:700px){.home .bar h2{min-width:0;white-space:nowrap;flex:1;font-size:clamp(26px,8.45vw,40px)}.home .bar #showfilters{flex-shrink:0}}

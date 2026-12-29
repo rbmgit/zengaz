@@ -9,3 +9,14 @@ node_modules/
 *.pem
 *.key
 __pycache__/
+/dist/
+/build/
+/previews/
+/screenshots/
+/evidence/
+/originals/
+*.bundle
+*.zip
+.playwright/
+.lighthouseci/
+/review/

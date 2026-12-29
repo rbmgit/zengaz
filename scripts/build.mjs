@@ -57,6 +57,7 @@ let a = fs.readFileSync("src/admin.html", "utf8");
 for (const r of [
   "",
   "products",
+  "global",
   "collections",
   "inventory",
   "stock-movements",

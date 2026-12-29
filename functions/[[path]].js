@@ -1,3 +1,4 @@
+import {nav,globalPage,extend,assets} from "../src/global.mjs";
 import { commerce, flags } from "../src/commerce.mjs";
 import { routes } from "../src/render.mjs";
 import { privatePaths } from "../src/basket.mjs";
@@ -146,6 +147,21 @@ export async function onRequest(ctx) {
   }
   if (p.startsWith("/api/") || p === "/assets/seed.json") return json({}, 404);
   if (!["GET", "HEAD"].includes(request.method)) return json({}, 405);
+  const isGlobal=p==="/global-catalogue"||p.startsWith("/global-catalogue/");
+  const globalAsset=p.startsWith("/assets/g27/");
+  if (p==="/local-global.json" || ((isGlobal||globalAsset)&&env.GLOBAL_PUBLIC!=="true")) return json({},404);
+  let models=[];
+  if(configured && env.GLOBAL_PUBLIC==="true" && (globalAsset||(!p.startsWith("/assets/")&&!p.startsWith("/admin")&&!p.includes(".")||p==="/sitemap.xml"))){
+    try{
+      const res=await fetch(env.SUPABASE_URL+"/rest/v1/rpc/global_published",{method:"POST",headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"},body:"{}"});
+      if(res.ok) models=(await res.json())||[];
+    }catch{if(isGlobal||globalAsset)return json({},503)}
+  }
+  if(globalAsset){
+    if(!models.some(m=>assets(m).some(x=>p==="/assets/g27/"+x+".webp")))return json({},404);
+    const file=await ctx.next();
+    return new Response(file.body,{status:file.status,headers:{...security,"Content-Type":"image/webp","Cache-Control":"private, max-age=300"}});
+  }
   if (p.startsWith("/assets/images/products/live/")) return media(request, env);
   if (
     p.startsWith("/assets/") ||
@@ -268,10 +284,11 @@ export async function onRequest(ctx) {
       return Response.redirect(u.origin + alias + u.search, 308);
     if (!Array.isArray(ps)) throw Error();
     if (p === "/sitemap.xml")
-      return new Response(sitemap(ps), {
+      return new Response(extend(sitemap(ps),models), {
         headers: { ...security, "Content-Type": "application/xml" },
       });
-    let html = render(p, ps);
+    let html = isGlobal ? globalPage(p+"/",models) : render(p, ps);
+    if(html && !isGlobal && models.length)html=nav(html);
     if (!html)
       return new Response(
         layout(

@@ -1,630 +1,6 @@
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
-// ../src/region-index.mjs
-var region_index_default = { "11": ["Aceh", "b8c6360ce3bacab3f512782adb8fe8ed18abfffc16615fce9825e2303bfbbecb"], "12": ["Sumatera Utara", "2c086fd6949c3df3adddc3659fbfdf5cc3ca335f2275b991e24f7a065df3d088"], "13": ["Sumatera Barat", "f694bdea3c7d27e99eb9234565aad5cd6293aa4809d89019b90ed947a46ab384"], "14": ["Riau", "9ed8300828666bbe69567832f4917b8c25d91379eeeebadfadc0a1027d9b8c8c"], "15": ["Jambi", "8216c0132d08a66aebb935f42a9812bb57439bf169551b65cfd2274c190f7c0e"], "16": ["Sumatera Selatan", "19544c2ea462f73f338e0474e5abd9cba8acf1ae268f0ce052e353906056b87a"], "17": ["Bengkulu", "be9a903558c196a51c445b521bc6b797396679924f8c7119c8ddea25b2b3b340"], "18": ["Lampung", "50a6a813904b54a2a5d843d3cdd22ebac9476e384c06002ef57eece746958b9e"], "19": ["Kepulauan Bangka Belitung", "f79cf13f163b695a29a3074bf9a052ad44f08a7af57e1aac707b6812aa24a90d"], "21": ["Kepulauan Riau", "d397b077fc3631a8fb7db01aec6e40fd624c8eb2883fbd60aeb02cddbd3edaf5"], "31": ["Daerah Khusus Ibukota Jakarta", "acb96589356b8497de3661e10ea2cfe925570185b524ed90a8071536815b6271"], "32": ["Jawa Barat", "d40b83e2215687036dc12e78604d4a5f520bc258597d4a3d5ec672880617ca81"], "33": ["Jawa Tengah", "cb2cc0d880fb0ddb026717e0e1d3dd3c69a78c5cb638a7ee5e7398048511e4b0"], "34": ["Daerah Istimewa Yogyakarta", "5f528917957af1951a8f2fc9ea43b5ec353bc72f42f0ac4975402c85d942c9a5"], "35": ["Jawa Timur", "1100d66b4edab019211a094331e152f9d3801a9f1ce1418965a5e1ec10e7c01e"], "36": ["Banten", "4aa2061abf976e8154dd527b6ec187c4ed13d47773bb2e51d9d304beb525f27a"], "51": ["Bali", "5732ea4527668b8eb6388d926638bb5dd9d058bd49e81e15cd5372282ab942bb"], "52": ["Nusa Tenggara Barat", "a1ac9ebea6407e51fe31f5b6de3d42f64a5855a4cef50c9bc7f5deae073f93f1"], "53": ["Nusa Tenggara Timur", "a7b59ce58b8e7cdd7516b82413f591dc235c2b725a5f0494d9988e8541ac2bfa"], "61": ["Kalimantan Barat", "f9e3d01a5a3ca26d75719b4a99fc7d607aae8dd1ace01108924293a0a0f67317"], "62": ["Kalimantan Tengah", "f089489a3459cf8fae6ee2881da0ce88cfbaf327eab1f3865a2ea237a240721f"], "63": ["Kalimantan Selatan", "8fa828be219d32f59bc03fadc87c811b4503a3a7aae0f0b4d95f2ad8213b708d"], "64": ["Kalimantan Timur", "6bffbdd22444f4afcccb7c9306f40e258b92fa37355a11461bc97276b91f2cfb"], "65": ["Kalimantan Utara", "9e96cd9f565bddfa735c7708902ba70ce0c4e7fc5eded1add6bdfe05f33dcd55"], "71": ["Sulawesi Utara", "b7693144038ebf7595d19e48dba404a785a67a6b16d2480abdd1d79def862697"], "72": ["Sulawesi Tengah", "1dcb475e3f501901daa5be49fd2b208ccbb79518f9afc802e7ef10976071bcc2"], "73": ["Sulawesi Selatan", "414cb40e4ca56760b162649047a8bd73ee9942f97e974ae86a112f4377d32f05"], "74": ["Sulawesi Tenggara", "9cef5fcd73a458c1855413a12ed396ae0e5f9eeac7e4f9ccc84062b2abdbbe5a"], "75": ["Gorontalo", "2968eecead7de838e1aab956a86c0ffd804fd814f1b7322fae085689203660fc"], "76": ["Sulawesi Barat", "77b7ecba04864dee91f9d549f6b7f2dd2e770dddf43cadb0733e4ad7e43e3f55"], "81": ["Maluku", "f1f9f0f7df4114e11441b9265fba90e3cd6fec9aab3df2a830cbfa56f97a169b"], "82": ["Maluku Utara", "508b35397494dccad59bf3f6a7815295a16e98f349e4524132fbcb1114547f88"], "91": ["Papua", "348eecabc6d7ba05a9f2e8cff823fd672558f8ec051bc61e8836bb7b2c6c3b3f"], "92": ["Papua Barat", "9b31428e7880b82e24bc65320367e992513dcade9d83122e05478936eb89fe8e"], "93": ["Papua Selatan", "4a49eee625b8dcc159ca35c0ffa8c776045587724514a6d324dbabd66ab5e7a6"], "94": ["Papua Tengah", "bb7130cdcde71d4a90f1c522ae22f1db51023d221599e1fe2ef8b6a27c18649f"], "95": ["Papua Pegunungan", "ec6abdb81a3abf2d7dfa6a0eb2bb6ead4d8a0078e31a3aa1f8c1955b944df1c9"], "96": ["Papua Barat Daya", "0d5761feedea005f311316c60139493fb8fcf03fc18e57bfe6dcc65d964718b6"] };
-
-// ../src/regions.mjs
-async function region(env, origin, b) {
-  const code = b.villageCode;
-  if (typeof code !== "string" || !/^\d\d\.\d\d\.\d\d\.\d{4}$/.test(code))
-    throw Error("Village");
-  const province = code.slice(0, 2);
-  const entry = region_index_default[province];
-  if (!entry || b.province !== entry[0]) throw Error("Province");
-  const r = await env.ASSETS.fetch(
-    new Request(new URL("/assets/regions/" + province + ".json", origin))
-  );
-  if (!r.ok) throw Error("Dataset");
-  const bytes = await r.arrayBuffer();
-  const digest = Array.from(
-    new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
-    (n) => n.toString(16).padStart(2, "0")
-  ).join("");
-  if (digest !== entry[1]) throw Error("Dataset revision");
-  const tree = JSON.parse(new TextDecoder().decode(bytes));
-  let parent = province;
-  for (const [end, label] of [
-    [5, "city"],
-    [8, "district"],
-    [13, "village"]
-  ]) {
-    const row = tree[parent]?.find(([id]) => id === code.slice(0, end));
-    if (!row || b[label] !== row[1] || end === 13 && row[2] !== b.postcode)
-      throw Error("Region mismatch");
-    parent = row[0];
-  }
-}
-__name(region, "region");
-
-// ../src/gateway.mjs
-var json = /* @__PURE__ */ __name((x, status = 200) => new Response(JSON.stringify(x), {
-  status,
-  headers: {
-    "Content-Type": "application/json",
-    "Cache-Control": "no-store",
-    "X-Content-Type-Options": "nosniff",
-    "X-Robots-Tag": "noindex, nofollow"
-  }
-}), "json");
-var hits = /* @__PURE__ */ new Map();
-async function limited(req, env, group) {
-  const key = group + "-" + (req.headers.get("cf-connecting-ip") || "local");
-  if (env.THROTTLE) return !(await env.THROTTLE.limit({ key })).success;
-  const now = Date.now();
-  if (hits.size >= 5e3) {
-    for (const [k, x2] of hits) if (x2.until <= now) hits.delete(k);
-  }
-  if (hits.size >= 5e3 && !hits.has(key)) return true;
-  let x = hits.get(key);
-  if (!x || x.until <= now) {
-    x = { until: now + 6e4, n: 0 };
-    hits.set(key, x);
-  }
-  return ++x.n > (group === "admin" ? 180 : 10);
-}
-__name(limited, "limited");
-async function bounded(request, max) {
-  if (Number(request.headers.get("content-length") || 0) > max)
-    throw Error("size");
-  let stream = request.body?.getReader(), data = new Uint8Array(max), n = 0;
-  if (!stream) return data.slice(0, 0);
-  for (; ; ) {
-    let { done, value } = await stream.read();
-    if (done) break;
-    if (n + value.length > max) {
-      await stream.cancel();
-      throw Error("size");
-    }
-    data.set(value, n);
-    n += value.length;
-  }
-  return data.slice(0, n);
-}
-__name(bounded, "bounded");
-function validImage(bytes) {
-  const tag = /* @__PURE__ */ __name((i) => String.fromCharCode(...bytes.slice(i, i + 4)), "tag");
-  if (bytes.length < 30 || bytes.length > 2e6 || tag(0) !== "RIFF" || tag(8) !== "WEBP" || tag(12) !== "VP8 ")
-    return false;
-  const d = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
-  const size = d.getUint32(16, true), w = d.getUint16(26, true) & 16383, h = d.getUint16(28, true) & 16383;
-  return d.getUint32(4, true) + 8 === bytes.length && size + size % 2 + 20 === bytes.length && bytes[23] === 157 && bytes[24] === 1 && bytes[25] === 42 && w > 0 && h > 0 && w <= 1600 && h <= 1600;
-}
-__name(validImage, "validImage");
-var tables = "products user_roles inventory_balances inventory_movements warehouses partnership_inquiries price_history site_settings audit_logs stocktake_sessions stocktake_items collections product_images".split(
-  " "
-);
-var commands = "manage_trade manage_site save_product batch_products manage_access add_collection add_warehouse record_movement initialize_opening_inventory promote_image submit_count review_count reverse_move".split(
-  " "
-);
-function session(request, env) {
-  const url = env.SUPABASE_URL, key = env.SUPABASE_PUBLISHABLE_KEY;
-  const get = /* @__PURE__ */ __name((n) => request.headers.get("cookie")?.match(new RegExp("(?:^|; *)__Host-zg" + n + "=([^; ]+)"))?.[1] || "", "get");
-  let access = get("a"), refresh = get("r"), changed = false;
-  const send = /* @__PURE__ */ __name((path, method = "GET", data, token = access) => fetch(url + path, {
-    method,
-    headers: {
-      apikey: key,
-      ...token ? { authorization: "Bearer " + token } : {},
-      "Content-Type": "application/json"
-    },
-    body: data === void 0 ? void 0 : JSON.stringify(data),
-    redirect: "error"
-  }), "send");
-  const grant = /* @__PURE__ */ __name(async (kind, data) => {
-    const r = await send("/auth/v1/token?grant_type=" + kind, "POST", data, "");
-    if (!r.ok) return false;
-    let v = await r.json();
-    if (!v.access_token || !v.refresh_token) return false;
-    access = v.access_token;
-    refresh = v.refresh_token;
-    changed = true;
-    return true;
-  }, "grant");
-  const reply = /* @__PURE__ */ __name((x, status = 200) => {
-    const res = json(x, status);
-    if (changed)
-      for (const [n, v, ttl] of [
-        ["a", access, 3600],
-        ["r", refresh, 28800]
-      ])
-        res.headers.append(
-          "Set-Cookie",
-          `__Host-zg${n}=${v}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${v ? ttl : 0}`
-        );
-    return res;
-  }, "reply");
-  async function call(...args) {
-    if (!access && (!refresh || !await grant("refresh_token", { refresh_token: refresh })))
-      return json({}, 401);
-    let r = await send(...args);
-    if (r.status === 401 && refresh && await grant("refresh_token", { refresh_token: refresh }))
-      r = await send(...args);
-    return r;
-  }
-  __name(call, "call");
-  return {
-    call,
-    reply,
-    grant,
-    clear() {
-      access = refresh = "";
-      changed = true;
-    }
-  };
-}
-__name(session, "session");
-async function gateway(request, env, p) {
-  const u = new URL(request.url), method = request.method;
-  if (method !== "POST") return json({}, 405);
-  if (request.headers.get("origin") !== u.origin) return json({}, 403);
-  if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY) return json({}, 503);
-  if (await limited(
-    request,
-    env,
-    p === "/api/login" ? "login" : p === "/api/upload" ? "media" : "admin"
-  ))
-    return json({}, 429);
-  const s = session(request, env);
-  try {
-    if (p === "/api/upload") {
-      const filename = crypto.randomUUID() + ".webp", code = u.searchParams.get("sku"), caption = u.searchParams.get("label");
-      if (!env.SUPABASE_SERVICE_ROLE_KEY) return json({}, 503);
-      if (request.headers.get("content-type") !== "image/webp")
-        return json({}, 415);
-      if (!/^(ZG|CL)-[0-9]{4,}$/.test(code) || !caption?.trim() || caption.length > 120)
-        return json({}, 400);
-      let user = await s.call("/auth/v1/user");
-      if (!user.ok) return s.reply({}, 401);
-      const { id } = await user.json();
-      const role = await s.call(
-        "/rest/v1/user_roles?select=role&user_id=eq." + encodeURIComponent(id)
-      );
-      if (!role.ok || !["OWNER", "CATALOGUE_ADMIN"].includes((await role.json())[0]?.role))
-        return s.reply({}, 403);
-      let bytes = await bounded(request, 2e6);
-      if (!validImage(bytes)) return s.reply({}, 415);
-      const key = env.SUPABASE_SERVICE_ROLE_KEY, headers = { apikey: key, authorization: "Bearer " + key }, path2 = env.SUPABASE_URL + "/storage/v1/object/zg-private/" + filename;
-      const upload = await fetch(path2, {
-        method: "POST",
-        body: bytes,
-        headers: { ...headers, "Content-Type": "image/webp" }
-      });
-      if (!upload.ok) return s.reply({}, 503);
-      const attach = await fetch(
-        env.SUPABASE_URL + "/rest/v1/rpc/attach_media",
-        {
-          method: "POST",
-          headers: { ...headers, "Content-Type": "application/json" },
-          body: JSON.stringify({ account: id, code, filename, caption })
-        }
-      );
-      if (!attach.ok) {
-        await fetch(path2, { method: "DELETE", headers });
-        return s.reply({}, 503);
-      }
-      return s.reply({ ok: true });
-    }
-    if (request.headers.get("content-type")?.split(";")[0] !== "application/json")
-      return json({}, 415);
-    const data = JSON.parse(
-      new TextDecoder().decode(await bounded(request, 16e4))
-    );
-    if (p === "/api/login") {
-      if (typeof data.email !== "string" || typeof data.password !== "string" || data.email.length > 320 || data.password.length > 1024)
-        return json({}, 400);
-      return await s.grant("password", {
-        email: data.email,
-        password: data.password
-      }) ? s.reply({ ok: true }) : json({}, 401);
-    }
-    if (p === "/api/logout") {
-      let ok = false;
-      try {
-        ok = (await s.call("/auth/v1/logout?scope=local", "POST")).ok;
-      } finally {
-        s.clear();
-      }
-      return s.reply({ ok }, ok ? 200 : 401);
-    }
-    if (p === "/api/me") {
-      let r2 = await s.call("/auth/v1/user");
-      return r2.ok ? s.reply({ id: (await r2.json()).id }) : s.reply({}, 401);
-    }
-    if (p !== "/api/admin") return json({}, 404);
-    let { path, verb, body } = data;
-    if (typeof path !== "string" || path.length > 1500 || !/^[a-z_/]+(?:\?[^#\s]*)?$/.test(path))
-      return json({}, 400);
-    let [table] = path.split("?");
-    if (!(verb === "GET" && tables.includes(table) || verb === "POST" && path.startsWith("rpc/") && commands.includes(path.slice(4)) || verb === "PATCH" && /^(site_settings\?key=eq\.stock_visibility|partnership_inquiries\?id=eq\.[0-9a-f-]{36})$/.test(
-      path
-    )))
-      return json({}, 403);
-    let r = await s.call(
-      "/rest/v1/" + path,
-      verb,
-      verb === "GET" ? void 0 : body
-    );
-    if (!r.ok) {
-      let err = await r.json().catch(() => ({}));
-      return s.reply(
-        {
-          error: err.code === "P0001" ? String(err.message).slice(0, 150) : "Operasi ditolak"
-        },
-        r.status
-      );
-    }
-    let t = await r.text();
-    return s.reply(t ? JSON.parse(t) : null);
-  } catch (e2) {
-    if (p === "/api/logout") s.clear();
-    return s.reply(
-      {},
-      e2.message === "size" ? 413 : e2 instanceof SyntaxError ? 400 : 503
-    );
-  }
-}
-__name(gateway, "gateway");
-async function media(request, env) {
-  const p = new URL(request.url).pathname, name = p.split("/").pop();
-  if (!/^[0-9a-f-]{36}\.webp$/.test(name) || !env.SUPABASE_SERVICE_ROLE_KEY)
-    return json({}, 404);
-  const key = env.SUPABASE_SERVICE_ROLE_KEY, headers = { apikey: key, authorization: "Bearer " + key };
-  const r = await fetch(
-    env.SUPABASE_URL + "/rest/v1/product_images?select=sku,products!inner(status)&src=eq." + encodeURIComponent(p),
-    { headers }
-  );
-  if (!r.ok) return json({}, 503);
-  const row = (await r.json())[0];
-  if (!row) return json({}, 404);
-  if (row.products.status !== "published") {
-    let auth = await session(request, env).call(
-      "/rest/v1/product_images?select=sku&src=eq." + encodeURIComponent(p)
-    );
-    if (!auth.ok || !(await auth.json()).length) return json({}, 404);
-  }
-  const blob = await fetch(
-    env.SUPABASE_URL + "/storage/v1/object/authenticated/zg-private/" + name,
-    { headers }
-  );
-  return blob.ok ? new Response(blob.body, {
-    headers: {
-      "Content-Type": "image/webp",
-      "Cache-Control": "private, no-store",
-      "X-Content-Type-Options": "nosniff",
-      "X-Robots-Tag": "noindex"
-    }
-  }) : json({}, 404);
-}
-__name(media, "media");
-
-// ../src/payment.mjs
-var channels = {
-  other_qris: "QRIS",
-  bca_va: "BCA Virtual Account",
-  echannel: "Mandiri Bill Payment",
-  bni_va: "BNI Virtual Account",
-  bri_va: "BRI Virtual Account",
-  permata_va: "Permata Virtual Account",
-  cimb_va: "CIMB Virtual Account",
-  bsi_va: "BSI Virtual Account",
-  gopay: "GoPay",
-  shopeepay: "ShopeePay"
-};
-function enabled(env) {
-  return Object.fromEntries(
-    Object.entries(channels).filter(
-      ([key]) => (env.MIDTRANS_METHODS || "").split(",").map((x) => x.trim()).includes(key)
-    )
-  );
-}
-__name(enabled, "enabled");
-function live(env) {
-  return env.PAYMENT_MODE === "production" && !!env.MIDTRANS_PRODUCTION_KEY?.startsWith("Mid-server-") && [
-    "MERCHANT_APPROVED",
-    "CATEGORY_APPROVED",
-    "SHIPPING_APPROVED",
-    "LEGAL_APPROVED",
-    "OWNER_LIVE_APPROVAL"
-  ].every((k) => env[k] === "true");
-}
-__name(live, "live");
-var encoder = new TextEncoder();
-async function signatureOK(d, key) {
-  if (!key || !/^\d{3}$/.test(d.status_code) || !/^[a-f0-9]{128}$/.test(d.signature_key))
-    return false;
-  const expected = new Uint8Array(
-    await crypto.subtle.digest(
-      "SHA-512",
-      encoder.encode(d.order_id + d.status_code + d.gross_amount + key)
-    )
-  );
-  let diff = 0;
-  for (let i = 0; i < expected.length; i++)
-    diff |= expected[i] ^ parseInt(d.signature_key.slice(i * 2, i * 2 + 2), 16);
-  return diff === 0;
-}
-__name(signatureOK, "signatureOK");
-function normalize(d, id) {
-  if (d.order_id !== id || d.currency !== "IDR" || !/^\d{1,9}(\.00)?$/.test(d.gross_amount) || !d.transaction_id)
-    throw Error("Invalid status");
-  const state = d.transaction_status;
-  const paid = ["settlement", "capture"].includes(state) && String(d.status_code) === "200" && (d.fraud_status === "accept" || !d.fraud_status && state === "settlement");
-  return {
-    op: "provider",
-    id,
-    transaction: d.transaction_id,
-    amount: Number(d.gross_amount),
-    status: paid ? "paid" : {
-      expire: "expired",
-      cancel: "cancelled",
-      deny: "denied",
-      pending: "pending",
-      refund: "refunded",
-      partial_refund: "refund_review",
-      failure: "denied"
-    }[state] || "review"
-  };
-}
-__name(normalize, "normalize");
-function provider(env) {
-  const prod2 = live(env), key = prod2 ? env.MIDTRANS_PRODUCTION_KEY : env.MIDTRANS_SANDBOX_KEY;
-  if (!prod2 && (env.PAYMENT_MODE !== "sandbox" || !key?.startsWith("SB-Mid-server-") || env.TEST_ELIGIBLE !== "true"))
-    throw Error("Disabled");
-  const suffix = prod2 ? "midtrans.com" : "sandbox.midtrans.com", app = "https://app." + suffix;
-  async function send(url, body) {
-    const r = await fetch(url, {
-      redirect: "error",
-      signal: AbortSignal.timeout(1e4),
-      method: body ? "POST" : "GET",
-      headers: {
-        Authorization: "Basic " + btoa(key + ":"),
-        "Content-Type": "application/json",
-        Accept: "application/json"
-      },
-      body: body ? JSON.stringify(body) : void 0
-    });
-    if (!r.ok) throw Error("Provider");
-    return r.json();
-  }
-  __name(send, "send");
-  return {
-    verify: /* @__PURE__ */ __name((d) => signatureOK(d, key), "verify"),
-    async create(t) {
-      if (!Object.hasOwn(enabled(env), t.method)) throw Error("Method");
-      const minutes = Math.min(
-        25,
-        Math.floor((Date.parse(t.deadline) - Date.now()) / 6e4) - 1
-      );
-      if (!(minutes >= 1)) throw Error("Expired");
-      const d = await send(app + "/snap/v1/transactions", {
-        enabled_payments: [t.method],
-        callbacks: {
-          finish: "https://" + (prod2 ? "zengaz.id" : env.TEST_HOST) + "/pesanan/"
-        },
-        transaction_details: { order_id: t.id, gross_amount: t.total },
-        expiry: { unit: "minutes", duration: minutes }
-      });
-      if (new URL(d.redirect_url).origin !== app)
-        throw Error("Unexpected host");
-      return d.redirect_url;
-    },
-    async status(id, expire = false) {
-      const base = "https://api." + suffix + "/v2/" + encodeURIComponent(id);
-      if (expire) await send(base + "/expire", {});
-      return normalize(await send(base + "/status"), id);
-    }
-  };
-}
-__name(provider, "provider");
-
-// ../src/commerce.mjs
-var idPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-function flags(env, url) {
-  const site = env.TURNSTILE_SITE_KEY;
-  const permitted = !!(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && site && env.TURNSTILE_SECRET_KEY && env.PRIVACY_APPROVED === "true");
-  const methods = enabled(env);
-  const production = permitted && live(env) && url.origin === "https://zengaz.id";
-  const sandbox = permitted && url.hostname === env.TEST_HOST && !["zengaz.id", "www.zengaz.id"].includes(url.hostname) && env.INDEX_PUBLIC !== "true" && env.PAYMENT_MODE === "sandbox" && env.TEST_ELIGIBLE === "true" && !!env.MIDTRANS_SANDBOX_KEY?.startsWith("SB-Mid-server-");
-  const payments = !!((production || sandbox) && env.TRADE_ACTOR);
-  return {
-    site,
-    methods,
-    payments,
-    live: production,
-    retail: !!(payments && permitted && Object.keys(methods).length && lanes(env).length),
-    rfq: permitted && env.RFQ_ENABLED === "true"
-  };
-}
-__name(flags, "flags");
-function lanes(env) {
-  try {
-    return JSON.parse(env.SHIPPING_LANES).filter(
-      (l) => l.approved === true && l.mode === env.PAYMENT_MODE && l.reference?.trim() && Date.parse(l.until) > Date.now() && l.service?.trim() && Number.isInteger(l.fee) && l.fee >= 0 && l.fee < 1e8 && Number.isInteger(l.maxUnits) && Array.isArray(l.skus)
-    );
-  } catch {
-    return [];
-  }
-}
-__name(lanes, "lanes");
-function route(env, c, lines) {
-  const lane = lanes(env).find(
-    (l) => l.postcode === c.postcode && (!l.villageCodes || l.villageCodes.includes(c.villageCode)) && ["province", "city", "district"].every(
-      (k) => c[k] && l[k]?.trim().toLowerCase() === c[k].trim().toLowerCase()
-    ) && lines.every((x) => l.skus.includes(x.sku)) && lines.reduce((n, x) => n + x.qty, 0) <= l.maxUnits
-  );
-  if (!lane) throw Error("Destination");
-  return { shipping: lane.fee, service: lane.service };
-}
-__name(route, "route");
-function payload(b, op, env) {
-  const contact = {};
-  for (const k of [
-    "name",
-    "phone",
-    "email",
-    "address",
-    "postcode",
-    "notes",
-    "company",
-    "province",
-    "village",
-    "villageCode",
-    "city",
-    "district"
-  ])
-    contact[k] = typeof b[k] === "string" ? b[k].trim().slice(0, 180) : "";
-  if (op !== "estimate" && b.consent !== "on" || !Array.isArray(b.lines) || !b.lines.length || b.lines.length > 50 || !idPattern.test(b.ticket) || !/^\d{5}$/.test(contact.postcode) || op !== "estimate" && !/^\S+@\S+\.\S+$/.test(contact.email))
-    throw Error();
-  if (op === "order" && (!Object.hasOwn(enabled(env), b.method) || !Number.isSafeInteger(b.expected) || contact.name.length < 2 || contact.address.length < 5 || !/^([+]62|0)8[0-9]{7,12}$/.test(contact.phone.replace(/[ -]/g, ""))))
-    throw Error();
-  const lines = b.lines.map(({ sku: sku2, qty }) => {
-    if (!/^(ZG|CL)-\d{4,}$/.test(sku2) || !Number.isInteger(qty) || qty < 1 || qty > 999)
-      throw Error();
-    return { sku: sku2, qty };
-  });
-  return {
-    op,
-    ticket: b.ticket,
-    lines,
-    contact,
-    ...op === "quote" ? { shipping: 0 } : route(env, contact, lines),
-    ...op === "order" ? { method: b.method, expected: b.expected } : {}
-  };
-}
-__name(payload, "payload");
-async function commerce(req, env, op) {
-  const u = new URL(req.url), ok = flags(env, u), hook = op === "notify", job = op === "sweep";
-  if (req.method !== "POST") return json({}, 405);
-  if (!hook && !job && req.headers.get("origin") !== u.origin)
-    return json({}, 403);
-  if (!req.headers.get("content-type")?.startsWith("application/json"))
-    return json({}, 415);
-  if (!ok.retail && !(ok.payments && ["notify", "read", "sweep", "reconcile", "expire", "cancel"].includes(op)) && !(ok.rfq && ["quote", "read"].includes(op)))
-    return json({}, 503);
-  if (!hook && await limited(req, env, "trade/" + op)) return json({}, 429);
-  const key = env.SUPABASE_SERVICE_ROLE_KEY;
-  const rpc = /* @__PURE__ */ __name(async (d) => {
-    const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/service_trade", {
-      method: "POST",
-      redirect: "error",
-      headers: {
-        apikey: key,
-        authorization: "Bearer " + key,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ d: { ...d, actor: env.TRADE_ACTOR || null } })
-    });
-    if (!r.ok) throw Error("Conflict");
-    return r.json();
-  }, "rpc");
-  try {
-    const b = JSON.parse(new TextDecoder().decode(await bounded(req, 2e4)));
-    if (["estimate", "order", "quote"].includes(op))
-      await region(env, u.origin, b);
-    if (op === "estimate") return json(await rpc(payload(b, op, env)));
-    if (job) {
-      if (!env.JOB_TOKEN || req.headers.get("authorization") !== "Bearer " + env.JOB_TOKEN)
-        return json({}, 403);
-      return json(await rpc({ op }));
-    }
-    if (hook) {
-      const pay = provider(env);
-      if (!idPattern.test(b.order_id) || !await pay.verify(b))
-        return json({}, 403);
-      const event = await pay.status(b.order_id);
-      if (event.amount !== Number(b.gross_amount) || event.transaction !== b.transaction_id)
-        return json({}, 409);
-      await rpc(event);
-      return json({ ok: true });
-    }
-    if (["reconcile", "expire", "convert"].includes(op)) {
-      const s = session(req, env), res = await s.call("/rest/v1/rpc/manage_trade", "POST", {
-        d: { op: "list" }
-      });
-      if (!res.ok || !idPattern.test(b.id)) return s.reply({}, 403);
-      const t = (await res.json()).trades.find((x) => x.id === b.id);
-      if (!t) return s.reply({}, 404);
-      if (op === "convert") {
-        const lane = route(env, t.contact, t.lines), method = Object.keys(ok.methods)[0];
-        if (t.shipping !== lane.shipping) return s.reply({}, 409);
-        const ticket = crypto.randomUUID();
-        await rpc({ op, id: b.id, ticket, method, ...lane });
-        return s.reply({ url: ticket });
-      }
-      if (t.kind !== "order") return s.reply({}, 409);
-      await rpc(await provider(env).status(b.id, op === "expire"));
-      return s.reply({ ok: true });
-    }
-    if (["quote", "order", "mine"].includes(op)) {
-      const proof = await fetch(
-        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-        {
-          method: "POST",
-          body: new URLSearchParams({
-            secret: env.TURNSTILE_SECRET_KEY,
-            response: b["cf-turnstile-response"] || ""
-          })
-        }
-      ).then((r) => r.json());
-      if (!proof.success || proof.hostname !== u.hostname || b.consent !== "on")
-        return json({}, 403);
-      const data = op === "mine" ? { op } : payload(b, op, env);
-      if (op === "mine" || op === "order" && b.password) {
-        const auth = await fetch(
-          env.SUPABASE_URL + "/auth/v1/token?grant_type=password",
-          {
-            method: "POST",
-            redirect: "error",
-            headers: {
-              apikey: env.SUPABASE_PUBLISHABLE_KEY,
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ email: b.email, password: b.password })
-          }
-        );
-        if (!auth.ok) return json({}, 403);
-        const grant = await auth.json();
-        if (!grant.user?.email_confirmed_at) return json({}, 403);
-        data.customer = grant.user.id;
-        await fetch(env.SUPABASE_URL + "/auth/v1/logout?scope=local", {
-          method: "POST",
-          headers: {
-            apikey: env.SUPABASE_PUBLISHABLE_KEY,
-            authorization: "Bearer " + grant.access_token
-          }
-        });
-      }
-      const result = await rpc(data);
-      if (op !== "order" || result.status !== "pending_payment")
-        return json(result);
-      try {
-        const t = await rpc({ op: "claim", ticket: b.ticket });
-        if (t.payment_url) return json({ ...result, url: t.payment_url });
-        const url = await provider(env).create(t);
-        await rpc({ op: "attach", id: t.id, url });
-        return json({ ...result, url });
-      } catch {
-        return json({ ...result, attention: true }, 202);
-      }
-    }
-    if (!idPattern.test(b.ticket)) return json({}, 400);
-    if (["read", "cancel"].includes(op))
-      return json(await rpc({ op, ticket: b.ticket }));
-    if (op === "pay") {
-      const t = await rpc({ op: "claim", ticket: b.ticket });
-      if (t.payment_url) return json({ url: t.payment_url });
-      const url = await provider(env).create(t);
-      await rpc({ op: "attach", url, id: t.id });
-      return json({ url });
-    }
-    return json({}, 404);
-  } catch {
-    return json({}, hook ? 503 : 409);
-  }
-}
-__name(commerce, "commerce");
-
 // ../src/format.mjs
 var esc = /* @__PURE__ */ __name((x) => String(x ?? "").replace(
   /[&<>"']/g,
@@ -856,9 +232,9 @@ var privatePaths = [
   "/pesanan",
   "/akun"
 ];
-function basket(path, ps, flags3) {
+function basket(path2, ps, flags3) {
   const [rfq, cart, checkout, receipt, account] = privatePaths.map(
-    (p) => path === p
+    (p) => path2 === p
   );
   const enabled2 = rfq ? flags3.rfq : flags3.retail;
   const input = /* @__PURE__ */ __name((k, label, type = "text", ac = "off", required = true) => `<label>${label}<input type="${type}" autocomplete="${ac}" maxlength="180" name="${k}" ${required ? "required" : ""} ${k === "phone" ? 'inputmode="tel" pattern="[+0-9 &#45;]{9,20}" placeholder="08\u2026"' : ""} ${k === "name" ? 'minlength="2"' : ""}></label>`, "input");
@@ -884,7 +260,7 @@ function basket(path, ps, flags3) {
     "Checkout",
     "Lacak pesanan",
     "Pesanan akun"
-  ][privatePaths.indexOf(path)];
+  ][privatePaths.indexOf(path2)];
   let body;
   if (checkout)
     body = form(
@@ -909,7 +285,7 @@ function basket(path, ps, flags3) {
     body = enabled2 ? form(
       input("email", "Email", "email", "email") + input("password", "Kata sandi", "password", "current-password") + consent + '<button type="submit" class="go">Lihat pesanan</button>'
     ) : '<p>Punya kode akses privat? <a href="/pesanan/">Lacak pesanan \u2192</a></p>';
-  return `<section class="checkout" id="basket" data-mode="${path.slice(1)}"><h1>${title}<span>.</span></h1>${account || receipt ? "" : items}<div class="summary">${body}<div id="feedback" role="status"></div><div id="receipt"></div></div>${flags3.retail && !receipt ? '<a href="/pesanan/">Lacak pesanan \u2197</a>' : ""}</section>
+  return `<section class="checkout" id="basket" data-mode="${path2.slice(1)}"><h1>${title}<span>.</span></h1>${account || receipt ? "" : items}<div class="summary">${body}<div id="feedback" role="status"></div><div id="receipt"></div></div>${flags3.retail && !receipt ? '<a href="/pesanan/">Lacak pesanan \u2197</a>' : ""}</section>
  <dialog id="picker" aria-labelledby="pickerTitle"><div><h2 id="pickerTitle">Pilih wilayah</h2><button type="button" class="close" aria-label="Tutup">\xD7</button></div><input type="search" placeholder="Ketik untuk mencari" aria-label="Cari wilayah"><div id="options"></div></dialog>`;
 }
 __name(basket, "basket");
@@ -1101,9 +477,9 @@ var store = {
   sameAs: [ig2]
 };
 var absolute = /* @__PURE__ */ __name((x) => x.startsWith("/") ? root + x : x, "absolute");
-function layout(title, body, path = "/", o = {}) {
-  const url = root + path, desc = e(o.desc || title), head = e(title) + " | ZENGAZ Indonesia";
-  const links = [["Beranda", "/"], ...o.parent || [], [title, path]];
+function layout(title, body, path2 = "/", o = {}) {
+  const url = root + path2, desc = e(o.desc || title), head = e(title) + " | ZENGAZ Indonesia";
+  const links = [["Beranda", "/"], ...o.parent || [], [title, path2]];
   const bc = {
     "@type": "BreadcrumbList",
     itemListElement: links.map(([name, p], i) => ({
@@ -1115,7 +491,7 @@ function layout(title, body, path = "/", o = {}) {
   };
   const schema = {
     "@context": "https://schema.org",
-    "@graph": path === "/" ? [
+    "@graph": path2 === "/" ? [
       org,
       store,
       {
@@ -1128,7 +504,7 @@ function layout(title, body, path = "/", o = {}) {
       ...o.schema || []
     ] : [bc, ...o.schema || []]
   };
-  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${head}</title><meta name="description" content="${desc}"><link rel="canonical" href="${e(url)}"><meta property="og:title" content="${head}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${e(url)}"><meta property="og:image" content="${e(absolute(o.image || art + "social.webp"))}"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="font" type="font/woff2" href="${staticAsset("/assets/barlow.woff2")}" crossorigin><link rel="icon" href="${staticAsset("/favicon.svg")}"><link rel="preload" as="font" type="font/woff2" href="${staticAsset("/assets/archivo.woff2")}" crossorigin><link rel="stylesheet" href="${staticAsset("/assets/site.css")}">${privatePaths.includes(path.replace(/\/$/, "")) ? `<script defer src="${staticAsset("/assets/checkout.js")}"><\/script>` : ""}<script defer src="${staticAsset("/assets/site.js")}"><\/script>${o.noindex ? '<meta name="robots" content="noindex,nofollow">' : `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}<\/script>`}</head><body id="atas">${header}<main id="main">${path === "/" || o.noindex ? "" : `<nav class="crumb" aria-label="Jejak halaman">${links.slice(0, -1).map(([n, p]) => `<a href="${e(p)}">${e(n)}</a> / `).join("")}${e(o.label || title)}</nav>`}${body}</main>${footer}</body></html>`;
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${head}</title><meta name="description" content="${desc}"><link rel="canonical" href="${e(url)}"><meta property="og:title" content="${head}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${e(url)}"><meta property="og:image" content="${e(absolute(o.image || art + "social.webp"))}"><meta name="twitter:card" content="summary_large_image"><link rel="preload" as="font" type="font/woff2" href="${staticAsset("/assets/barlow.woff2")}" crossorigin><link rel="icon" href="${staticAsset("/favicon.svg")}"><link rel="preload" as="font" type="font/woff2" href="${staticAsset("/assets/archivo.woff2")}" crossorigin><link rel="stylesheet" href="${staticAsset("/assets/site.css") + "-g27"}">${privatePaths.includes(path2.replace(/\/$/, "")) ? `<script defer src="${staticAsset("/assets/checkout.js")}"><\/script>` : ""}<script defer src="${staticAsset("/assets/site.js")}"><\/script>${o.noindex ? '<meta name="robots" content="noindex,nofollow">' : `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}<\/script>`}</head><body id="atas">${header}<main id="main">${path2 === "/" || o.noindex ? "" : `<nav class="crumb" aria-label="Jejak halaman">${links.slice(0, -1).map(([n, p]) => `<a href="${e(p)}">${e(n)}</a> / `).join("")}${e(o.label || title)}</nav>`}${body}</main>${footer}</body></html>`;
 }
 __name(layout, "layout");
 var groups = /* @__PURE__ */ __name((ps) => [...new Set(ps.map((p) => p.collection))], "groups");
@@ -1198,18 +574,18 @@ function detail(p, ps) {
   );
 }
 __name(detail, "detail");
-function page(path, all) {
+function page(path2, all) {
   let ps = visible(all);
-  path = path.replace(/\/$/, "") || "/";
-  if (privatePaths.includes(path))
+  path2 = path2.replace(/\/$/, "") || "/";
+  if (privatePaths.includes(path2))
     return layout(
-      privatePaths.indexOf(path) === 0 ? "Penawaran grosir" : path.slice(1),
-      basket(path, ps, all.flags || {}),
-      path + "/",
+      privatePaths.indexOf(path2) === 0 ? "Penawaran grosir" : path2.slice(1),
+      basket(path2, ps, all.flags || {}),
+      path2 + "/",
       { noindex: true }
     );
   const library = [...guides, ...all.articles || []];
-  if (path === "/panduan")
+  if (path2 === "/panduan")
     return layout(
       "Panduan desain dan pemesanan",
       `<section class="prose"><h1>Panduan<span>.</span></h1>${library.map((a2) => `<h2><a href="/panduan/${e(a2.slug)}/">${e(a2.title)} \u2197</a></h2><p>${e(a2.description)}</p>`).join("")}<a href="/faq/">Pertanyaan umum \u2192</a></section>`,
@@ -1218,9 +594,9 @@ function page(path, all) {
         desc: "Baca panduan motif korek api ZENGAZ, cara melihat pasangan foto dan menyiapkan permintaan penawaran toko."
       }
     );
-  const a = library.find((x) => path === "/panduan/" + x.slug);
+  const a = library.find((x) => path2 === "/panduan/" + x.slug);
   if (a)
-    return layout(a.title, article(a), path + "/", {
+    return layout(a.title, article(a), path2 + "/", {
       desc: a.description,
       parent: [["Panduan", "/panduan/"]],
       schema: [
@@ -1235,18 +611,18 @@ function page(path, all) {
         }
       ]
     });
-  if (path === "/")
+  if (path2 === "/")
     return layout("Not Just a Lighter. A Statement.", home(ps), "/", {
       desc: "Jelajahi katalog korek ZENGAZ Indonesia, dari grafis berwarna hingga tekstur metalik. Temukan desain pilihan dan informasi kemitraan.",
       schema: [itemList(ps)]
     });
-  if (/^\/product\/[^/]+$/.test(path)) {
-    let p = ps.find((x) => x.slug === path.split("/")[2]);
+  if (/^\/product\/[^/]+$/.test(path2)) {
+    let p = ps.find((x) => x.slug === path2.split("/")[2]);
     return p ? detail(p, ps) : null;
   }
-  const paged = path.match(/^\/collections\/page\/([1-9][0-9]*)$/);
-  if (paged || /^\/collections(\/[^/]+)?$/.test(path)) {
-    let s = paged ? "" : path.split("/")[2], c = groups(ps).find((c2) => slug(c2) === s);
+  const paged = path2.match(/^\/collections\/page\/([1-9][0-9]*)$/);
+  if (paged || /^\/collections(\/[^/]+)?$/.test(path2)) {
+    let s = paged ? "" : path2.split("/")[2], c = groups(ps).find((c2) => slug(c2) === s);
     if (s && !c) return null;
     const n = paged ? Number(paged[1]) : 1, total = Math.ceil(ps.length / 48);
     if (paged && (n < 2 || n > total)) return null;
@@ -1255,7 +631,7 @@ function page(path, all) {
     return layout(
       c ? "Korek ZENGAZ \xB7 Koleksi " + c : "Katalog korek ZENGAZ" + (paged ? " \xB7 Halaman " + n : ""),
       catalogue(selection, false, c, groups(ps), collections[c]) + pagination,
-      path + "/",
+      path2 + "/",
       {
         schema: [itemList(selection)],
         desc: paged ? "Halaman " + n + " katalog korek ZENGAZ. Mulai dari " + selection[0].name + "." : c ? collections[c] || `Bandingkan desain koleksi ${c} dari ZENGAZ Indonesia.` : "Jelajahi koleksi korek api ZENGAZ Indonesia. Cari motif, kode produk dan foto dari dua sudut.",
@@ -1263,13 +639,13 @@ function page(path, all) {
       }
     );
   }
-  if (path === "/lookbook")
+  if (path2 === "/lookbook")
     return layout("Lookbook", lookbook(ps), "/lookbook/", {
       desc: "Lihat desain korek ZENGAZ dalam foto kampanye Indonesia dan temukan koleksi yang muncul di setiap foto."
     });
   let title, body;
-  const textPage = /* @__PURE__ */ __name((t, inner) => `<section class="prose"><h1>${e(t)}<span>.</span></h1>${inner}<p><a href="/collections/">Jelajahi koleksi \u2192</a></p></section>${path === "/about" ? `<div class="about-art"><img width="1350" height="1090" src="${staticAsset(art + "edit-5.webp")}" srcset="${staticAsset(art + "small-5.webp")} 640w, ${staticAsset(art + "edit-5.webp")} 1350w" sizes="(max-width:700px) 91vw, 40vw" alt="Motif ilustrasi dan grafis ZENGAZ"><a href="/lookbook/">Lihat lookbook ${arrow}</a></div>` : ""}`, "textPage");
-  if (path === "/partnership") {
+  const textPage = /* @__PURE__ */ __name((t, inner) => `<section class="prose"><h1>${e(t)}<span>.</span></h1>${inner}<p><a href="/collections/">Jelajahi koleksi \u2192</a></p></section>${path2 === "/about" ? `<div class="about-art"><img width="1350" height="1090" src="${staticAsset(art + "edit-5.webp")}" srcset="${staticAsset(art + "small-5.webp")} 640w, ${staticAsset(art + "edit-5.webp")} 1350w" sizes="(max-width:700px) 91vw, 40vw" alt="Motif ilustrasi dan grafis ZENGAZ"><a href="/lookbook/">Lihat lookbook ${arrow}</a></div>` : ""}`, "textPage");
+  if (path2 === "/partnership") {
     title = "Kemitraan";
     body = `<section class="b2b-hero"><p class="eyebrow">BUSINESS / INDONESIA</p><h1>KEMITRAAN<span>.</span></h1><p>Jelajahi peluang kemitraan dan pengembangan bisnis bersama ZENGAZ.</p></section><section class="page b2b"><div><h2>Untuk calon mitra</h2><p>Kami membuka komunikasi untuk retailer, wholesaler dan calon mitra bisnis.</p><p>Ketentuan, harga grosir, dan ketersediaan dibahas setelah konfirmasi.</p><p><a href="/penawaran/">Minta penawaran grosir \u2197</a></p><a href="/panduan/permintaan-grosir/">Panduan untuk toko</a></div><form id="b2b" method="post"><p id="paused">Untuk membahas kerja sama, hubungi <a href="https://www.instagram.com/zengaz.id/">@zengaz.id \u2197</a>. Sertakan nama toko, kota, dan jenis koleksi yang diminati.</p><fieldset disabled><h2>Ajukan kemitraan</h2>${[
       ["name", "Nama lengkap", "text"],
@@ -1311,11 +687,11 @@ function page(path, all) {
         '<p>Katalog ditujukan bagi orang dewasa. Permintaan penawaran tidak mengikat. Harga eceran tercantum dalam rupiah. Periksa ongkos kirim dan total sebelum membayar melalui Midtrans. Untuk pembelian grosir, harga dan jumlah minimum mengikuti penawaran tertulis. Pengiriman memerlukan persetujuan pengangkut.</p><p>Untuk pembatalan, pengembalian atau keluhan, kirim nomor referensi melalui <a href="/contact/">kontak kami</a>. Jangan mengirim balik produk sebelum memperoleh petunjuk pengiriman yang aman. Hak konsumen sesuai ketentuan yang berlaku tetap dilindungi.</p>'
       ]
     };
-    let p = pages[path.slice(1)];
+    let p = pages[path2.slice(1)];
     if (!p) return null;
     [title, body] = [p[0], textPage(p[0], p[1])];
   }
-  return layout(title, body, path + "/", {
+  return layout(title, body, path2 + "/", {
     desc: excerpt(body)
   });
 }
@@ -1340,9 +716,9 @@ var routes2 = /* @__PURE__ */ __name((ps) => [
   ...groups(visible(ps)).map((c) => "/collections/" + slug(c)),
   ...visible(ps).map((p) => "/product/" + p.slug)
 ], "routes");
-function render(path, ps) {
-  const k = path.replace(/\/$/, "") + "/", opt = ps.meta?.[k] || {};
-  let h = page(path, ps);
+function render(path2, ps) {
+  const k = path2.replace(/\/$/, "") + "/", opt = ps.meta?.[k] || {};
+  let h = page(path2, ps);
   if (!h) return null;
   if (opt.title)
     h = h.replace(/<title>.*?<\/title>/, () => `<title>${e(opt.title)}</title>`).replace(
@@ -1379,13 +755,681 @@ var sitemap = /* @__PURE__ */ __name((ps) => {
   const items = visible(ps);
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${routes2(
     ps
-  ).map((path) => {
-    const k = path === "/" ? "/" : path + "/", m = ps.meta?.[k], p = items.find((x) => prod(x) === k), a = ps.articles?.find((x) => path === "/panduan/" + x.slug);
+  ).map((path2) => {
+    const k = path2 === "/" ? "/" : path2 + "/", m = ps.meta?.[k], p = items.find((x) => prod(x) === k), a = ps.articles?.find((x) => path2 === "/panduan/" + x.slug);
     if (m?.omitSitemap || m?.noindex || m?.canonical && m.canonical !== k || p && !p.indexable)
       return "";
     return `<url><loc>${root + k}</loc>${a?.updated ? "<lastmod>" + e(a.updated) + "</lastmod>" : ""}${(p?.images || []).map((i) => `<image:image><image:loc>${e(absolute(i.src))}</image:loc></image:image>`).join("")}</url>`;
   }).join("")}</urlset>`;
 }, "sitemap");
+
+// ../src/global.mjs
+var base = "/global-catalogue/";
+var origin = "https://zengaz.id";
+var e2 = /* @__PURE__ */ __name((v) => String(v ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"), "e");
+var path = /* @__PURE__ */ __name((m) => base + m.id.toLowerCase() + "/", "path");
+var img2 = /* @__PURE__ */ __name((x) => "/assets/g27/" + Number(x) + ".webp", "img");
+var intro = "Katalog internasional ZENGAZ menampilkan rangkaian model, desain, dan kemasan dari koleksi global. Ketersediaan produk di Indonesia dapat berbeda.";
+var unique = /* @__PURE__ */ __name((a) => [...new Set(a.filter(Boolean))], "unique");
+var assets = /* @__PURE__ */ __name((m) => [m.image, ...m.entries.flatMap((a) => a.images)], "assets");
+var nav2 = /* @__PURE__ */ __name((html) => html.replaceAll('<a href="/lookbook/">Lookbook</a>', '<a href="/lookbook/">Lookbook</a><a href="' + base + '">Katalog Global</a>'), "nav");
+var extend = /* @__PURE__ */ __name((xml, ms) => ms.length ? xml.replace("</urlset>", [base, ...ms.map(path)].map((u) => "<url><loc>" + origin + u + "</loc></url>").join("") + "</urlset>") : xml, "extend");
+var photo = /* @__PURE__ */ __name((x, name, priority = false) => `<img src="${img2(x)}" alt="${e2(name)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`, "photo");
+function card2(m) {
+  const tags = unique(m.entries.flatMap((a) => [a.pack, a.title, a.article]));
+  return `<a class="gc" href="${path(m)}" data-tags="${e2([m.name, m.code, ...tags].join(" "))}" data-cat="${e2(m.category)}"><div>${photo(m.image, m.name)}</div><small>${e2(m.code || m.category)} \xB7 ${m.entries.length} lembar</small><h3>${e2(m.name)} \u2197</h3></a>`;
+}
+__name(card2, "card");
+function entry(a, m) {
+  const label = e2(a.title), first = a.images.length >= 5 && a.page !== 43;
+  return `<article id="p${Number(a.page)}" data-tags="${e2([a.pack, a.title, a.article].join(" "))}"><div><small>2027 / HLM. ${Number(a.page)}</small><h2>${label}</h2><p>${e2(a.caption)}</p>
+${[["Kemasan", a.pack], ["Ukuran", a.size], ["Artikel", !a.warning && a.article], ["Isi", a.quantity && a.quantity + " pcs"], ["Inner", a.inner], ["Karton", a.carton && a.carton + " pcs"]].map(([k, v]) => v ? `<div class="gline"><span>${k}</span><b>${e2(v)}</b></div>` : "").join("")}
+${a.warning ? "<p>Identitas atau rincian kemasan masih dalam verifikasi.</p>" : ""}</div>
+<div class="gphotos">${a.images.map((x, i) => `<button type="button" class="${i === 0 && first ? "gwide" : ""}" aria-label="Perbesar ${label} \xB7 ${i + 1}">${photo(x, m.name + " \u2014 " + a.title + " \xB7 " + (i + 1))}</button>`).join("")}</div></article>`;
+}
+__name(entry, "entry");
+function globalPage(url, ms, preview = false) {
+  if (!ms.length) return null;
+  const m = ms.find((x) => path(x) === url);
+  if (!m && url !== base) return null;
+  const title = m ? m.seo || [m.name, m.code].filter(Boolean).join(" \xB7 ") : "Katalog Global ZENGAZ 2027";
+  const description = m?.description || intro;
+  const picks = m ? [m.image] : ms.slice().sort((a, b) => [664, 461, 238, ...ms.map((x) => x.image)].indexOf(a.image) - [664, 461, 238, ...ms.map((x) => x.image)].indexOf(b.image)).slice(0, 3).map((a) => a.image);
+  const data = m ? m.entries : ms;
+  const body = `<section class="g27"><div class="gbanner"><div><small>ZENGAZ / 2027 &nbsp; + &nbsp; ${e2(m?.code || m?.category || "GLOBAL EDITION")}</small><h1>${m ? e2(m.name) : "KATALOG<br>GLOBAL"}<em>.</em></h1><p>${e2(description)}</p><a href="${m ? base : "/collections/"}">${m ? "\u2190 Semua model" : "Koleksi Indonesia \u2197"}</a></div><div class="gstage">${picks.map((x) => photo(x, ms.find((o) => o.image === x)?.name, true)).join("")}</div></div>
+<div class="gbar"><h2>${m ? "Detail & koleksi" : "Jelajahi katalog"}</h2><input type="search" id="gsearch" placeholder="${m ? "Seri, artikel, kemasan" : "Model, kode, seri, artikel"}" aria-label="Cari katalog global">
+<select aria-label="Filter katalog" id="gfilter"><option value="">${m ? "Semua kemasan" : "Semua kategori"}</option>${unique(data.map((a) => m ? a.pack : a.category)).map((x) => "<option>" + e2(x) + "</option>").join("")}</select></div>
+<p id="gempty" hidden role="status">Tidak ada hasil. Coba kata lain atau hapus filter.</p>
+${m ? m.entries.map((a) => entry(a, m)).join("") : `<div class="ggrid">${ms.map(card2).join("")}</div>`}
+${m ? `<div class="gfoot"><p>${intro}</p><a href="/collections/">Lihat koleksi Indonesia \u2197</a></div><div class="ggrid">${ms.filter((x) => x !== m && x.category === m.category).slice(0, 4).map(card2).join("")}</div>` : ""}
+<dialog id="gzoom" aria-label="Detail foto"><button type="button">Tutup \xD7</button><img alt=""><p></p></dialog></section>`;
+  return nav2(layout(title, body, url, { desc: description, noindex: preview, image: img2(picks[0]), parent: m ? [["Katalog Global", base]] : [], schema: [{ "@type": m ? "WebPage" : "CollectionPage", name: title, url: origin + url }] })).replace("</head>", '<link rel="stylesheet" href="/assets/global27.css"><script defer src="/assets/global27.js"><\/script></head>');
+}
+__name(globalPage, "globalPage");
+
+// ../src/region-index.mjs
+var region_index_default = { "11": ["Aceh", "b8c6360ce3bacab3f512782adb8fe8ed18abfffc16615fce9825e2303bfbbecb"], "12": ["Sumatera Utara", "2c086fd6949c3df3adddc3659fbfdf5cc3ca335f2275b991e24f7a065df3d088"], "13": ["Sumatera Barat", "f694bdea3c7d27e99eb9234565aad5cd6293aa4809d89019b90ed947a46ab384"], "14": ["Riau", "9ed8300828666bbe69567832f4917b8c25d91379eeeebadfadc0a1027d9b8c8c"], "15": ["Jambi", "8216c0132d08a66aebb935f42a9812bb57439bf169551b65cfd2274c190f7c0e"], "16": ["Sumatera Selatan", "19544c2ea462f73f338e0474e5abd9cba8acf1ae268f0ce052e353906056b87a"], "17": ["Bengkulu", "be9a903558c196a51c445b521bc6b797396679924f8c7119c8ddea25b2b3b340"], "18": ["Lampung", "50a6a813904b54a2a5d843d3cdd22ebac9476e384c06002ef57eece746958b9e"], "19": ["Kepulauan Bangka Belitung", "f79cf13f163b695a29a3074bf9a052ad44f08a7af57e1aac707b6812aa24a90d"], "21": ["Kepulauan Riau", "d397b077fc3631a8fb7db01aec6e40fd624c8eb2883fbd60aeb02cddbd3edaf5"], "31": ["Daerah Khusus Ibukota Jakarta", "acb96589356b8497de3661e10ea2cfe925570185b524ed90a8071536815b6271"], "32": ["Jawa Barat", "d40b83e2215687036dc12e78604d4a5f520bc258597d4a3d5ec672880617ca81"], "33": ["Jawa Tengah", "cb2cc0d880fb0ddb026717e0e1d3dd3c69a78c5cb638a7ee5e7398048511e4b0"], "34": ["Daerah Istimewa Yogyakarta", "5f528917957af1951a8f2fc9ea43b5ec353bc72f42f0ac4975402c85d942c9a5"], "35": ["Jawa Timur", "1100d66b4edab019211a094331e152f9d3801a9f1ce1418965a5e1ec10e7c01e"], "36": ["Banten", "4aa2061abf976e8154dd527b6ec187c4ed13d47773bb2e51d9d304beb525f27a"], "51": ["Bali", "5732ea4527668b8eb6388d926638bb5dd9d058bd49e81e15cd5372282ab942bb"], "52": ["Nusa Tenggara Barat", "a1ac9ebea6407e51fe31f5b6de3d42f64a5855a4cef50c9bc7f5deae073f93f1"], "53": ["Nusa Tenggara Timur", "a7b59ce58b8e7cdd7516b82413f591dc235c2b725a5f0494d9988e8541ac2bfa"], "61": ["Kalimantan Barat", "f9e3d01a5a3ca26d75719b4a99fc7d607aae8dd1ace01108924293a0a0f67317"], "62": ["Kalimantan Tengah", "f089489a3459cf8fae6ee2881da0ce88cfbaf327eab1f3865a2ea237a240721f"], "63": ["Kalimantan Selatan", "8fa828be219d32f59bc03fadc87c811b4503a3a7aae0f0b4d95f2ad8213b708d"], "64": ["Kalimantan Timur", "6bffbdd22444f4afcccb7c9306f40e258b92fa37355a11461bc97276b91f2cfb"], "65": ["Kalimantan Utara", "9e96cd9f565bddfa735c7708902ba70ce0c4e7fc5eded1add6bdfe05f33dcd55"], "71": ["Sulawesi Utara", "b7693144038ebf7595d19e48dba404a785a67a6b16d2480abdd1d79def862697"], "72": ["Sulawesi Tengah", "1dcb475e3f501901daa5be49fd2b208ccbb79518f9afc802e7ef10976071bcc2"], "73": ["Sulawesi Selatan", "414cb40e4ca56760b162649047a8bd73ee9942f97e974ae86a112f4377d32f05"], "74": ["Sulawesi Tenggara", "9cef5fcd73a458c1855413a12ed396ae0e5f9eeac7e4f9ccc84062b2abdbbe5a"], "75": ["Gorontalo", "2968eecead7de838e1aab956a86c0ffd804fd814f1b7322fae085689203660fc"], "76": ["Sulawesi Barat", "77b7ecba04864dee91f9d549f6b7f2dd2e770dddf43cadb0733e4ad7e43e3f55"], "81": ["Maluku", "f1f9f0f7df4114e11441b9265fba90e3cd6fec9aab3df2a830cbfa56f97a169b"], "82": ["Maluku Utara", "508b35397494dccad59bf3f6a7815295a16e98f349e4524132fbcb1114547f88"], "91": ["Papua", "348eecabc6d7ba05a9f2e8cff823fd672558f8ec051bc61e8836bb7b2c6c3b3f"], "92": ["Papua Barat", "9b31428e7880b82e24bc65320367e992513dcade9d83122e05478936eb89fe8e"], "93": ["Papua Selatan", "4a49eee625b8dcc159ca35c0ffa8c776045587724514a6d324dbabd66ab5e7a6"], "94": ["Papua Tengah", "bb7130cdcde71d4a90f1c522ae22f1db51023d221599e1fe2ef8b6a27c18649f"], "95": ["Papua Pegunungan", "ec6abdb81a3abf2d7dfa6a0eb2bb6ead4d8a0078e31a3aa1f8c1955b944df1c9"], "96": ["Papua Barat Daya", "0d5761feedea005f311316c60139493fb8fcf03fc18e57bfe6dcc65d964718b6"] };
+
+// ../src/regions.mjs
+async function region(env, origin2, b) {
+  const code = b.villageCode;
+  if (typeof code !== "string" || !/^\d\d\.\d\d\.\d\d\.\d{4}$/.test(code))
+    throw Error("Village");
+  const province = code.slice(0, 2);
+  const entry2 = region_index_default[province];
+  if (!entry2 || b.province !== entry2[0]) throw Error("Province");
+  const r = await env.ASSETS.fetch(
+    new Request(new URL("/assets/regions/" + province + ".json", origin2))
+  );
+  if (!r.ok) throw Error("Dataset");
+  const bytes = await r.arrayBuffer();
+  const digest = Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+    (n) => n.toString(16).padStart(2, "0")
+  ).join("");
+  if (digest !== entry2[1]) throw Error("Dataset revision");
+  const tree = JSON.parse(new TextDecoder().decode(bytes));
+  let parent = province;
+  for (const [end, label] of [
+    [5, "city"],
+    [8, "district"],
+    [13, "village"]
+  ]) {
+    const row = tree[parent]?.find(([id]) => id === code.slice(0, end));
+    if (!row || b[label] !== row[1] || end === 13 && row[2] !== b.postcode)
+      throw Error("Region mismatch");
+    parent = row[0];
+  }
+}
+__name(region, "region");
+
+// ../src/gateway.mjs
+var json = /* @__PURE__ */ __name((x, status = 200) => new Response(JSON.stringify(x), {
+  status,
+  headers: {
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "noindex, nofollow"
+  }
+}), "json");
+var hits = /* @__PURE__ */ new Map();
+async function limited(req, env, group) {
+  const key = group + "-" + (req.headers.get("cf-connecting-ip") || "local");
+  if (env.THROTTLE) return !(await env.THROTTLE.limit({ key })).success;
+  const now = Date.now();
+  if (hits.size >= 5e3) {
+    for (const [k, x2] of hits) if (x2.until <= now) hits.delete(k);
+  }
+  if (hits.size >= 5e3 && !hits.has(key)) return true;
+  let x = hits.get(key);
+  if (!x || x.until <= now) {
+    x = { until: now + 6e4, n: 0 };
+    hits.set(key, x);
+  }
+  return ++x.n > (group === "admin" ? 180 : 10);
+}
+__name(limited, "limited");
+async function bounded(request, max) {
+  if (Number(request.headers.get("content-length") || 0) > max)
+    throw Error("size");
+  let stream = request.body?.getReader(), data = new Uint8Array(max), n = 0;
+  if (!stream) return data.slice(0, 0);
+  for (; ; ) {
+    let { done, value } = await stream.read();
+    if (done) break;
+    if (n + value.length > max) {
+      await stream.cancel();
+      throw Error("size");
+    }
+    data.set(value, n);
+    n += value.length;
+  }
+  return data.slice(0, n);
+}
+__name(bounded, "bounded");
+function validImage(bytes) {
+  const tag = /* @__PURE__ */ __name((i) => String.fromCharCode(...bytes.slice(i, i + 4)), "tag");
+  if (bytes.length < 30 || bytes.length > 2e6 || tag(0) !== "RIFF" || tag(8) !== "WEBP" || tag(12) !== "VP8 ")
+    return false;
+  const d = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
+  const size = d.getUint32(16, true), w = d.getUint16(26, true) & 16383, h = d.getUint16(28, true) & 16383;
+  return d.getUint32(4, true) + 8 === bytes.length && size + size % 2 + 20 === bytes.length && bytes[23] === 157 && bytes[24] === 1 && bytes[25] === 42 && w > 0 && h > 0 && w <= 1600 && h <= 1600;
+}
+__name(validImage, "validImage");
+var tables = "products user_roles inventory_balances inventory_movements warehouses partnership_inquiries price_history site_settings audit_logs stocktake_sessions stocktake_items collections product_images".split(
+  " "
+);
+var commands = "global_save global_workspace manage_trade manage_site save_product batch_products manage_access add_collection add_warehouse record_movement initialize_opening_inventory promote_image submit_count review_count reverse_move".split(
+  " "
+);
+function session(request, env) {
+  const url = env.SUPABASE_URL, key = env.SUPABASE_PUBLISHABLE_KEY;
+  const get = /* @__PURE__ */ __name((n) => request.headers.get("cookie")?.match(new RegExp("(?:^|; *)__Host-zg" + n + "=([^; ]+)"))?.[1] || "", "get");
+  let access = get("a"), refresh = get("r"), changed = false;
+  const send = /* @__PURE__ */ __name((path2, method = "GET", data, token = access) => fetch(url + path2, {
+    method,
+    headers: {
+      apikey: key,
+      ...token ? { authorization: "Bearer " + token } : {},
+      "Content-Type": "application/json"
+    },
+    body: data === void 0 ? void 0 : JSON.stringify(data),
+    redirect: "error"
+  }), "send");
+  const grant = /* @__PURE__ */ __name(async (kind, data) => {
+    const r = await send("/auth/v1/token?grant_type=" + kind, "POST", data, "");
+    if (!r.ok) return false;
+    let v = await r.json();
+    if (!v.access_token || !v.refresh_token) return false;
+    access = v.access_token;
+    refresh = v.refresh_token;
+    changed = true;
+    return true;
+  }, "grant");
+  const reply = /* @__PURE__ */ __name((x, status = 200) => {
+    const res = json(x, status);
+    if (changed)
+      for (const [n, v, ttl] of [
+        ["a", access, 3600],
+        ["r", refresh, 28800]
+      ])
+        res.headers.append(
+          "Set-Cookie",
+          `__Host-zg${n}=${v}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${v ? ttl : 0}`
+        );
+    return res;
+  }, "reply");
+  async function call(...args) {
+    if (!access && (!refresh || !await grant("refresh_token", { refresh_token: refresh })))
+      return json({}, 401);
+    let r = await send(...args);
+    if (r.status === 401 && refresh && await grant("refresh_token", { refresh_token: refresh }))
+      r = await send(...args);
+    return r;
+  }
+  __name(call, "call");
+  return {
+    call,
+    reply,
+    grant,
+    clear() {
+      access = refresh = "";
+      changed = true;
+    }
+  };
+}
+__name(session, "session");
+async function gateway(request, env, p) {
+  const u = new URL(request.url), method = request.method;
+  if (method !== "POST") return json({}, 405);
+  if (request.headers.get("origin") !== u.origin) return json({}, 403);
+  if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY) return json({}, 503);
+  if (await limited(
+    request,
+    env,
+    p === "/api/login" ? "login" : p === "/api/upload" ? "media" : "admin"
+  ))
+    return json({}, 429);
+  const s = session(request, env);
+  try {
+    if (p === "/api/upload") {
+      const filename = crypto.randomUUID() + ".webp", code = u.searchParams.get("sku"), caption = u.searchParams.get("label");
+      if (!env.SUPABASE_SERVICE_ROLE_KEY) return json({}, 503);
+      if (request.headers.get("content-type") !== "image/webp")
+        return json({}, 415);
+      if (!/^(ZG|CL)-[0-9]{4,}$/.test(code) || !caption?.trim() || caption.length > 120)
+        return json({}, 400);
+      let user = await s.call("/auth/v1/user");
+      if (!user.ok) return s.reply({}, 401);
+      const { id } = await user.json();
+      const role = await s.call(
+        "/rest/v1/user_roles?select=role&user_id=eq." + encodeURIComponent(id)
+      );
+      if (!role.ok || !["OWNER", "CATALOGUE_ADMIN"].includes((await role.json())[0]?.role))
+        return s.reply({}, 403);
+      let bytes = await bounded(request, 2e6);
+      if (!validImage(bytes)) return s.reply({}, 415);
+      const key = env.SUPABASE_SERVICE_ROLE_KEY, headers = { apikey: key, authorization: "Bearer " + key }, path3 = env.SUPABASE_URL + "/storage/v1/object/zg-private/" + filename;
+      const upload = await fetch(path3, {
+        method: "POST",
+        body: bytes,
+        headers: { ...headers, "Content-Type": "image/webp" }
+      });
+      if (!upload.ok) return s.reply({}, 503);
+      const attach = await fetch(
+        env.SUPABASE_URL + "/rest/v1/rpc/attach_media",
+        {
+          method: "POST",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify({ account: id, code, filename, caption })
+        }
+      );
+      if (!attach.ok) {
+        await fetch(path3, { method: "DELETE", headers });
+        return s.reply({}, 503);
+      }
+      return s.reply({ ok: true });
+    }
+    if (request.headers.get("content-type")?.split(";")[0] !== "application/json")
+      return json({}, 415);
+    const data = JSON.parse(
+      new TextDecoder().decode(await bounded(request, 16e4))
+    );
+    if (p === "/api/login") {
+      if (typeof data.email !== "string" || typeof data.password !== "string" || data.email.length > 320 || data.password.length > 1024)
+        return json({}, 400);
+      return await s.grant("password", {
+        email: data.email,
+        password: data.password
+      }) ? s.reply({ ok: true }) : json({}, 401);
+    }
+    if (p === "/api/logout") {
+      let ok = false;
+      try {
+        ok = (await s.call("/auth/v1/logout?scope=local", "POST")).ok;
+      } finally {
+        s.clear();
+      }
+      return s.reply({ ok }, ok ? 200 : 401);
+    }
+    if (p === "/api/me") {
+      let r2 = await s.call("/auth/v1/user");
+      return r2.ok ? s.reply({ id: (await r2.json()).id }) : s.reply({}, 401);
+    }
+    if (p !== "/api/admin") return json({}, 404);
+    let { path: path2, verb, body } = data;
+    if (typeof path2 !== "string" || path2.length > 1500 || !/^[a-z_/]+(?:\?[^#\s]*)?$/.test(path2))
+      return json({}, 400);
+    let [table] = path2.split("?");
+    if (!(verb === "GET" && tables.includes(table) || verb === "POST" && path2.startsWith("rpc/") && commands.includes(path2.slice(4)) || verb === "PATCH" && /^(site_settings\?key=eq\.stock_visibility|partnership_inquiries\?id=eq\.[0-9a-f-]{36})$/.test(
+      path2
+    )))
+      return json({}, 403);
+    let r = await s.call(
+      "/rest/v1/" + path2,
+      verb,
+      verb === "GET" ? void 0 : body
+    );
+    if (!r.ok) {
+      let err = await r.json().catch(() => ({}));
+      return s.reply(
+        {
+          error: err.code === "P0001" ? String(err.message).slice(0, 150) : "Operasi ditolak"
+        },
+        r.status
+      );
+    }
+    let t = await r.text();
+    return s.reply(t ? JSON.parse(t) : null);
+  } catch (e3) {
+    if (p === "/api/logout") s.clear();
+    return s.reply(
+      {},
+      e3.message === "size" ? 413 : e3 instanceof SyntaxError ? 400 : 503
+    );
+  }
+}
+__name(gateway, "gateway");
+async function media(request, env) {
+  const p = new URL(request.url).pathname, name = p.split("/").pop();
+  if (!/^[0-9a-f-]{36}\.webp$/.test(name) || !env.SUPABASE_SERVICE_ROLE_KEY)
+    return json({}, 404);
+  const key = env.SUPABASE_SERVICE_ROLE_KEY, headers = { apikey: key, authorization: "Bearer " + key };
+  const r = await fetch(
+    env.SUPABASE_URL + "/rest/v1/product_images?select=sku,products!inner(status)&src=eq." + encodeURIComponent(p),
+    { headers }
+  );
+  if (!r.ok) return json({}, 503);
+  const row = (await r.json())[0];
+  if (!row) return json({}, 404);
+  if (row.products.status !== "published") {
+    let auth = await session(request, env).call(
+      "/rest/v1/product_images?select=sku&src=eq." + encodeURIComponent(p)
+    );
+    if (!auth.ok || !(await auth.json()).length) return json({}, 404);
+  }
+  const blob = await fetch(
+    env.SUPABASE_URL + "/storage/v1/object/authenticated/zg-private/" + name,
+    { headers }
+  );
+  return blob.ok ? new Response(blob.body, {
+    headers: {
+      "Content-Type": "image/webp",
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex"
+    }
+  }) : json({}, 404);
+}
+__name(media, "media");
+
+// ../src/payment.mjs
+var channels = {
+  other_qris: "QRIS",
+  bca_va: "BCA Virtual Account",
+  echannel: "Mandiri Bill Payment",
+  bni_va: "BNI Virtual Account",
+  bri_va: "BRI Virtual Account",
+  permata_va: "Permata Virtual Account",
+  cimb_va: "CIMB Virtual Account",
+  bsi_va: "BSI Virtual Account",
+  gopay: "GoPay",
+  shopeepay: "ShopeePay"
+};
+function enabled(env) {
+  return Object.fromEntries(
+    Object.entries(channels).filter(
+      ([key]) => (env.MIDTRANS_METHODS || "").split(",").map((x) => x.trim()).includes(key)
+    )
+  );
+}
+__name(enabled, "enabled");
+function live(env) {
+  return env.PAYMENT_MODE === "production" && !!env.MIDTRANS_PRODUCTION_KEY?.startsWith("Mid-server-") && [
+    "MERCHANT_APPROVED",
+    "CATEGORY_APPROVED",
+    "SHIPPING_APPROVED",
+    "LEGAL_APPROVED",
+    "OWNER_LIVE_APPROVAL"
+  ].every((k) => env[k] === "true");
+}
+__name(live, "live");
+var encoder = new TextEncoder();
+async function signatureOK(d, key) {
+  if (!key || !/^\d{3}$/.test(d.status_code) || !/^[a-f0-9]{128}$/.test(d.signature_key))
+    return false;
+  const expected = new Uint8Array(
+    await crypto.subtle.digest(
+      "SHA-512",
+      encoder.encode(d.order_id + d.status_code + d.gross_amount + key)
+    )
+  );
+  let diff = 0;
+  for (let i = 0; i < expected.length; i++)
+    diff |= expected[i] ^ parseInt(d.signature_key.slice(i * 2, i * 2 + 2), 16);
+  return diff === 0;
+}
+__name(signatureOK, "signatureOK");
+function normalize(d, id) {
+  if (d.order_id !== id || d.currency !== "IDR" || !/^\d{1,9}(\.00)?$/.test(d.gross_amount) || !d.transaction_id)
+    throw Error("Invalid status");
+  const state = d.transaction_status;
+  const paid = ["settlement", "capture"].includes(state) && String(d.status_code) === "200" && (d.fraud_status === "accept" || !d.fraud_status && state === "settlement");
+  return {
+    op: "provider",
+    id,
+    transaction: d.transaction_id,
+    amount: Number(d.gross_amount),
+    status: paid ? "paid" : {
+      expire: "expired",
+      cancel: "cancelled",
+      deny: "denied",
+      pending: "pending",
+      refund: "refunded",
+      partial_refund: "refund_review",
+      failure: "denied"
+    }[state] || "review"
+  };
+}
+__name(normalize, "normalize");
+function provider(env) {
+  const prod2 = live(env), key = prod2 ? env.MIDTRANS_PRODUCTION_KEY : env.MIDTRANS_SANDBOX_KEY;
+  if (!prod2 && (env.PAYMENT_MODE !== "sandbox" || !key?.startsWith("SB-Mid-server-") || env.TEST_ELIGIBLE !== "true"))
+    throw Error("Disabled");
+  const suffix = prod2 ? "midtrans.com" : "sandbox.midtrans.com", app = "https://app." + suffix;
+  async function send(url, body) {
+    const r = await fetch(url, {
+      redirect: "error",
+      signal: AbortSignal.timeout(1e4),
+      method: body ? "POST" : "GET",
+      headers: {
+        Authorization: "Basic " + btoa(key + ":"),
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: body ? JSON.stringify(body) : void 0
+    });
+    if (!r.ok) throw Error("Provider");
+    return r.json();
+  }
+  __name(send, "send");
+  return {
+    verify: /* @__PURE__ */ __name((d) => signatureOK(d, key), "verify"),
+    async create(t) {
+      if (!Object.hasOwn(enabled(env), t.method)) throw Error("Method");
+      const minutes = Math.min(
+        25,
+        Math.floor((Date.parse(t.deadline) - Date.now()) / 6e4) - 1
+      );
+      if (!(minutes >= 1)) throw Error("Expired");
+      const d = await send(app + "/snap/v1/transactions", {
+        enabled_payments: [t.method],
+        callbacks: {
+          finish: "https://" + (prod2 ? "zengaz.id" : env.TEST_HOST) + "/pesanan/"
+        },
+        transaction_details: { order_id: t.id, gross_amount: t.total },
+        expiry: { unit: "minutes", duration: minutes }
+      });
+      if (new URL(d.redirect_url).origin !== app)
+        throw Error("Unexpected host");
+      return d.redirect_url;
+    },
+    async status(id, expire = false) {
+      const base2 = "https://api." + suffix + "/v2/" + encodeURIComponent(id);
+      if (expire) await send(base2 + "/expire", {});
+      return normalize(await send(base2 + "/status"), id);
+    }
+  };
+}
+__name(provider, "provider");
+
+// ../src/commerce.mjs
+var idPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+function flags(env, url) {
+  const site = env.TURNSTILE_SITE_KEY;
+  const permitted = !!(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && site && env.TURNSTILE_SECRET_KEY && env.PRIVACY_APPROVED === "true");
+  const methods = enabled(env);
+  const production = permitted && live(env) && url.origin === "https://zengaz.id";
+  const sandbox = permitted && url.hostname === env.TEST_HOST && !["zengaz.id", "www.zengaz.id"].includes(url.hostname) && env.INDEX_PUBLIC !== "true" && env.PAYMENT_MODE === "sandbox" && env.TEST_ELIGIBLE === "true" && !!env.MIDTRANS_SANDBOX_KEY?.startsWith("SB-Mid-server-");
+  const payments = !!((production || sandbox) && env.TRADE_ACTOR);
+  return {
+    site,
+    methods,
+    payments,
+    live: production,
+    retail: !!(payments && permitted && Object.keys(methods).length && lanes(env).length),
+    rfq: permitted && env.RFQ_ENABLED === "true"
+  };
+}
+__name(flags, "flags");
+function lanes(env) {
+  try {
+    return JSON.parse(env.SHIPPING_LANES).filter(
+      (l) => l.approved === true && l.mode === env.PAYMENT_MODE && l.reference?.trim() && Date.parse(l.until) > Date.now() && l.service?.trim() && Number.isInteger(l.fee) && l.fee >= 0 && l.fee < 1e8 && Number.isInteger(l.maxUnits) && Array.isArray(l.skus)
+    );
+  } catch {
+    return [];
+  }
+}
+__name(lanes, "lanes");
+function route(env, c, lines) {
+  const lane = lanes(env).find(
+    (l) => l.postcode === c.postcode && (!l.villageCodes || l.villageCodes.includes(c.villageCode)) && ["province", "city", "district"].every(
+      (k) => c[k] && l[k]?.trim().toLowerCase() === c[k].trim().toLowerCase()
+    ) && lines.every((x) => l.skus.includes(x.sku)) && lines.reduce((n, x) => n + x.qty, 0) <= l.maxUnits
+  );
+  if (!lane) throw Error("Destination");
+  return { shipping: lane.fee, service: lane.service };
+}
+__name(route, "route");
+function payload(b, op, env) {
+  const contact = {};
+  for (const k of [
+    "name",
+    "phone",
+    "email",
+    "address",
+    "postcode",
+    "notes",
+    "company",
+    "province",
+    "village",
+    "villageCode",
+    "city",
+    "district"
+  ])
+    contact[k] = typeof b[k] === "string" ? b[k].trim().slice(0, 180) : "";
+  if (op !== "estimate" && b.consent !== "on" || !Array.isArray(b.lines) || !b.lines.length || b.lines.length > 50 || !idPattern.test(b.ticket) || !/^\d{5}$/.test(contact.postcode) || op !== "estimate" && !/^\S+@\S+\.\S+$/.test(contact.email))
+    throw Error();
+  if (op === "order" && (!Object.hasOwn(enabled(env), b.method) || !Number.isSafeInteger(b.expected) || contact.name.length < 2 || contact.address.length < 5 || !/^([+]62|0)8[0-9]{7,12}$/.test(contact.phone.replace(/[ -]/g, ""))))
+    throw Error();
+  const lines = b.lines.map(({ sku: sku2, qty }) => {
+    if (!/^(ZG|CL)-\d{4,}$/.test(sku2) || !Number.isInteger(qty) || qty < 1 || qty > 999)
+      throw Error();
+    return { sku: sku2, qty };
+  });
+  return {
+    op,
+    ticket: b.ticket,
+    lines,
+    contact,
+    ...op === "quote" ? { shipping: 0 } : route(env, contact, lines),
+    ...op === "order" ? { method: b.method, expected: b.expected } : {}
+  };
+}
+__name(payload, "payload");
+async function commerce(req, env, op) {
+  const u = new URL(req.url), ok = flags(env, u), hook = op === "notify", job = op === "sweep";
+  if (req.method !== "POST") return json({}, 405);
+  if (!hook && !job && req.headers.get("origin") !== u.origin)
+    return json({}, 403);
+  if (!req.headers.get("content-type")?.startsWith("application/json"))
+    return json({}, 415);
+  if (!ok.retail && !(ok.payments && ["notify", "read", "sweep", "reconcile", "expire", "cancel"].includes(op)) && !(ok.rfq && ["quote", "read"].includes(op)))
+    return json({}, 503);
+  if (!hook && await limited(req, env, "trade/" + op)) return json({}, 429);
+  const key = env.SUPABASE_SERVICE_ROLE_KEY;
+  const rpc = /* @__PURE__ */ __name(async (d) => {
+    const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/service_trade", {
+      method: "POST",
+      redirect: "error",
+      headers: {
+        apikey: key,
+        authorization: "Bearer " + key,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ d: { ...d, actor: env.TRADE_ACTOR || null } })
+    });
+    if (!r.ok) throw Error("Conflict");
+    return r.json();
+  }, "rpc");
+  try {
+    const b = JSON.parse(new TextDecoder().decode(await bounded(req, 2e4)));
+    if (["estimate", "order", "quote"].includes(op))
+      await region(env, u.origin, b);
+    if (op === "estimate") return json(await rpc(payload(b, op, env)));
+    if (job) {
+      if (!env.JOB_TOKEN || req.headers.get("authorization") !== "Bearer " + env.JOB_TOKEN)
+        return json({}, 403);
+      return json(await rpc({ op }));
+    }
+    if (hook) {
+      const pay = provider(env);
+      if (!idPattern.test(b.order_id) || !await pay.verify(b))
+        return json({}, 403);
+      const event = await pay.status(b.order_id);
+      if (event.amount !== Number(b.gross_amount) || event.transaction !== b.transaction_id)
+        return json({}, 409);
+      await rpc(event);
+      return json({ ok: true });
+    }
+    if (["reconcile", "expire", "convert"].includes(op)) {
+      const s = session(req, env), res = await s.call("/rest/v1/rpc/manage_trade", "POST", {
+        d: { op: "list" }
+      });
+      if (!res.ok || !idPattern.test(b.id)) return s.reply({}, 403);
+      const t = (await res.json()).trades.find((x) => x.id === b.id);
+      if (!t) return s.reply({}, 404);
+      if (op === "convert") {
+        const lane = route(env, t.contact, t.lines), method = Object.keys(ok.methods)[0];
+        if (t.shipping !== lane.shipping) return s.reply({}, 409);
+        const ticket = crypto.randomUUID();
+        await rpc({ op, id: b.id, ticket, method, ...lane });
+        return s.reply({ url: ticket });
+      }
+      if (t.kind !== "order") return s.reply({}, 409);
+      await rpc(await provider(env).status(b.id, op === "expire"));
+      return s.reply({ ok: true });
+    }
+    if (["quote", "order", "mine"].includes(op)) {
+      const proof = await fetch(
+        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        {
+          method: "POST",
+          body: new URLSearchParams({
+            secret: env.TURNSTILE_SECRET_KEY,
+            response: b["cf-turnstile-response"] || ""
+          })
+        }
+      ).then((r) => r.json());
+      if (!proof.success || proof.hostname !== u.hostname || b.consent !== "on")
+        return json({}, 403);
+      const data = op === "mine" ? { op } : payload(b, op, env);
+      if (op === "mine" || op === "order" && b.password) {
+        const auth = await fetch(
+          env.SUPABASE_URL + "/auth/v1/token?grant_type=password",
+          {
+            method: "POST",
+            redirect: "error",
+            headers: {
+              apikey: env.SUPABASE_PUBLISHABLE_KEY,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email: b.email, password: b.password })
+          }
+        );
+        if (!auth.ok) return json({}, 403);
+        const grant = await auth.json();
+        if (!grant.user?.email_confirmed_at) return json({}, 403);
+        data.customer = grant.user.id;
+        await fetch(env.SUPABASE_URL + "/auth/v1/logout?scope=local", {
+          method: "POST",
+          headers: {
+            apikey: env.SUPABASE_PUBLISHABLE_KEY,
+            authorization: "Bearer " + grant.access_token
+          }
+        });
+      }
+      const result = await rpc(data);
+      if (op !== "order" || result.status !== "pending_payment")
+        return json(result);
+      try {
+        const t = await rpc({ op: "claim", ticket: b.ticket });
+        if (t.payment_url) return json({ ...result, url: t.payment_url });
+        const url = await provider(env).create(t);
+        await rpc({ op: "attach", id: t.id, url });
+        return json({ ...result, url });
+      } catch {
+        return json({ ...result, attention: true }, 202);
+      }
+    }
+    if (!idPattern.test(b.ticket)) return json({}, 400);
+    if (["read", "cancel"].includes(op))
+      return json(await rpc({ op, ticket: b.ticket }));
+    if (op === "pay") {
+      const t = await rpc({ op: "claim", ticket: b.ticket });
+      if (t.payment_url) return json({ url: t.payment_url });
+      const url = await provider(env).create(t);
+      await rpc({ op: "attach", url, id: t.id });
+      return json({ url });
+    }
+    return json({}, 404);
+  } catch {
+    return json({}, hook ? 503 : 409);
+  }
+}
+__name(commerce, "commerce");
 
 // [[path]].js
 var defaults = {
@@ -1490,15 +1534,32 @@ async function onRequest(ctx) {
         body: JSON.stringify(data)
       });
       return r.ok ? json({ ok: true }, 201) : json({ error: "Unavailable" }, 503);
-    } catch (e2) {
+    } catch (e3) {
       return json(
         { error: "Invalid request" },
-        e2.message === "size" ? 413 : 400
+        e3.message === "size" ? 413 : 400
       );
     }
   }
   if (p.startsWith("/api/") || p === "/assets/seed.json") return json({}, 404);
   if (!["GET", "HEAD"].includes(request.method)) return json({}, 405);
+  const isGlobal = p === "/global-catalogue" || p.startsWith("/global-catalogue/");
+  const globalAsset = p.startsWith("/assets/g27/");
+  if (p === "/local-global.json" || (isGlobal || globalAsset) && env.GLOBAL_PUBLIC !== "true") return json({}, 404);
+  let models = [];
+  if (configured && env.GLOBAL_PUBLIC === "true" && (globalAsset || (!p.startsWith("/assets/") && !p.startsWith("/admin") && !p.includes(".") || p === "/sitemap.xml"))) {
+    try {
+      const res = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/global_published", { method: "POST", headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" }, body: "{}" });
+      if (res.ok) models = await res.json() || [];
+    } catch {
+      if (isGlobal || globalAsset) return json({}, 503);
+    }
+  }
+  if (globalAsset) {
+    if (!models.some((m) => assets(m).some((x) => p === "/assets/g27/" + x + ".webp"))) return json({}, 404);
+    const file = await ctx.next();
+    return new Response(file.body, { status: file.status, headers: { ...security, "Content-Type": "image/webp", "Cache-Control": "private, max-age=300" } });
+  }
   if (p.startsWith("/assets/images/products/live/")) return media(request, env);
   if (p.startsWith("/assets/") || p === "/favicon.svg" || p === "/admin" || p.startsWith("/admin/")) {
     const response = await ctx.next();
@@ -1565,7 +1626,7 @@ async function onRequest(ctx) {
           updated: x.updated
         });
     const valid = new Set(
-      routes2(ps).map((path) => path === "/" ? path : path + "/")
+      routes2(ps).map((path2) => path2 === "/" ? path2 : path2 + "/")
     );
     for (const a of ps.articles)
       a.links = a.links.map(resolvePath).filter((l) => valid.has(l));
@@ -1592,10 +1653,11 @@ async function onRequest(ctx) {
       return Response.redirect(u.origin + alias + u.search, 308);
     if (!Array.isArray(ps)) throw Error();
     if (p === "/sitemap.xml")
-      return new Response(sitemap(ps), {
+      return new Response(extend(sitemap(ps), models), {
         headers: { ...security, "Content-Type": "application/xml" }
       });
-    let html = render(p, ps);
+    let html = isGlobal ? globalPage(p + "/", models) : render(p, ps);
+    if (html && !isGlobal && models.length) html = nav2(html);
     if (!html)
       return new Response(
         layout(
@@ -1626,7 +1688,7 @@ async function onRequest(ctx) {
 }
 __name(onRequest, "onRequest");
 
-// ../.wrangler/tmp/pages-l9iM17/functionsRoutes-0.21470763885537736.mjs
+// ../.wrangler/tmp/pages-suuWoe/functionsRoutes-0.2585001538667402.mjs
 var routes = [
   {
     routePath: "/:path*",
@@ -1731,7 +1793,7 @@ function parse(str, options) {
   var result = [];
   var key = 0;
   var i = 0;
-  var path = "";
+  var path2 = "";
   var tryConsume = /* @__PURE__ */ __name(function(type) {
     if (i < tokens.length && tokens[i].type === type)
       return tokens[i++].value;
@@ -1776,12 +1838,12 @@ function parse(str, options) {
     if (name || pattern) {
       var prefix = char || "";
       if (prefixes.indexOf(prefix) === -1) {
-        path += prefix;
+        path2 += prefix;
         prefix = "";
       }
-      if (path) {
-        result.push(path);
-        path = "";
+      if (path2) {
+        result.push(path2);
+        path2 = "";
       }
       result.push({
         name: name || key++,
@@ -1794,12 +1856,12 @@ function parse(str, options) {
     }
     var value = char || tryConsume("ESCAPED_CHAR");
     if (value) {
-      path += value;
+      path2 += value;
       continue;
     }
-    if (path) {
-      result.push(path);
-      path = "";
+    if (path2) {
+      result.push(path2);
+      path2 = "";
     }
     var open = tryConsume("OPEN");
     if (open) {
@@ -1839,7 +1901,7 @@ function regexpToFunction(re, keys, options) {
     var m = re.exec(pathname);
     if (!m)
       return false;
-    var path = m[0], index = m.index;
+    var path2 = m[0], index = m.index;
     var params = /* @__PURE__ */ Object.create(null);
     var _loop_1 = /* @__PURE__ */ __name(function(i2) {
       if (m[i2] === void 0)
@@ -1856,7 +1918,7 @@ function regexpToFunction(re, keys, options) {
     for (var i = 1; i < m.length; i++) {
       _loop_1(i);
     }
-    return { path, index, params };
+    return { path: path2, index, params };
   };
 }
 __name(regexpToFunction, "regexpToFunction");
@@ -1868,12 +1930,12 @@ function flags2(options) {
   return options && options.sensitive ? "" : "i";
 }
 __name(flags2, "flags");
-function regexpToRegexp(path, keys) {
+function regexpToRegexp(path2, keys) {
   if (!keys)
-    return path;
+    return path2;
   var groupsRegex = /\((?:\?<(.*?)>)?(?!\?)/g;
   var index = 0;
-  var execResult = groupsRegex.exec(path.source);
+  var execResult = groupsRegex.exec(path2.source);
   while (execResult) {
     keys.push({
       // Use parenthesized substring match if available, index otherwise
@@ -1883,20 +1945,20 @@ function regexpToRegexp(path, keys) {
       modifier: "",
       pattern: ""
     });
-    execResult = groupsRegex.exec(path.source);
+    execResult = groupsRegex.exec(path2.source);
   }
-  return path;
+  return path2;
 }
 __name(regexpToRegexp, "regexpToRegexp");
 function arrayToRegexp(paths, keys, options) {
-  var parts = paths.map(function(path) {
-    return pathToRegexp(path, keys, options).source;
+  var parts = paths.map(function(path2) {
+    return pathToRegexp(path2, keys, options).source;
   });
   return new RegExp("(?:".concat(parts.join("|"), ")"), flags2(options));
 }
 __name(arrayToRegexp, "arrayToRegexp");
-function stringToRegexp(path, keys, options) {
-  return tokensToRegexp(parse(path, options), keys, options);
+function stringToRegexp(path2, keys, options) {
+  return tokensToRegexp(parse(path2, options), keys, options);
 }
 __name(stringToRegexp, "stringToRegexp");
 function tokensToRegexp(tokens, keys, options) {
@@ -1954,12 +2016,12 @@ function tokensToRegexp(tokens, keys, options) {
   return new RegExp(route2, flags2(options));
 }
 __name(tokensToRegexp, "tokensToRegexp");
-function pathToRegexp(path, keys, options) {
-  if (path instanceof RegExp)
-    return regexpToRegexp(path, keys);
-  if (Array.isArray(path))
-    return arrayToRegexp(path, keys, options);
-  return stringToRegexp(path, keys, options);
+function pathToRegexp(path2, keys, options) {
+  if (path2 instanceof RegExp)
+    return regexpToRegexp(path2, keys);
+  if (Array.isArray(path2))
+    return arrayToRegexp(path2, keys, options);
+  return stringToRegexp(path2, keys, options);
 }
 __name(pathToRegexp, "pathToRegexp");
 
@@ -1995,12 +2057,12 @@ function* executeRequest(request) {
     const originalMountMatch = mountMatcher(requestPath);
     const mountMatchResult = originalMountMatch || mountMatcher(normalizedRequestPath);
     if (matchResult && mountMatchResult) {
-      const path = originalMountMatch ? originalMountMatch.path : getOriginalPathPrefix(requestPath, mountMatchResult.path);
+      const path2 = originalMountMatch ? originalMountMatch.path : getOriginalPathPrefix(requestPath, mountMatchResult.path);
       for (const handler of route2.middlewares.flat()) {
         yield {
           handler,
           params: matchResult.params,
-          path
+          path: path2
         };
       }
     }
@@ -2046,10 +2108,10 @@ var pages_template_worker_default = {
       }
       const result = handlerIterator.next();
       if (result.done === false) {
-        const { handler, params, path } = result.value;
+        const { handler, params, path: path2 } = result.value;
         const context = {
           request: new Request(request.clone()),
-          functionPath: path,
+          functionPath: path2,
           next,
           params,
           get data() {
