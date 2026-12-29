@@ -24,6 +24,9 @@ def scan(key):
  page.add_script_tag(path='node_modules/axe-core/axe.min.js')
  audits[key]=page.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.impact,v.nodes.length,v.nodes[0].target])""")
  print('axe',key,audits[key],flush=True)
+def path_ends(selector,suffix):
+ src=page.get_attribute(selector,'src')
+ return bool(src) and src.split('?',1)[0].split('#',1)[0].endswith(suffix)
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=os.getenv('CHROME_PATH') or None,args=['--no-sandbox','--disable-gpu','--disable-dev-shm-usage'])
@@ -62,7 +65,7 @@ try:
   check('CLIC mapping',page.locator('.product:visible').get_attribute('data-sku')=='CL-0037')
   page.click('#clear');page.evaluate('window.scrollTo(0,0)');page.wait_for_timeout(450)
   page.click('.pose-18');check('campaign Shark',page.inner_text('#name')=='Shark Cyan')
-  page.click('#flip');check('quick alternate',page.get_attribute('#quick img','src').endswith('36.webp'))
+  page.click('#flip');check('quick alternate',path_ends('#quick img','36.webp'))
   page.keyboard.press('Escape')
   page.click('#menu');check('navigation',page.locator('#nav').is_visible());page.keyboard.press('Escape');check('menu escape',not page.locator('#nav').is_visible())
   check('8 curated designs',page.locator('#products article:visible').count()==8);page.click('#more');check('load all',page.locator('#products article:visible').count()==37)
@@ -88,12 +91,12 @@ try:
   page.fill('#q','Blue Astronaut');page.click('.product:visible .switch');page.wait_for_selector('.product.ready.on');check('switch image',page.locator('.product.on').count()==1)
   page.click('.product:visible a');page.wait_for_selector('#mainPhoto')
   check('detail',page.url.endswith('/product/blue-astronaut/'))
-  page.click('#next');check('next',page.get_attribute('#mainPhoto','src').endswith('-06.webp'))
-  page.locator('.stage').focus();page.keyboard.press('ArrowLeft');check('keyboard',page.get_attribute('#mainPhoto','src').endswith('-05.webp'))
+  page.click('#next');check('next',path_ends('#mainPhoto','-06.webp'))
+  page.locator('.stage').focus();page.keyboard.press('ArrowLeft');check('keyboard',path_ends('#mainPhoto','-05.webp'))
   cdp=page.context.new_cdp_session(page)
   for typ,x in [('touchStart',280),('touchMove',180),('touchEnd',0)]:
    cdp.send('Input.dispatchTouchEvent',{'type':typ,'touchPoints':([{'x':x,'y':215}] if x else [])})
-  page.wait_for_timeout(200);check('touch swipe',page.get_attribute('#mainPhoto','src').endswith('-06.webp'))
+  page.wait_for_timeout(200);check('touch swipe',path_ends('#mainPhoto','-06.webp'))
   page.click('#zoom');page.locator('#lightbox img').evaluate('img=>img.decode()')
   check('zoom',page.locator('#lightbox img').evaluate('img=>img.naturalWidth')==1262)
   page.keyboard.press('Escape');check('zoom escape',not page.locator('#lightbox').is_visible())
@@ -127,7 +130,7 @@ try:
     check('offline alternate',f.locator('#mainPhoto').get_attribute('src').startswith('data:'))
     f.locator('[data-rfq]').click();f.locator('.line:visible').wait_for();check('offline RFQ shortlist',f.locator('.line:visible').count()==1)
    else:
-    f.locator('#toggle').click();f.locator('nav a[href="/admin/products/"]').click();f.locator('#search').fill('shark')
+    f.locator('#toggle').click();f.locator('nav .navGroup').filter(has_text='KATALOG').locator('summary').click();f.locator('nav a[href="/admin/products/"]').click();f.locator('#search').fill('shark')
     check('offline admin',f.locator('tbody tr').count()==4)
   b.close()
 finally:

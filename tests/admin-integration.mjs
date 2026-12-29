@@ -2,7 +2,7 @@ import http from "node:http";
 import { onRequest } from "../functions/[[path]].js";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
-import { randomUUID } from "node:crypto";
+import { createHash, createHmac, randomUUID } from "node:crypto";
 // Isolated fixture. Only used by db.mjs, with the PostgreSQL authenticated role already set.
 // Substitute Supabase network endpoints, exercise the real Pages handler and SQL RPCs.
 export async function integration(owner, uid, service) {
@@ -13,7 +13,7 @@ export async function integration(owner, uid, service) {
     SUPABASE_URL: "https://invalid.test",
     SUPABASE_PUBLISHABLE_KEY: "local",
     TEST_HOST: "127.0.0.1",
-    MIDTRANS_METHODS: "other_qris,bca_va",
+    DOKU_METHODS: "QRIS,VIRTUAL_ACCOUNT_BCA",
     SHIPPING_LANES: JSON.stringify([
       {
         mode: "sandbox",
@@ -34,7 +34,8 @@ export async function integration(owner, uid, service) {
     TRADE_ACTOR: uid,
     TEST_ELIGIBLE: "true",
     PAYMENT_MODE: "sandbox",
-    MIDTRANS_SANDBOX_KEY: "SB-Mid-server-fixture",
+    DOKU_SANDBOX_CLIENT_ID: "DOKU-CLIENT-fixture",
+    DOKU_SANDBOX_SECRET_KEY: "doku-secret-fixture",
     PRIVACY_APPROVED: "true",
     RFQ_ENABLED: "true",
     TURNSTILE_SECRET_KEY: "local",
@@ -42,34 +43,74 @@ export async function integration(owner, uid, service) {
     SUPABASE_SERVICE_ROLE_KEY: "fixture",
   };
   const res = (d, status = 200) => new Response(JSON.stringify(d), { status });
+  const signed = (d, options, target, method = "POST") => {
+    const body = JSON.stringify(d),
+      client = env.DOKU_SANDBOX_CLIENT_ID,
+      secretKey = env.DOKU_SANDBOX_SECRET_KEY,
+      id = options.headers["Request-Id"],
+      responseTimestamp = new Date().toISOString(),
+      parts = [
+        `Client-Id:${client}`,
+        `Request-Id:${id}`,
+        `Response-Timestamp:${responseTimestamp}`,
+        `Request-Target:${target}`,
+        ...(method === "POST"
+          ? [`Digest:${createHash("sha256").update(body).digest("base64")}`]
+          : []),
+      ],
+      signature =
+        "HMACSHA256=" +
+        createHmac("sha256", secretKey)
+          .update(parts.join("\n"))
+          .digest("base64");
+    return new Response(body, {
+      headers: {
+        "Content-Type": "application/json",
+        "Client-Id": client,
+        "Request-Id": id,
+        "Response-Timestamp": responseTimestamp,
+        Signature: signature,
+      },
+    });
+  };
   let payment;
   globalThis.fetch = async (url, opt) => {
-    if (url === "https://app.sandbox.midtrans.com/snap/v1/transactions") {
+    if (url === "https://api-sandbox.doku.com/checkout/v1/payment") {
       const b = JSON.parse(opt.body);
-      payment = b.transaction_details;
+      payment = b.order;
       if (
-        payment.gross_amount !== 370100 ||
-        b.enabled_payments[0] !== "other_qris"
+        payment.amount !== 370100 ||
+        b.payment.payment_method_types[0] !== "QRIS"
       )
         throw Error("payload");
-      return res({
-        redirect_url:
-          "https://app.sandbox.midtrans.com/test/" + payment.order_id,
-      });
+      return signed(
+        {
+          message: ["SUCCESS"],
+          response: {
+            order: payment,
+            payment: { url: "https://sandbox.doku.com/checkout-link-v2/fixture" },
+          },
+        },
+        opt,
+        "/checkout/v1/payment",
+      );
     }
     if (
       payment &&
-      url ===
-        "https://api.sandbox.midtrans.com/v2/" + payment.order_id + "/status"
+      url === "https://api-sandbox.doku.com/orders/v1/status/" + payment.invoice_number
     )
-      return res({
-        ...payment,
-        gross_amount: "370100.00",
-        status_code: "200",
-        transaction_id: "fixture-payment",
-        transaction_status: "settlement",
-        currency: "IDR",
-      });
+      return signed(
+        {
+          message: ["SUCCESS"],
+          response: {
+            order: payment,
+            transaction: { status: "SUCCESS", transaction_id: "fixture-payment" },
+          },
+        },
+        opt,
+        "/orders/v1/status/" + payment.invoice_number,
+        "GET",
+      );
 
     const path = new URL(url).pathname;
     if (path === "/turnstile/v0/siteverify")

@@ -1,10 +1,51 @@
-# Gateway decision • 27 December 2026
-**Merchant category acceptance remains unverified for all three.** The engineering adapter targets Midtrans sandbox only. It is not a recommendation to process lighter transactions. Ask underwriting about the exact product, fuel or residue, packaging, intended use, sales channel, legal operator and shipment method. Retain an explicit written decision. Stop if prohibited.
+# Payment gateway decision — DOKU Checkout V6
 
-|Provider|Eligibility and channel evidence|Published examples in Indonesia|Settlement and refunds|Integration judgement|
-|---|---|---|---|---|
-|Midtrans|[Business restrictions](https://docs.midtrans.com/docs/can-all-types-of-businesses-accept-payments-through-midtrans) include dangerous goods. No positive SKU clearance found. Snap supports hosted payment selection.|[Regular QRIS](https://docs.midtrans.com/docs/berapa-biaya-transaksi-untuk-qris) 0.7%. [Bank transfer example](https://midtrans.com/id/kontak-kami/informasi-transaksi/berapa-biaya-penggunaan-layanan-midtrans) Rp4,000. Verify tax and agreement.|[Withdrawal](https://midtrans.com/id/kontak-kami/fund-withdrawal-1/cara-melakukan-pencairan-dana) at least three working days after success or agreed cutoff. [Refund routes](https://docs.midtrans.com/docs/bagaimana-cara-melakukan-refund-transaksi) include card, GoPay and QRIS with conditions.|Lowest implementation effort here because a hosted adapter exists. Verify notification SHA-512 and independently query status. Session expiration is separate from payment expiration.|
-|Xendit|[High-risk policy](https://docs.xendit.co/docs/prohibited-and-high-risk-industries-and-countries) describes additional diligence. Classify product with underwriting before integration.|[Price list](https://www.xendit.co/id/biaya/) shows local QRIS 0.70% and Rp4,000 processing examples. Confirm method, taxes and contract.|[VA settlement](https://help.xendit.co/hc/id/articles/29558611188633-Berapa-lama-waktu-Settlement-untuk-transaksi-Virtual-Account) varies by bank, including instant and T+1 business day cases. [Refund events](https://docs.xendit.co/apidocs/refund-webhook-notification) require asynchronous reconciliation.|Medium effort. Implement a separate adapter with [webhook checks](https://docs.xendit.co/docs/integration-security), provider-specific secrets and status mapping. Never reuse Midtrans signature logic.|
-|Duitku|[Service FAQ](https://www.duitku.com/frequently-asked-questions/) does not establish acceptance. Obtain category and channel approval.|[Pricing](https://www.duitku.com/harga/) includes Mandiri Rp4,000 and QRIS 0.7% examples.|[Withdrawal documentation](https://docs.duitku.com/dashboard-feature/withdraw/) lists QRIS H+2. Confirm cutoff, channel refund support, return of fees and dispute handling.|Additional adapter required. [SNAP documentation](https://docs.duitku.com/snap-api/id/) includes callback signature validation. Confirm the specific API product and sandbox test suite first.|
+**Decision:** DOKU Checkout is the selected primary payment gateway for ZENGAZ. The adapter is implemented locally, but production activation remains blocked until merchant authorization, category approval, channel activation, isolated sandbox evidence and owner approval are recorded.
 
-These examples have different settlement, withdrawal and tax bases. They do not establish comparable net payout or contracted pricing. Recheck onboarding requirements, identity and bank documents, beneficial owners, permitted website copy, reserves, disputes and refund responsibilities with the selected provider. No applications, messages or accounts were created.
+## Merchant gate
+
+- Merchant configured for the target integration: **HANRE CO SUPPLY**.
+- Authorization to process ZENGAZ transactions must be confirmed in writing before live mode.
+- Product category, lighter restrictions, fuel state, packaging, shipment method and carrier acceptance remain external underwriting/compliance decisions.
+- No payment channel is promised merely because it appears in DOKU documentation.
+
+## Implemented integration
+
+- DOKU Checkout create: `/checkout/v1/payment`.
+- DOKU transaction status: `/orders/v1/status/{invoice_number}`.
+- Sandbox base: `https://api-sandbox.doku.com`.
+- Production base: `https://api.doku.com`.
+- Notification URL: `https://zengaz.id/api/trade/notify` in production.
+- Checkout return URL: `https://zengaz.id/pesanan/` in production.
+- Request and response signatures are verified with the documented DOKU HMAC-SHA256 scheme.
+- Notification raw body is verified, then status is re-read from DOKU before the Supabase lifecycle RPC is called.
+- `Request-Id` is stored in `payment_notifications` to make replay processing idempotent.
+- `PAYMENT_MODE=off` is the repository and production Worker default.
+
+## Channel policy
+
+`DOKU_METHODS` is an explicit comma-separated allowlist. Only approved and active merchant channels may be entered. QRIS remains excluded until the merchant confirms activation. Candidate identifiers include DOKU's documented QRIS, virtual-account and electronic-wallet method types; the actual list must come from the merchant dashboard and approval record.
+
+## Evidence required before activation
+
+- Isolated staging Worker and Supabase project.
+- DOKU sandbox credentials stored as Worker secrets, never in source or chat.
+- Synthetic stock, users and orders only.
+- Successful Checkout creation and hosted redirect.
+- Pending, retry-after-failed, expired and verified-success flows.
+- Invalid signature, stale timestamp, amount mismatch, invoice mismatch and transaction mismatch rejection.
+- Duplicate notification replay with exactly one effective inventory movement.
+- Manual refund/reconciliation evidence from DOKU dashboard.
+- Database migration executed on the approved isolated PostgreSQL target.
+- Owner approval for deployment, followed by separate owner approval for live payment.
+
+See `DOKU_SETUP.md` and `PAYMENT_INTEGRATION_GUIDE.md` for the execution checklist.
+
+## Official references
+
+- https://developers.doku.com/accept-payments/doku-checkout/api
+- https://developers.doku.com/accept-payments/doku-checkout/api#2-create-payment
+- https://developers.doku.com/accept-payments/doku-checkout/api#3-get-payment-status
+- https://developers.doku.com/accept-payments/doku-checkout/api#4-payment-notification
+- https://developers.doku.com/accept-payments/doku-checkout/api#5-signature
+- https://developers.doku.com/accept-payments/doku-checkout/api#supported-payment-methods

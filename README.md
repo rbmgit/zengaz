@@ -11,7 +11,7 @@ Extract the entire archive. Open START.html for the public and admin previews. I
 - previews/, screenshots/ and tests/ hold the offline pages and evidence. The screenshots of checkout show no real shipping charges.
 - seo/ retains the V4 strategy and research. SEO_REGRESSION.md and tests/crawl.json describe the current release. docs/v40 and older version folders are historical evidence. Their payment and price instructions are superseded.
 
-Use Node 24 with npm ci, npm run build, npm run preview, npm test and npm run check:edge. npm run dev serves static content and local admin samples. Supabase is required by the runtime Worker. A bare Worker without bindings returns HTTP 503. See PRODUCTION_READINESS.md and MIDTRANS_SETUP.md before configuring anything.
+Use Node 24 with npm ci, npm run build, npm run preview, npm test and npm run check:edge. npm run dev serves static content and local admin samples. Supabase is required by the runtime Worker. A bare Worker without bindings returns HTTP 503. See PRODUCTION_READINESS.md and DOKU_SETUP.md before configuring anything.
 
 ## V4.2 review files
 

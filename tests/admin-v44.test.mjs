@@ -53,3 +53,20 @@ test("owner overview declares live commerce metrics", () => {
   assert.match(admin, /Pesanan perlu diproses/);
   assert.match(admin, /trades\.filter/);
 });
+
+test("owner admin exposes managed shipping and checkout controls", () => {
+  assert.match(admin, /shipping:\s*["']Pengiriman & Checkout["']/);
+  assert.match(admin, /function\s+shippingWorkspace\s*\(/);
+  assert.match(admin, /manage_commerce/);
+  assert.match(admin, /checkout_public/);
+  assert.match(admin, /postcode_prefixes/);
+  assert.match(admin, /payment_test_enabled/);
+  assert.match(admin, /doku_verified_at/);
+});
+
+test("payment admin exposes webhook and reconciliation monitoring", () => {
+  assert.match(admin, /webhooks/);
+  assert.match(admin, /reconciliations/);
+  assert.match(admin, /webhooks\.slice/);
+  assert.match(admin, /reconciliation|Rekonsiliasi/);
+});

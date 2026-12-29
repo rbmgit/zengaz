@@ -290,15 +290,11 @@ window.basketInit = function ({
         "p",
         t.service +
           " · " +
-          ({
-            other_qris: "QRIS",
-            echannel: "Mandiri Bill Payment",
-            gopay: "GoPay",
-            shopeepay: "ShopeePay",
-          }[t.method] ||
-            String(t.method || "")
-              .replace("_", " ")
-              .toUpperCase()),
+          t.method === "doku_checkout"
+            ? "DOKU Checkout"
+            : String(t.method || "")
+                .replaceAll("_", " ")
+                .toUpperCase(),
       );
     if (t.payment_state && t.payment_state !== t.status)
       add(
@@ -319,7 +315,7 @@ window.basketInit = function ({
     if (t.status === "pending_payment") {
       add(
         "p",
-        "Simpan kode akses. Ikuti petunjuk di Midtrans untuk pembayaran. Kembali ke halaman ini untuk memeriksa status.",
+        "Simpan kode akses. Ikuti petunjuk di DOKU Checkout untuk pembayaran. Kembali ke halaman ini untuk memeriksa status.",
       );
       const pay = add("button", "Lanjutkan pembayaran");
       pay.onclick = async () => {

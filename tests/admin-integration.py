@@ -125,9 +125,9 @@ with sync_playwright() as p:
  page.evaluate("window.scrollTo(0,360)");page.wait_for_timeout(500)
  assert page.locator('.selection').bounding_box()['y']<35
  page.set_viewport_size(dict(width=390,height=844))
- page.route('https://app.sandbox.midtrans.com/**',lambda r:r.fulfill(status=200,body='Fixture',content_type='text/html'))
+ page.route('https://sandbox.doku.com/**',lambda r:r.fulfill(status=200,body='Fixture',content_type='text/html'))
  page.click('#submitTrade [type=submit]')
- page.wait_for_url('https://app.sandbox.midtrans.com/**')
+ page.wait_for_url('https://sandbox.doku.com/**')
  import hashlib
  uid=page.url.split('/')[-1]
  page.goto(base+'/pesanan/?transaction_status=settlement')

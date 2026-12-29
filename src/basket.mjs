@@ -32,7 +32,7 @@ export function basket(path, ps, flags) {
       "",
     )}</div><p id="sum"></p>${rfq ? "" : `<div class="totals"><span>Pengiriman</span><span id="freight">—</span><strong>Total</strong><strong id="grand">—</strong></div>`}<a href="/collections/">Pilih desain lain ↗</a></details>`;
   const methods = enabled ? Object.entries(flags.methods || {}) : [];
-  const payment = `<div class="payList">${methods.map(([k, v]) => `<label><input required type="radio" name="method" value="${e(k)}"><span>${e(v)}</span></label>`).join("") || '<div class="closedPay">Pembayaran online belum dibuka.</div>'}</div>${enabled ? `<small>${flags.live ? "Pembayaran melalui Midtrans." : "Midtrans Sandbox · transaksi uji tanpa dana nyata."}</small>` : ""}`;
+  const payment = `${enabled ? '<input type="hidden" name="method" value="doku_checkout">' : ""}<div class="payList">${methods.map(([, v]) => `<span>${e(v)}</span>`).join("") || '<div class="closedPay">Pembayaran online belum dibuka.</div>'}</div>${enabled ? `<small>${flags.live ? "Pembayaran melalui DOKU Checkout." : "DOKU Checkout Sandbox · transaksi uji tanpa dana nyata."} Metode yang tampil mengikuti aktivasi merchant.</small>` : ""}`;
   const form = (body) =>
     `<form id="submitTrade" data-active="${enabled ? "yes" : "no"}" method="post">${body}</form>`;
   const title = [

@@ -33,6 +33,8 @@ const pages = {
   analytics: "Kualitas katalog",
   users: "Pengguna",
   settings: "Pengaturan",
+  shipping: "Pengiriman & Checkout",
+  "checkout-test": "Uji Checkout Pemilik",
   "audit-logs": "Audit log",
 };
 const navGroups = [
@@ -59,7 +61,7 @@ const navGroups = [
   },
   {
     label: "PENGATURAN",
-    items: [["settings", "Pengaturan"], ["users", "Pengguna & Hak Akses"], ["audit-logs", "Audit Log"]],
+    items: [["settings", "Pengaturan"], ["shipping", "Pengiriman & Checkout"], ["checkout-test", "Uji Checkout Pemilik"], ["users", "Pengguna & Hak Akses"], ["audit-logs", "Audit Log"]],
   },
 ];
 const key =
@@ -210,6 +212,12 @@ function render() {
       break;
     case "settings":
       if (allow(["OWNER"])) settings();
+      break;
+    case "shipping":
+      if (allow(["OWNER"])) shippingWorkspace().catch(err);
+      break;
+    case "checkout-test":
+      if (allow(["OWNER"])) checkoutTest();
       break;
     case "audit-logs":
       if (allow(["OWNER"])) logs();
@@ -1455,10 +1463,87 @@ function quotePaper(t) {
     ]),
   )}<p>Pengiriman ${rp(t.shipping)}</p><h2>Total ${rp(t.total)}</h2><p>Berlaku sampai ${E(t.deadline)}</p><p>${E(t.terms)}</p></section>`;
 }
+const listValue = (value) =>
+ String(value || "")
+   .split(",")
+   .map((x) => x.trim())
+   .filter(Boolean);
+const boolValue = (form, name) => form.elements[name]?.checked === true;
+function shippingWorkspace() {
+ return rpc("manage_commerce", { d: { op: "read" } }).then((state) => {
+   const zones = state.shipping || [],
+     controls = state,
+     field = (name, label, value = "", type = "text", attrs = "") =>
+       `<label>${E(label)}<input name="${E(name)}" type="${type}" value="${E(value)}" ${attrs}></label>`,
+     zoneSummary = (z) => [E(z.name), z.active ? status("Aktif") : status("Nonaktif"), E((z.provinces || []).join(", ") || "Semua provinsi"), E((z.postcode_prefixes || []).join(", ") || "Semua kode pos"), (z.rates || []).length, `<button data-zone-edit="${E(z.id)}">Edit</button> <button data-zone-delete="${E(z.id)}">Hapus</button>`];
+   content.innerHTML =
+     panel("Kontrol checkout", `<p class="muted">Shipping, checkout publik, dan uji pembayaran dikelola dari database. Persetujuan merchant, kategori, legal, privasi, dan carrier tetap menjadi gate terpisah.</p><p>Status kredensial DOKU: ${controls.doku_verified_at ? `terverifikasi lewat ${E(controls.doku_verified_invoice || "invoice uji")}` : "belum terverifikasi lewat transaksi produksi"}.</p><form id="commerce-controls"><label><input name="checkout_public" type="checkbox" ${controls.checkout_public ? "checked" : ""}> Buka checkout publik</label><label><input name="payment_test_enabled" type="checkbox" ${controls.payment_test_enabled ? "checked" : ""} ${controls.payment_test_used ? "disabled" : ""}> Izinkan satu uji pembayaran owner</label><p>Status uji: ${controls.payment_test_used ? "sudah digunakan" : controls.payment_test_enabled ? "tersedia" : "dinonaktifkan"}</p><button class="primary">Simpan kontrol</button></form>`) +
+     panel("Zona pengiriman", `<p class="muted">Zona kosong berarti wildcard. Gunakan kategori atau daftar SKU hanya untuk pengecualian yang benar-benar diperlukan.</p><button id="zone-add">Tambah zona</button>${zones.length ? table(["Nama", "Status", "Provinsi", "Kode pos", "Tarif", "Aksi"], zones.map(zoneSummary)) : "<p>Belum ada zona. Checkout tetap tertutup.</p>"}`) +
+     panel("Tarif dan carrier", `${zones.length ? `<button id="rate-add">Tambah tarif</button>${table(["Zona", "Carrier", "Layanan", "Dasar", "/unit", "Gratis di atas", "Status", "Aksi"], zones.flatMap((z) => (z.rates || []).map((r) => [E(z.name), E(r.carrier), E(r.service), rp(r.flat_fee), rp(r.per_unit_fee), r.free_over ? rp(r.free_over) : "—", r.active ? status("Aktif") : status("Nonaktif"), `<button data-rate-edit="${E(r.id)}">Edit</button> <button data-rate-delete="${E(r.id)}">Hapus</button>`])))}<p class="muted">Tarif dapat diubah tanpa mengedit JSON.</p>` : "<p>Tambahkan zona terlebih dahulu.</p>"}`);
+   $("#commerce-controls").onsubmit = run(async (ev) => {
+     const form = ev.target;
+     if (!confirm("Perubahan checkout memengaruhi akses publik. Lanjutkan?")) return;
+     await rpc("manage_commerce", { d: { op: "save_controls", checkout_public: boolValue(form, "checkout_public"), payment_test_enabled: boolValue(form, "payment_test_enabled") } });
+     await shippingWorkspace();
+   });
+   $("#zone-add").onclick = () => zoneEditor();
+   content.querySelectorAll("[data-zone-edit]").forEach((button) => (button.onclick = () => zoneEditor(zones.find((z) => z.id === button.dataset.zoneEdit))));
+   content.querySelectorAll("[data-zone-delete]").forEach((button) => (button.onclick = run(async () => { if (!confirm("Hapus zona dan semua tarifnya?")) return; await rpc("manage_commerce", { d: { op: "delete_zone", id: button.dataset.zoneDelete } }); await shippingWorkspace(); })));
+   content.querySelectorAll("[data-rate-edit]").forEach((button) => (button.onclick = () => { for (const zone of zones) { const rate = (zone.rates || []).find((x) => x.id === button.dataset.rateEdit); if (rate) return rateEditor(zone, rate); } }));
+   content.querySelectorAll("[data-rate-delete]").forEach((button) => (button.onclick = run(async () => { if (!confirm("Hapus tarif ini?")) return; await rpc("manage_commerce", { d: { op: "delete_rate", id: button.dataset.rateDelete } }); await shippingWorkspace(); })));
+   if ($("#rate-add")) $("#rate-add").onclick = () => rateEditor(zones[0]);
+   function zoneEditor(zone = {}) {
+     modal(`<h2>${zone.id ? "Edit zona" : "Tambah zona"}</h2><form id="shipping-zone"><div class="formgrid">${field("id", "ID", zone.id, "hidden")}${field("name", "Nama zona", zone.name, "text", "required")}${field("priority", "Prioritas", zone.priority ?? 100, "number", "min=0")}${field("provinces", "Provinsi (pisahkan koma)", (zone.provinces || []).join(", "))}${field("cities", "Kota (pisahkan koma)", (zone.cities || []).join(", "))}${field("districts", "Kecamatan (pisahkan koma)", (zone.districts || []).join(", "))}${field("postcode_prefixes", "Awalan kode pos (pisahkan koma)", (zone.postcode_prefixes || []).join(", "))}${field("sku_allowlist", "SKU yang diizinkan (opsional)", (zone.sku_allowlist || []).join(", "))}${field("collection_allowlist", "Kategori yang diizinkan (opsional)", (zone.collection_allowlist || []).join(", "))}${field("sku_blocklist", "SKU yang dilarang (opsional)", (zone.sku_blocklist || []).join(", "))}<label><input name="active" type="checkbox" ${zone.active !== false ? "checked" : ""}> Aktif</label></div><button class="primary">Simpan zona</button></form>`);
+     $("#shipping-zone").onsubmit = run(async (ev) => {
+       const d = formData(ev.target);
+       for (const key of ["provinces", "cities", "districts", "postcode_prefixes", "sku_allowlist", "collection_allowlist", "sku_blocklist"]) d[key] = listValue(d[key]);
+       d.priority = Number(d.priority || 100);
+       d.active = boolValue(ev.target, "active");
+       await rpc("manage_commerce", { d: { ...d, op: "save_zone" } });
+       $("#modal").close();
+       await shippingWorkspace();
+     });
+   }
+   function rateEditor(zone, rate = {}) {
+     if (!zone) return;
+     modal(`<h2>${rate.id ? "Edit tarif" : "Tambah tarif"}</h2><form id="shipping-rate"><div class="formgrid">${field("id", "ID", rate.id, "hidden")}${field("zone_id", "Zona", zone.id, "hidden")}${field("carrier", "Carrier", rate.carrier, "text", "required")}${field("service", "Layanan", rate.service, "text", "required")}${field("flat_fee", "Biaya dasar (Rp)", rate.flat_fee ?? 0, "number", "min=0 required")}${field("per_unit_fee", "Biaya per unit (Rp)", rate.per_unit_fee ?? 0, "number", "min=0 required")}${field("free_over", "Gratis di atas (Rp, opsional)", rate.free_over ?? "", "number", "min=1")}${field("min_units", "Minimal unit", rate.min_units ?? 1, "number", "min=1")}${field("max_units", "Maksimal unit", rate.max_units ?? 999, "number", "min=1")}${field("priority", "Prioritas", rate.priority ?? 100, "number", "min=0")}<label><input name="active" type="checkbox" ${rate.active !== false ? "checked" : ""}> Aktif</label></div><button class="primary">Simpan tarif</button></form>`);
+     $("#shipping-rate").onsubmit = run(async (ev) => {
+       const d = formData(ev.target);
+       for (const key of ["flat_fee", "per_unit_fee", "min_units", "max_units", "priority"]) d[key] = Number(d[key]);
+       d.free_over = d.free_over ? Number(d.free_over) : null;
+       d.active = boolValue(ev.target, "active");
+       await rpc("manage_commerce", { d: { ...d, op: "save_rate" } });
+       $("#modal").close();
+       await shippingWorkspace();
+     });
+   }
+ });
+}
+function checkoutTest() {
+ const field = (name, label, value = "", type = "text", attrs = "") =>
+   `<label>${E(label)}<input name="${E(name)}" type="${type}" value="${E(value)}" ${attrs}></label>`;
+ content.innerHTML = panel("Uji checkout owner", `<p>Halaman ini hanya dapat dipakai oleh role OWNER yang sudah login. Satu klaim pembayaran produksi dikonsumsi sekali dan tidak membuka checkout publik.</p><form id="owner-test"><div class="formgrid">${field("sku", "SKU", "ZG-0001", "text", "required pattern=(ZG|CL)-[0-9]{4,}")}${field("qty", "Jumlah", 1, "number", "min=1 max=999 required")}${field("name", "Nama pemesan", "Owner Test", "text", "required")}${field("phone", "WhatsApp", "08123456789", "tel", "required")}${field("email", "Email", "owner@example.com", "email", "required")}${field("province", "Provinsi", "", "text", "required")}${field("city", "Kota", "", "text", "required")}${field("district", "Kecamatan", "", "text", "required")}${field("postcode", "Kode pos", "", "text", "required pattern=\\d{5}")}${field("address", "Alamat", "", "text", "required minlength=5")}${field("expected", "Total yang dikonfirmasi (Rp)", "", "number", "min=1 required")}</div><label><input name="consent" type="checkbox" required> Setujui uji transaksi</label><button class="primary">Mulai satu uji pembayaran</button></form><p id="owner-test-result" role="status"></p>`);
+ $("#owner-test").onsubmit = run(async (ev) => {
+   const d = formData(ev.target), result = $("#owner-test-result");
+   d.qty = Number(d.qty);
+   d.expected = Number(d.expected);
+   d.lines = [{ sku: d.sku, qty: d.qty }];
+   d.ticket = crypto.randomUUID();
+   const response = await fetch("/api/trade/owner-test", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+   const body = await response.json().catch(() => ({}));
+   if (!response.ok) throw Error(body.error || "Uji checkout ditolak.");
+   result.textContent = body.url ? "Uji dibuat. Payment URL tersedia pada respons." : "Uji dibuat dan menunggu pemeriksaan.";
+ });
+}
 async function workspace() {
   const trade = ["orders", "customers", "quotes", "payments"].includes(key);
   const send = (d) => rpc(trade ? "manage_trade" : "manage_site", { d });
   const fetchData = demo ? {} : await send({ kind: "read", op: "list" });
+  if (!demo && key === "payments") {
+    const operations = await rpc("manage_commerce", { d: { op: "read" } });
+    fetchData.webhooks = operations.webhooks || [];
+    fetchData.reconciliations = operations.reconciliations || [];
+  }
   const {
     approvals = {},
     retail = [],
@@ -1467,6 +1552,8 @@ async function workspace() {
     pages: docs = [],
     trades: records = [],
     events = [],
+    webhooks = [],
+    reconciliations = [],
     history = [],
   } = Object.fromEntries(Object.entries(fetchData).filter(([, v]) => v));
   const field = (n, label, v = "", type = "text", attrs = "") =>
@@ -1582,7 +1669,7 @@ async function workspace() {
       (key === "customers"
         ? '<p class="muted">Belum ada model customer terpisah. Data di bawah adalah kontak trade dari quote/order dan bukan daftar customer deduplicated.</p>'
         : key === "payments"
-          ? '<p class="muted">Belum ada payment ledger terpisah. Data di bawah berasal dari trade/order; payment tetap disabled di production.</p>'
+          ? `<p class="muted">Payment tetap mengikuti status provider yang sudah direkonsiliasi; tidak ada status paid dari browser.</p>${webhooks.length ? table(["Waktu", "Invoice", "Request", "Signature", "Status"], webhooks.slice(0, 50).map((x) => [E(x.received_at), E(x.invoice), E(x.request_id), x.signature_valid ? status("Valid") : status("Ditolak"), E(x.status)])) : "<p>Belum ada webhook log.</p>"}<h3>Rekonsiliasi scheduler</h3>${reconciliations.length ? table(["Mulai", "Selesai", "Status", "Reconciled", "Retry"], reconciliations.slice(0, 20).map((x) => [E(x.started_at), E(x.finished_at || "—"), E(x.status), E(x.reconciled), E(x.retried)])) : "<p>Belum ada run scheduler.</p>"}`
           : "") +
       (key === "orders"
         ? '<button id="sweep">Periksa kedaluwarsa</button>'

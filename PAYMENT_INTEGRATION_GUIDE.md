@@ -1,11 +1,73 @@
-# Isolated sandbox procedure
-Use only a private staging Pages hostname and a different Supabase project with synthetic data. Do not enable real sales. The runtime rejects retail on zengaz.id and www.zengaz.id and requires indexing off, exact TEST_HOST, TEST_ELIGIBLE=true, PAYMENT_MODE=sandbox, a sandbox-form server secret, valid Turnstile bindings, PRIVACY_APPROVED=true, a synthetic TEST_POSTCODE, integer TEST_FREIGHT_IDR and TRADE_ACTOR identifying an accountable staging owner. Leave these unset in production. RFQ_ENABLED separately controls contact submissions. Configure the fixed shipping fixture only for testing.
+# DOKU Checkout integration guide
 
-1. In the staging admin supply an evidence-backed test SKU with approved price, model review, main warehouse opening balance and all owner checks. Use test identities only. Never input real card credentials. A customer can use guest checkout or an existing confirmed Supabase account. There is no public sign-up or recovery UI.
-2. The handler rebuilds allowed contact fields and SKU quantities, ignores client totals and sets test freight. SQL checks eligibility and reserves stock atomically. Maintain one random private ticket across retries. Store the displayed code securely for /pesanan/. Treat it as a bearer secret. The access code must never enter query strings, shared logs or screenshots.
-3. The service locks a payment attempt, sends the order UUID and integer IDR amount to the sandbox Snap endpoint, then saves the hosted URL. Only redirect to the sandbox host. Configure the notification endpoint at the staging origin plus /api/trade/notify. Allow only that webhook path through preview access controls when conducting a supervised provider test. Enforce HTTPS and application signature verification.
-4. Check [notifications](https://docs.midtrans.com/docs/https-notification-webhooks) against the signature and [transaction status](https://docs.midtrans.com/reference/get-transaction-status) with independent order, provider transaction, currency, fraud and gross checks. A browser return has no settlement authority. Duplicate verified deliveries can add audit events but cannot debit stock twice. Reconcile from Payments. Review inconsistent, late and refund events manually.
-5. Schedule authenticated POST /api/trade/sweep with JSON {} and Authorization Bearer JOB_TOKEN on isolated staging. Use a protected scheduler, e.g. every five minutes. The owner may run the sweep manually. Batches cover 50 unclaimed holds and quoted expirations. Accepted offers cannot convert past deadline. For claimed payments require a terminal provider response before releasing inventory. [Snap page expiry](https://docs.midtrans.com/reference/expire-a-snap-session) alone may send no webhook. A network interruption after claim can strand a hold. Confirm provider status, reconcile, and escalate uncertain claims for reviewed recovery. Never replay a charge to clear an ambiguous state.
-6. Test success, rejection, expiration, tampering, duplicate delivery, callback delay and refund in the real sandbox before proposing release. Record confirmed full refunds with receipt reference after provider action. No automated provider refund, partial refund, tax invoice, carrier label or live credentials are supplied. Implement and independently review production transport, refusal handling, actual carrier and tax rules only after separate authorization.
+This repository uses DOKU Checkout as the primary payment provider. The implementation is disabled by default with `PAYMENT_MODE=off`; do not enable live payment from source changes alone.
 
-The adapter boundary in src/payment.mjs exposes create, verify and status. Replace the adapter and its provider-specific validation for other gateways. All remote processor tests remain NOT EXECUTED.
+## Runtime flow
+
+1. `POST /api/trade/estimate` calls the Supabase trade RPC. The RPC recalculates product prices, shipping, total, eligibility, and available stock.
+2. `POST /api/trade/order` creates one pending order with a unique generated number and atomically reserves stock. The client total is only an expected-value check.
+3. The Worker claims the order and creates a DOKU Checkout session using invoice `ZG<number>`, integer IDR amount, line items, customer data, shipping data, and the allowlisted `DOKU_METHODS`.
+4. The browser redirects to the DOKU-hosted URL. A browser return only opens `/pesanan/` and reads the order; it has no payment authority.
+5. DOKU posts to `/api/trade/notify`. The Worker validates the raw-body HMAC signature and freshness, validates the candidate invoice, amount, currency and transaction ID, then queues an idempotent notification candidate. The protected sweep later calls DOKU status using the server credential before sending the provider event to Supabase.
+6. Supabase updates the order and inventory once. A duplicate DOKU `Request-Id` returns the original order status without repeating the movement.
+7. `POST /api/trade/sweep` with `Authorization: Bearer JOB_TOKEN` processes due notification candidates and expires only unclaimed eligible orders. Claimed orders remain held until provider reconciliation or an explicit reviewed admin action.
+
+## Endpoints
+
+- Create: `https://api-sandbox.doku.com/checkout/v1/payment` in sandbox, `https://api.doku.com/checkout/v1/payment` in production.
+- Status: `/orders/v1/status/{invoice_number}`.
+- Production notification URL: `https://zengaz.id/api/trade/notify`.
+- Staging notification URL: `https://<STAGING_HOST>/api/trade/notify`.
+- Finish URL: `https://zengaz.id/pesanan/` in production or `https://<STAGING_HOST>/pesanan/` in staging.
+
+## Signature boundary
+
+Request signing uses DOKU's documented headers and canonical component:
+
+```text
+Client-Id:{client_id}
+Request-Id:{request_id}
+Request-Timestamp:{timestamp}
+Request-Target:{path}
+Digest:{base64(sha256(raw_json_body))}
+```
+
+Notification verification uses the exact raw request body. Parsed/re-serialized JSON is not used for verification. The provider response is also signature-checked before its JSON is accepted.
+
+## Status policy
+
+- `SUCCESS`: paid.
+- `PENDING` and `TIMEOUT`: pending.
+- `FAILED`: pending for Checkout because a customer may retry another method.
+- `EXPIRED`: local expiry/release after the provider status is verified.
+- `REFUNDED`: refund reconciliation state.
+
+Neither a customer return nor a client-provided status can mark an order paid.
+
+## Channel policy
+
+`DOKU_METHODS` is a comma-separated allowlist of DOKU method type identifiers. The UI renders only identifiers in the allowlist. The server sends the same allowlist to DOKU Checkout. Do not put QRIS in the list until QRIS is actually activated for the merchant. Never present a channel merely because the provider documentation lists it.
+
+## Required test evidence
+
+Run locally:
+
+```powershell
+npm test
+npm run build
+npm run check:edge
+node --test tests/doku.test.mjs
+```
+
+Run only against isolated staging, with synthetic products, stock and users:
+
+```powershell
+$env:PAYMENT_MODE = "sandbox"
+$env:TEST_ELIGIBLE = "true"
+$env:RUN_SANDBOX = "yes"
+node tests/sandbox.mjs
+```
+
+The real DOKU sandbox transport, webhook delivery, QRIS/VA/wallet settlement and merchant approval remain external gates until they are executed and evidenced on the isolated staging target.
+
+See `DOKU_SETUP.md` for bindings, dashboard configuration, PowerShell commands, approval gates and the production readiness checklist.
