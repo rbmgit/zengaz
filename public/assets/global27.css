@@ -11,7 +11,7 @@
 .gbanner a,.gfoot a{display:inline-block;font-weight:700;border-bottom:2px solid #f21a82;padding:6px 0}
 .gstage,.gphotos,.gc div{display:flex;align-items:center;justify-content:center}
 .gstage{height:clamp(270px,27vw,440px);isolation:isolate;position:relative}
-.gstage:before{content:'';position:absolute;background:#27cee6;width:65%;aspect-ratio:1;border-radius:50%;z-index:-1}
+.gstage:before{content:'';position:absolute;background:#ff328d;width:42%;aspect-ratio:1;border-radius:50%;opacity:.12;z-index:-1}
 .gstage img{min-width:0;max-width:90%;max-height:100%;object-fit:contain;transform:rotate(11deg);filter:drop-shadow(6px 16px 10px #08092255)}
 .gstage img:nth-child(2){transform:rotate(-12deg);margin:0 2%}
 .gbar{display:flex;gap:12px;align-items:center;margin:4vw 0 2vw}
@@ -36,7 +36,7 @@
 #gzoom img{margin:16px auto;max-width:80vw;max-height:68vh}
 .gfoot{padding:32px 0}
 @media(max-width:950px){.ggrid{grid-template-columns:repeat(3,minmax(0,1fr))}.gbar{flex-wrap:wrap}.gbar h2{width:100%}.gbar input{flex:1}.gc img{height:155px}}
-@media(max-width:680px){.gbanner,.g27 article{grid-template-columns:100%;gap:22px}.gbanner{padding:26px 20px}.gstage{height:190px}.g27 p{font-size:14px}.ggrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.gc img{height:115px}.gbar{margin:30px 0 18px;gap:8px}.gbar input,.gbar select{font-size:14px;padding:12px 6px}.gbar select{max-width:42%}.gphotos{gap:12px}.g27 article{padding:24px 0}.gc small{font-size:10px}}
+@media(max-width:680px){.gbanner,.g27 article{grid-template-columns:100%;gap:18px}.gbanner{padding:24px 18px}.gstage{height:155px;margin-top:-4px}.gstage:before{width:34%}.g27 p{font-size:14px}.ggrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.gc img{height:115px}.gbar{margin:30px 0 18px;gap:8px}.gbar input,.gbar select{font-size:14px;padding:12px 6px}.gbar select{max-width:42%}.gphotos{gap:12px}.g27 article{padding:24px 0}.gc small{font-size:10px}}
 .g27 h1{white-space:normal;text-wrap:balance}
 .g27 h1 em{display:inline;font-size:inherit}
 .gphotos button.gwide img{max-height:385px}
