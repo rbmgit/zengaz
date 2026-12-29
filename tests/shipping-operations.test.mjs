@@ -222,6 +222,7 @@ test("managed shipping replaces restrictive postcode JSON for authoritative payl
     env,
     managed,
   );
+  assert.equal(result.op, "order");
   assert.equal(result.shipping, 18000);
   assert.equal(result.service, "REG");
 });

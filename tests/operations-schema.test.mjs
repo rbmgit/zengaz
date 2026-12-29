@@ -29,11 +29,14 @@ test("owner payment test is locked to one database claim", () => {
   assert.match(commerce, /test_claim_id/);
   assert.match(commerce, /mark_doku_verified/);
   assert.match(commerce, /managed\.unavailable/);
+  assert.match(commerce, /op === "owner-test" \? "order" : op/);
+  assert.match(commerce, /quoteShipping\(managed/);
   assert.match(commerce, /claim_test_order.*ticket/s);
   assert.match(commerce, /COMMERCE_CONFIG_DB === "true" && !log/);
 });
 
 test("scheduler uses the existing fail-closed sweep endpoint", () => {
   assert.match(worker, /api\/trade\/sweep/);
+  assert.match(worker, /!env\.JOB_TOKEN \|\| !env\.COMMERCE_ORIGIN/);
   assert.match(worker, /JOB_TOKEN/);
 });

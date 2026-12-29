@@ -85,6 +85,37 @@ assert.ok(
     ])
   ).rows[0].data.id,
 );
+const webhookRequestId = uuid();
+await service.query("select public.manage_commerce($1)", [
+  JSON.stringify({
+    op: "record_webhook",
+    request_id: webhookRequestId,
+    invoice: "ZG-TEST",
+    status: "accepted",
+  }),
+]);
+const acceptedWebhook =
+  (
+    await owner("select manage_commerce($1) data", { op: "read" })
+  )[0].data.webhooks.find((x) => x.request_id === webhookRequestId);
+assert.equal(
+  acceptedWebhook.processed_at,
+  null,
+);
+await service.query("select public.manage_commerce($1)", [
+  JSON.stringify({
+    op: "record_webhook",
+    request_id: webhookRequestId,
+    invoice: "ZG-TEST",
+    status: "processed",
+  }),
+]);
+assert.ok(
+  (
+    await owner("select manage_commerce($1) data", { op: "read" })
+  )[0].data.webhooks.find((x) => x.request_id === webhookRequestId)
+    .processed_at,
+);
 assert.equal(
   (await owner("select to_regclass('public.shipping_zones') name"))[0].name,
   "shipping_zones",
@@ -447,8 +478,49 @@ await owner("select manage_site($1)", {
     specs: true,
   },
 });
+const ownerTestProduct = (
+  await owner("select to_jsonb(t) as row from products t where sku='ZG-0001'")
+)[0].row;
+await owner("select save_product($1)", {
+  ...ownerTestProduct,
+  operation: "update",
+  status: "published",
+  price_status: "approved",
+});
+await owner("select record_movement($1) id", {
+  kind: "incoming",
+  quantity: 1,
+  request_id: uuid(),
+  sku: "ZG-0006",
+  warehouse_id: "main",
+});
 const worker = await session();
 await worker.query("set role service_role");
+const ownerTestTrade =
+  (
+    await worker.query("select service_trade($1) x", [
+      JSON.stringify({
+        op: "order",
+        actor: users.OWNER,
+        ticket: uuid(),
+        method: "doku_checkout",
+        service: "REG",
+        shipping: 0,
+        expected: 185000,
+        customer: users.OWNER,
+        contact: {
+          name: "Owner Test",
+          phone: "08123456789",
+          email: "owner@example.invalid",
+          address: "Jalan Test 1",
+          postcode: "40132",
+        },
+        lines: [{ sku: "ZG-0006", qty: 1 }],
+      }),
+    ])
+  ).rows[0].x;
+assert.equal(ownerTestTrade.status, "pending_payment");
+console.log("PASS owner test order reaches service_trade order creation");
 if (process.env.BROWSER_DB === "1")
   await (
     await import("./admin-integration.mjs")

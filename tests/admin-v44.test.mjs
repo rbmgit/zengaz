@@ -62,6 +62,8 @@ test("owner admin exposes managed shipping and checkout controls", () => {
   assert.match(admin, /postcode_prefixes/);
   assert.match(admin, /payment_test_enabled/);
   assert.match(admin, /doku_verified_at/);
+  assert.match(admin, /ownerTestTicket/);
+  assert.match(admin, /ownerTestTicket \|\| \(ownerTestTicket = crypto\.randomUUID\(\)\)/);
 });
 
 test("payment admin exposes webhook and reconciliation monitoring", () => {

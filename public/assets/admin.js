@@ -1520,6 +1520,7 @@ function shippingWorkspace() {
  });
 }
 function checkoutTest() {
+ let ownerTestTicket = "";
  const field = (name, label, value = "", type = "text", attrs = "") =>
    `<label>${E(label)}<input name="${E(name)}" type="${type}" value="${E(value)}" ${attrs}></label>`;
  content.innerHTML = panel("Uji checkout owner", `<p>Halaman ini hanya dapat dipakai oleh role OWNER yang sudah login. Satu klaim pembayaran produksi dikonsumsi sekali dan tidak membuka checkout publik.</p><form id="owner-test"><div class="formgrid">${field("sku", "SKU", "ZG-0001", "text", "required pattern=(ZG|CL)-[0-9]{4,}")}${field("qty", "Jumlah", 1, "number", "min=1 max=999 required")}${field("name", "Nama pemesan", "Owner Test", "text", "required")}${field("phone", "WhatsApp", "08123456789", "tel", "required")}${field("email", "Email", "owner@example.com", "email", "required")}${field("province", "Provinsi", "", "text", "required")}${field("city", "Kota", "", "text", "required")}${field("district", "Kecamatan", "", "text", "required")}${field("postcode", "Kode pos", "", "text", "required pattern=\\d{5}")}${field("address", "Alamat", "", "text", "required minlength=5")}${field("expected", "Total yang dikonfirmasi (Rp)", "", "number", "min=1 required")}</div><label><input name="consent" type="checkbox" required> Setujui uji transaksi</label><button class="primary">Mulai satu uji pembayaran</button></form><p id="owner-test-result" role="status"></p>`);
@@ -1528,7 +1529,7 @@ function checkoutTest() {
    d.qty = Number(d.qty);
    d.expected = Number(d.expected);
    d.lines = [{ sku: d.sku, qty: d.qty }];
-   d.ticket = crypto.randomUUID();
+   d.ticket = ownerTestTicket || (ownerTestTicket = crypto.randomUUID());
    const response = await fetch("/api/trade/owner-test", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
    const body = await response.json().catch(() => ({}));
    if (!response.ok) throw Error(body.error || "Uji checkout ditolak.");
