@@ -38,8 +38,9 @@ export function img(i, p, main = false, alternate = false, priority = false) {
   return `<img ${main ? 'id="mainPhoto" fetchpriority="high"' : priority ? 'fetchpriority="high"' : 'loading="lazy"'} src="${e(asset(i.src))}" ${alternate ? 'fetchpriority="low"' : ""} ${i.thumb && i.standard ? `srcset="${e(asset(i.thumb))} 400w, ${e(asset(i.standard))} 800w" sizes="${sizes}"` : ""} width="800" height="800" alt="${e(p.brand + " " + p.name + " — " + i.label)}">`;
 }
 const price = (p) => (p.price ? rup(p.price) : "");
+const stockValue = (p) => Object.hasOwn(p, "stock_available") ? p.stock_available : p.available;
 const stockState = (p) =>
-  p.available === false && p.price
+  stockValue(p) === false && p.price
     ? '<small class="stockState">Stok Habis</small>'
     : "";
 export function card(p, heading = "h3", priority = false) {
@@ -55,7 +56,7 @@ export function card(p, heading = "h3", priority = false) {
   ]
     .join(" ")
     .toLowerCase();
-  return `<article class="product card" data-ready="${p.retail ? "yes" : "no"}" data-available="${p.available ? "yes" : "no"}" data-featured="${p.featured ? 1 : 0}" data-id="${e(p.legacy_id)}" data-sku="${e(p.sku)}" data-price="${e(p.price)}" data-collection="${e(p.collection)}" data-title="${e(p.name)}" data-name="${e(terms)}"><a class="tile" href="${product(p)}"><div class="photo ${classFor(first)}">${img(first, p, false, false, priority)}${alt ? `<template>${img(alt, p, false, true)}</template>` : ""}</div>
+  return `<article class="product card" data-ready="${p.retail ? "yes" : "no"}" data-available="${stockValue(p) === true ? "yes" : "no"}" data-featured="${p.featured ? 1 : 0}" data-id="${e(p.legacy_id)}" data-sku="${e(p.sku)}" data-price="${e(p.price)}" data-collection="${e(p.collection)}" data-title="${e(p.name)}" data-name="${e(terms)}"><a class="tile" href="${product(p)}"><div class="photo ${classFor(first)}">${img(first, p, false, false, priority)}${alt ? `<template>${img(alt, p, false, true)}</template>` : ""}</div>
  <small class="collectionLabel">${e(p.collection)}</small><div class="names"><${heading} class="productName">${e(p.name)}</${heading}><span>${price(p)}</span>${stockState(p)}</div></a>
  ${alt ? `<button class="switch" title="Ganti foto" aria-label="Ganti foto ${e(p.name)}" aria-pressed="false">${I.turn}</button>` : ""}${heading === "h2" ? `<a class="peek" data-quick="${e(p.sku)}" href="${product(p)}" aria-label="Lihat cepat ${e(p.name)}">Lihat cepat</a>` : ""}</article>`;
 }

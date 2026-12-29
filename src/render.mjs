@@ -108,6 +108,7 @@ const excerpt = (html, max = 155) => {
 const visible = (ps) =>
   ps.filter((p) => p.status === "published" && p.images?.length).map(display);
 function detail(p, ps) {
+  const stock = Object.hasOwn(p, "stock_available") ? p.stock_available : p.available;
   const verified =
       p.checked && !!p.official_model && p.verification === "verified",
     g = groupPath(p.collection),
@@ -123,7 +124,7 @@ function detail(p, ps) {
     p.seo_description ||
     `Korek ${p.brand} ${p.name}, ${p.collection} (${p.sku}). ${p.description}`;
   const body = `<section class="detail"><div class="gallery"><div class="stage" tabindex="0" role="group" aria-label="Galeri foto, gunakan panah kiri atau kanan">${img(p.images[0], p, true)}<button id="zoom" aria-label="Perbesar foto">${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 6v8M6 10h8"/>')}</button>${p.images.length < 2 ? "" : `<button id="prev" aria-label="Foto sebelumnya">${arrow}</button><button id="next" aria-label="Foto berikutnya">${arrow}</button>`}</div><div class="thumbs">${p.images.map((i, n) => `<button class="thumb" aria-pressed="${n === 0}" data-src="${e(staticAsset(i.src))}" data-label="${e(p.name + " — " + i.label)}"><img src="${e(staticAsset(i.thumb || i.src))}" width="64" height="64" alt="${e(p.name + " — " + i.label)}"></button>`).join("")}</div><dialog id="lightbox" aria-label="Detail foto"><button id="closeZoom">Tutup ×</button><div><img alt="Foto diperbesar"></div></dialog></div>
-<div class="info"><a class="eyebrow" href="${g}">${e(p.collection)} ↗</a><h1>${e(p.name)}</h1><small>${e(p.brand)} &nbsp; / &nbsp; ${e(p.sku)}</small><p class="price">${p.price ? rup(p.price) : ""}</p><p>${e(p.description)}</p><div class="trade"><small>${p.available === true ? "Tersedia" : p.available === false && p.price ? "Stok Habis" : "Belum tersedia secara online"}</small><label>Jumlah <input id="qty" required type="number" value="1" min="1" max="999"></label><button data-buy="${e(p.sku)}" class="go" ${p.retail ? "" : "disabled"}>Beli Sekarang</button><button data-cart="${e(p.sku)}" ${p.retail ? "" : "disabled"}>Tambah ke Keranjang</button><button data-rfq="${e(p.sku)}">Minta penawaran grosir ↗</button></div><button id="share" class="button go">Bagikan desain ${arrow}</button>
+<div class="info"><a class="eyebrow" href="${g}">${e(p.collection)} ↗</a><h1>${e(p.name)}</h1><small>${e(p.brand)} &nbsp; / &nbsp; ${e(p.sku)}</small><p class="price">${p.price ? rup(p.price) : ""}</p><p>${e(p.description)}</p><div class="trade"><small>${stock === true ? (p.retail ? "Tersedia" : "Stok tersedia · Pembelian online belum dibuka") : stock === false ? "Stok Habis" : "Belum tersedia secara online"}</small><label>Jumlah <input id="qty" required type="number" value="1" min="1" max="999"></label><button data-buy="${e(p.sku)}" class="go" ${p.retail ? "" : "disabled"}>Beli Sekarang</button><button data-cart="${e(p.sku)}" ${p.retail ? "" : "disabled"}>Tambah ke Keranjang</button><button data-rfq="${e(p.sku)}">Minta penawaran grosir ↗</button></div><button id="share" class="button go">Bagikan desain ${arrow}</button>
 <details open><summary>Detail produk</summary>${
     verified
       ? `<p>Model · ${e(p.official_model)}</p>${Object.entries(

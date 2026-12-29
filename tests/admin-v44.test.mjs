@@ -34,3 +34,22 @@ test("inventory admin exposes the guarded owner opening batch", () => {
   assert.match(admin, /Inisialisasi stok awal · 37 × 1/);
   assert.match(admin, /initialize_opening_inventory/);
 });
+
+test("admin navigation is grouped without numerical prefixes", () => {
+  assert.match(admin, /const navGroups\s*=\s*\[/);
+  assert.match(admin, /OVERVIEW/);
+  assert.match(admin, /PENJUALAN/);
+  assert.match(admin, /KATALOG/);
+  assert.match(admin, /PERSEDIAAN/);
+  assert.match(admin, /PENGATURAN/);
+  assert.doesNotMatch(admin, /String\(i \+ 1\)\.padStart/);
+});
+
+test("owner overview declares live commerce metrics", () => {
+  assert.match(admin, /Total revenue/);
+  assert.match(admin, /Revenue hari ini/);
+  assert.match(admin, /Revenue bulan ini/);
+  assert.match(admin, /Pending pembayaran/);
+  assert.match(admin, /Pesanan perlu diproses/);
+  assert.match(admin, /trades\.filter/);
+});

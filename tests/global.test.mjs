@@ -17,6 +17,14 @@ test('Global sources, paths and assets',()=>{
  }
  assert.equal(extend('a',[]),'a')
 })
+test('Global public language is timeless and clearly reference-only',()=>{
+ const page=globalPage('/global-catalogue/',ms)
+ assert.match(page,/INTERNATIONAL COLLECTION/)
+ assert.match(page,/KATALOG<br>GLOBAL/)
+ assert.match(page,/Jelajahi berbagai model, desain, dan inovasi ZENGAZ dari seluruh dunia\./)
+ assert.match(page,/Jelajahi Koleksi Indonesia/)
+ assert.doesNotMatch(page,/2027|GLOBAL EDITION|2027 \/ HLM\./)
+})
 test('Worker gates draft content, canonical URLs and scoped media',async t=>{
  const env={SUPABASE_URL:'https://local.invalid',SUPABASE_PUBLISHABLE_KEY:'fixture',INDEX_PUBLIC:'true'}
  const get=path=>onRequest({request:new Request('https://zengaz.id'+path),env,next:()=>new Response('test')})

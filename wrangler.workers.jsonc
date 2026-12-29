@@ -1,4 +1,4 @@
-﻿{
+{
     "name":  "zengaz",
     "main":  "./worker.mjs",
     "compatibility_date":  "2026-12-01",
@@ -13,6 +13,10 @@
                  "B2B_ENABLED":  "false",
                  "PAYMENT_MODE":  "off",
                  "RFQ_ENABLED":  "false",
-                 "PRIVACY_APPROVED":  "false"
-             }
+                 "PRIVACY_APPROVED":  "false",
+                 "GLOBAL_PUBLIC":  "true"
+             },
+    "compatibility_flags":  [
+                                "fetch_redirect_error"
+                            ]
 }

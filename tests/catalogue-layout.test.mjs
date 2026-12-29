@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { card } from "../src/storefront.mjs";
 import { esc } from "../src/format.mjs";
+import { render } from "../src/render.mjs";
 
 const css = fs.readFileSync("public/assets/site.css", "utf8");
 const products = JSON.parse(fs.readFileSync("data/products.json", "utf8"));
@@ -61,6 +62,20 @@ test("sold-out products keep their product link and show a truthful label", () =
   );
   assert.match(html, /href="\/product\/[^"]+\/"/);
   assert.match(html, /Stok Habis/);
+});
+
+test("available stock is not mislabeled as sold out while checkout is gated", () => {
+  const product = {
+    ...products[0],
+    available: true,
+    checked: true,
+    verification: "verified",
+    price_status: "approved",
+    retail: false,
+  };
+  const html = render(`/product/${product.slug}`, [product]);
+  assert.doesNotMatch(html, /Stok Habis/);
+  assert.match(html, /Pembelian online belum dibuka/);
 });
 
 test("all product cards use the new semantic order", () => {

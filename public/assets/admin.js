@@ -35,6 +35,33 @@ const pages = {
   settings: "Pengaturan",
   "audit-logs": "Audit log",
 };
+const navGroups = [
+  { label: "OVERVIEW", items: [["", "Ringkasan"]] },
+  {
+    label: "PENJUALAN",
+    items: [["orders", "Pesanan"], ["payments", "Pembayaran"], ["quotes", "Penawaran"], ["verification", "Verifikasi"]],
+  },
+  {
+    label: "KATALOG",
+    items: [["products", "Produk Indonesia"], ["collections", "Koleksi"], ["global", "Katalog Global"], ["media", "Media"], ["analytics", "Kualitas katalog"]],
+  },
+  {
+    label: "PERSEDIAAN",
+    items: [["inventory", "Persediaan"], ["stock-movements", "Mutasi stok"], ["stocktake", "Stok opname"]],
+  },
+  {
+    label: "PEMASARAN",
+    items: [["seo", "SEO"], ["gsc", "Search Console"], ["editorial", "Redaksi"]],
+  },
+  {
+    label: "KEMITRAAN",
+    items: [["partnerships", "Kemitraan"], ["customers", "Kontak Trade"]],
+  },
+  {
+    label: "PENGATURAN",
+    items: [["settings", "Pengaturan"], ["users", "Pengguna & Hak Akses"], ["audit-logs", "Audit Log"]],
+  },
+];
 const key =
   (window.previewPath || location.pathname).split("/").filter(Boolean)[1] || "";
 let cfg = {},
@@ -45,14 +72,17 @@ let cfg = {},
   movements = [],
   inquiries = [],
   warehouses = [],
+  trades = [],
+  globalRows = [],
   demoStock = new Map();
 const content = $("#content"),
   notice = $("#notice");
 $("#title").textContent = pages[key] || "Admin";
-$("#nav").innerHTML = Object.entries(pages)
+$("#nav").innerHTML = navGroups
   .map(
-    ([k, v], i) =>
-      `<a class="${k === key ? "active" : ""}" href="/admin/${k ? k + "/" : ""}"><span>${String(i + 1).padStart(2, "0")}</span>${v}</a>`,
+    (group) => `<details class="navGroup" ${group.items.some(([k]) => k === key) ? "open" : ""}><summary>${group.label}</summary><div>${group.items
+      .map(([k, v]) => `<a class="${k === key ? "active" : ""}" href="/admin/${k ? k + "/" : ""}">${v}</a>`)
+      .join("")}</div></details>`,
   )
   .join("");
 const metric = (l, v) =>
@@ -649,6 +679,12 @@ async function startDemo() {
   }));
   collections = [...new Set(products.map((p) => p.collection))];
   warehouses = [{ id: "main", name: "Gudang utama" }];
+  try {
+    const globalSeed = window.catalog || await fetch("/local-global.json").then((r) => r.json());
+    globalRows = globalSeed.map((doc) => ({ doc, active: true }));
+  } catch {
+    globalRows = [];
+  }
   $("#mode").textContent = "PREVIEW · OWNER";
   notice.textContent =
     "Demo lokal. Perubahan sementara akan hilang saat pindah halaman atau memuat ulang.";
@@ -672,6 +708,8 @@ async function startLive() {
   movements = [];
   inquiries = [];
   warehouses = [];
+  trades = [];
+  globalRows = [];
   historyRows = [];
   sessions = [];
   if (role !== "B2B_ADMIN") {
@@ -701,7 +739,15 @@ async function startLive() {
       "partnership_inquiries?select=*&order=created_at.desc",
     );
   if (role === "OWNER")
-    historyRows = await api("price_history?select=*&order=id.desc&limit=200");
+    {
+      historyRows = await api("price_history?select=*&order=id.desc&limit=200");
+      trades = (await rpc("manage_trade", { d: { kind: "read", op: "list" } })).trades || [];
+      try {
+        globalRows = (await rpc("global_workspace", {})).rows || [];
+      } catch {
+        globalRows = [];
+      }
+    }
   render();
 }
 const opts = (a) => a.map((v) => `<option>${E(v)}</option>`).join("");
@@ -711,11 +757,50 @@ const thumb = (p) =>
     : "—";
 function overview() {
   const published = products.filter((p) => p.status === "published").length,
-    known = products.filter((p) => stock(p) != null);
-  const canStock = ["OWNER", "WAREHOUSE_OPERATOR", "READ_ONLY"].includes(role);
-  let low = known.filter((p) => stock(p) <= (p.minimum_stock || 0));
+    known = products.filter((p) => stock(p) != null),
+    canStock = ["OWNER", "WAREHOUSE_OPERATOR", "READ_ONLY"].includes(role),
+    low = known.filter((p) => stock(p) <= (p.minimum_stock || 0)),
+    paidStatuses = new Set(["paid", "processing", "ready_to_ship", "shipped", "delivered", "completed"]),
+    amount = (t) => Number(t.total || 0),
+    created = (t) => new Date(t.created || t.created_at || 0),
+    now = new Date(),
+    sameDay = (t) => {
+      const d = created(t);
+      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    },
+    sameMonth = (t) => {
+      const d = created(t);
+      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+    },
+    paid = trades.filter((t) => paidStatuses.has(t.status)),
+    revenue = paid.reduce((n, t) => n + amount(t), 0),
+    revenueToday = paid.filter(sameDay).reduce((n, t) => n + amount(t), 0),
+    revenueMonth = paid.filter(sameMonth).reduce((n, t) => n + amount(t), 0),
+    pending = trades.filter((t) => t.status === "pending_payment"),
+    needsProcessing = trades.filter((t) => ["paid", "processing"].includes(t.status)),
+    available = known.length ? known.reduce((n, p) => n + Math.max(0, stock(p)), 0) : "—",
+    reserved = balances.reduce((n, b) => n + Number(b.reserved || 0), 0),
+    outOfStock = known.length ? known.filter((p) => stock(p) === 0).length : "—",
+    recent = trades.filter((t) => t.kind === "order").slice(0, 5),
+    statusSummary = [...new Set(trades.map((t) => t.status))]
+      .map((s) => `${E(s)}: ${trades.filter((t) => t.status === s).length}`)
+      .join(" · ");
+  const commerceMetrics = role === "OWNER"
+    ? metric("Total revenue", rp(revenue)) +
+      metric("Revenue hari ini", rp(revenueToday)) +
+      metric("Revenue bulan ini", rp(revenueMonth)) +
+      metric("Total pesanan", trades.filter((t) => t.kind === "order").length) +
+      metric("Pending pembayaran", pending.length) +
+      metric("Pesanan dibayar", paid.length) +
+      metric("Pesanan perlu diproses", needsProcessing.length) +
+      metric("Produk retail", products.length) +
+      metric("Unit tersedia", available) +
+      metric("Unit direservasi", reserved) +
+      metric("Stok habis", outOfStock) +
+      metric("Katalog global terbit", globalRows.length ? globalRows.filter((x) => x.active).length : "—")
+    : "";
   content.innerHTML =
-    `<div class="metrics">${role === "B2B_ADMIN" ? "" : metric("Total desain", products.length) + metric("Dipublikasikan", published) + metric("Draf", products.filter((p) => p.status === "draft").length) + metric("Model terverifikasi", products.filter((p) => p.verification === "verified").length)}${canStock ? metric("Unit tersedia", known.length ? known.reduce((n, p) => n + stock(p), 0) : "—") + metric("Stok belum dikonfirmasi", products.length - known.length) + metric("Stok habis", known.length ? known.filter((p) => !stock(p)).length : "—") : ""}${["OWNER", "B2B_ADMIN"].includes(role) ? metric("Permintaan baru", demo ? "—" : inquiries.filter((i) => i.status === "new").length) : ""}</div>` +
+    `<div class="metrics">${commerceMetrics}${role === "B2B_ADMIN" ? "" : metric("Total desain", products.length) + metric("Dipublikasikan", published) + metric("Draf", products.filter((p) => p.status === "draft").length) + metric("Model terverifikasi", products.filter((p) => p.verification === "verified").length)}${role !== "OWNER" && canStock ? metric("Unit tersedia", available) + metric("Stok belum dikonfirmasi", products.length - known.length) + metric("Stok habis", outOfStock) : ""}${["OWNER", "B2B_ADMIN"].includes(role) ? metric("Permintaan baru", demo ? "—" : inquiries.filter((i) => i.status === "new").length) : ""}</div>` +
     (role === "B2B_ADMIN"
       ? '<a href="/admin/partnerships/">Buka kemitraan ↗</a>'
       : `<div class="overview">${panel(
@@ -728,22 +813,19 @@ function overview() {
             )
             .join("")}</div>`,
         )}<div>${panel("Tindakan cepat", `<div class="links"><a href="/admin/products/">Kelola produk ↗</a>${canStock ? '<a href="/admin/inventory/">Catat mutasi ↗</a><a href="/admin/stocktake/">Stok opname ↗</a>' : ""}</div>`)}${
+          role === "OWNER" ? panel("Status pesanan", statusSummary || "Belum ada pesanan.") + panel("Pesanan terbaru", recent.length ? table(["No.", "Total", "Status", "Dibuat"], recent.map((t) => [E(t.number || "—"), rp(t.total), status(t.status), E(t.created || "—")])) : "Belum ada pesanan.") : ""}${
           canStock
             ? panel(
                 "Perlu diperiksa",
                 known.length
-                  ? low.map((p) => E(p.sku)).join(", ") ||
-                      "Tidak ada stok rendah."
+                  ? low.map((p) => E(p.sku)).join(", ") || "Tidak ada stok rendah."
                   : "Saldo pembukaan belum tercatat.",
               ) +
               panel(
                 "Mutasi terbaru",
                 movements
                   .slice(0, 4)
-                  .map(
-                    (m) =>
-                      `<p>${E(m.sku)} · ${E(m.kind)} · ${E(m.quantity)}</p>`,
-                  )
+                  .map((m) => `<p>${E(m.sku)} · ${E(m.kind)} · ${E(m.quantity)}</p>`)
                   .join("") || "Belum ada mutasi.",
               )
             : ""
