@@ -34,7 +34,8 @@ for (const f of [
   "migrations/003_v4.sql",
   "migrations/004_retail.sql","migrations/005_seo.sql",
   "migrations/006_inventory_opening.sql",
-  "migrations/007_global.sql","migrations/007_global.sql",
+  "migrations/007_global.sql",
+  "migrations/007_doku_checkout.sql"
 ]) {
   try {
     await sql(fs.readFileSync("supabase/" + f, "utf8"));

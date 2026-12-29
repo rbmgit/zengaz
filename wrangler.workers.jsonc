@@ -12,6 +12,8 @@
                  "INDEX_PUBLIC":  "true",
                  "B2B_ENABLED":  "false",
                  "PAYMENT_MODE":  "off",
+                 "DOKU_METHODS":  "",
+                 "DOKU_MERCHANT_APPROVED":  "false",
                  "RFQ_ENABLED":  "false",
                  "PRIVACY_APPROVED":  "false",
                  "GLOBAL_PUBLIC":  "true"

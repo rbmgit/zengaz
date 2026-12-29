@@ -328,7 +328,7 @@ if (thumbs.length) {
     big.classList.remove("large");
     big.alt = photo.alt;
     big.src = photo.src.replace(
-      /(\/assets\/images\/products\/(?:zengaz-[a-z0-9-]+-)?\d\d)\.webp$/,
+      /(\/assets\/images\/products\/(?:zengaz-[a-z0-9-]+-)?\d\d)\.webp(?:[?#].*)?$/,
       (_, v) => v.replace(/zengaz-.*-(\d\d)$/, "$1") + "-zoom.webp",
     );
     box.showModal();

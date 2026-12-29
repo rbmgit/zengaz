@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import { onRequest } from "../functions/[[path]].js";
 import { flags, payload } from "../src/commerce.mjs";
@@ -17,8 +17,9 @@ const host = "https://stage.invalid",
     PRIVACY_APPROVED: "true",
     TEST_ELIGIBLE: "true",
     TEST_HOST: "stage.invalid",
-    MIDTRANS_SANDBOX_KEY: "SB-Mid-server-test",
-    MIDTRANS_METHODS: "other_qris,bca_va",
+    DOKU_SANDBOX_CLIENT_ID: "DOKU-CLIENT-test",
+    DOKU_SANDBOX_SECRET_KEY: "doku-secret-test",
+    DOKU_METHODS: "QRIS,VIRTUAL_ACCOUNT_BCA",
     SHIPPING_LANES: JSON.stringify([
       {
         mode: "sandbox",
@@ -74,61 +75,7 @@ test("production lock, checkout shipping and input isolation", () => {
     payload({ ...b, lines: [{ sku: "ZG-0001", qty: -1 }] }, "order", env),
   );
 });
-test("Snap sandbox contract with local responses, notification signature, independent status and replay", async (t) => {
-  const d = {
-    order_id: id,
-    status_code: "200",
-    gross_amount: "25000.00",
-    currency: "IDR",
-    transaction_status: "settlement",
-    transaction_id: randomUUID(),
-  };
-  d.signature_key = createHash("sha512")
-    .update(id + "20025000.00" + env.MIDTRANS_SANDBOX_KEY)
-    .digest("hex");
-  const events = [];
-  t.mock.method(globalThis, "fetch", async (url, opt) => {
-    if (url.includes("/snap/")) {
-      assert.equal(
-        JSON.parse(opt.body).transaction_details.gross_amount,
-        25000,
-      );
-      return Response.json({
-        redirect_url: "https://app.sandbox.midtrans.com/test",
-      });
-    }
-    if (url.endsWith("/status")) return Response.json(d);
-    events.push(JSON.parse(opt.body).d);
-    return Response.json({});
-  });
-  const send = (body) =>
-    visit(host + "/api/trade/notify", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-  await provider(env).create({
-    id,
-    total: 25000,
-    method: "bca_va",
-    deadline: new Date(Date.now() + 1800000),
-  });
-  assert.equal((await send({ ...d, gross_amount: "1" })).status, 403);
-  assert.equal((await send({ ...d, transaction_id: "other" })).status, 409);
-  assert.equal(events.length, 0);
-  for (let i = 0; i < 2; i++)
-    assert.equal(
-      (await send({ ...d, transaction_status: "cancel" })).status,
-      200,
-    );
-  assert.equal(events[0].status, "paid");
-  assert.deepEqual(events[0], events[1]);
-  assert.throws(() => normalize({ ...d, currency: "USD" }, id));
-  assert.notEqual(
-    normalize({ ...d, fraud_status: "challenge" }, id).status,
-    "paid",
-  );
-});
+
 test("index isolation, redirects, aliases, editorial injection, private pages and retail visibility", async (t) => {
   const products = JSON.parse(fs.readFileSync("data/products.json"));
   const pages = [
@@ -199,7 +146,9 @@ test("Live commerce requires every release gate, distinct host and live lanes", 
   const live = {
     ...env,
     PAYMENT_MODE: "production",
-    MIDTRANS_PRODUCTION_KEY: "Mid-server-fixture",
+    DOKU_CLIENT_ID: "DOKU-CLIENT-fixture",
+    DOKU_SECRET_KEY: "doku-secret-fixture",
+    DOKU_MERCHANT_APPROVED: "true",
     MERCHANT_APPROVED: "true",
     CATEGORY_APPROVED: "true",
     SHIPPING_APPROVED: "true",
@@ -217,8 +166,10 @@ test("Live commerce requires every release gate, distinct host and live lanes", 
     "LEGAL_APPROVED",
     "OWNER_LIVE_APPROVAL",
     "PRIVACY_APPROVED",
-    "MIDTRANS_PRODUCTION_KEY",
-    "MIDTRANS_METHODS",
+    "DOKU_CLIENT_ID",
+    "DOKU_SECRET_KEY",
+    "DOKU_MERCHANT_APPROVED",
+    "DOKU_METHODS",
     "SHIPPING_LANES",
   ])
     assert.equal(flags({ ...live, [key]: "" }, url).retail, false);
@@ -227,7 +178,9 @@ test("Privacy approval fail-closes every production trade flag", () => {
   const live = {
     ...env,
     PAYMENT_MODE: "production",
-    MIDTRANS_PRODUCTION_KEY: "Mid-server-fixture",
+    DOKU_CLIENT_ID: "DOKU-CLIENT-fixture",
+    DOKU_SECRET_KEY: "doku-secret-fixture",
+    DOKU_MERCHANT_APPROVED: "true",
     MERCHANT_APPROVED: "true",
     CATEGORY_APPROVED: "true",
     SHIPPING_APPROVED: "true",

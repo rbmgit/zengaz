@@ -1,6 +1,6 @@
 import { region } from "./regions.mjs";
 import { bounded, limited, json, session } from "./gateway.mjs";
-import { provider, live, enabled } from "./payment.mjs";
+import { provider, live, sandbox as sandboxReady, enabled } from "./payment.mjs";
 const idPattern =
   /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 export function flags(env, url) {
@@ -18,11 +18,8 @@ export function flags(env, url) {
   const sandbox =
     permitted &&
     url.hostname === env.TEST_HOST &&
-    !["zengaz.id", "www.zengaz.id"].includes(url.hostname) &&
     env.INDEX_PUBLIC !== "true" &&
-    env.PAYMENT_MODE === "sandbox" &&
-    env.TEST_ELIGIBLE === "true" &&
-    !!env.MIDTRANS_SANDBOX_KEY?.startsWith("SB-Mid-server-");
+    sandboxReady(env);
   const payments = !!(
     (production || sandbox) &&
     env.TRADE_ACTOR
@@ -103,8 +100,7 @@ export function payload(b, op, env) {
     throw Error();
   if (
     op === "order" &&
-    (!Object.hasOwn(enabled(env), b.method) ||
-      !Number.isSafeInteger(b.expected) ||
+    (!Number.isSafeInteger(b.expected) ||
       contact.name.length < 2 ||
       contact.address.length < 5 ||
       !/^([+]62|0)8[0-9]{7,12}$/.test(contact.phone.replace(/[ -]/g, "")))
@@ -126,7 +122,9 @@ export function payload(b, op, env) {
     lines,
     contact,
     ...(op === "quote" ? { shipping: 0 } : route(env, contact, lines)),
-    ...(op === "order" ? { method: b.method, expected: b.expected } : {}),
+    ...(op === "order"
+      ? { method: "doku_checkout", expected: b.expected }
+      : {}),
   };
 }
 export async function commerce(req, env, op) {
@@ -165,7 +163,8 @@ export async function commerce(req, env, op) {
     return r.json();
   };
   try {
-    const b = JSON.parse(new TextDecoder().decode(await bounded(req, 20000)));
+    const raw = new TextDecoder().decode(await bounded(req, 20000)),
+      b = JSON.parse(raw);
     if (["estimate", "order", "quote"].includes(op))
       await region(env, u.origin, b);
     if (op === "estimate") return json(await rpc(payload(b, op, env)));
@@ -179,15 +178,38 @@ export async function commerce(req, env, op) {
     }
     if (hook) {
       const pay = provider(env);
-      if (!idPattern.test(b.order_id) || !(await pay.verify(b)))
-        return json({}, 403);
-      const event = await pay.status(b.order_id);
+      const notification = b.response || b,
+        order = notification.order || {},
+        transaction = notification.transaction || {},
+        invoice = String(order.invoice_number || ""),
+        notificationTransaction = String(
+          transaction.id ||
+            transaction.transaction_id ||
+            transaction.original_request_id ||
+            "",
+        );
       if (
-        event.amount !== Number(b.gross_amount) ||
-        event.transaction !== b.transaction_id
+        !/^ZG[0-9]+$/.test(invoice) ||
+        !(await pay.verifyNotification({
+          body: raw,
+          headers: req.headers,
+          target: "/api/trade/notify",
+        }))
+      )
+        return json({}, 403);
+      const event = await pay.status({ invoice });
+      if (
+        event.amount !== Number(order.amount) ||
+        (notificationTransaction && event.transaction !== notificationTransaction)
       )
         return json({}, 409);
-      await rpc(event);
+      await rpc({
+        ...event,
+        request_id: req.headers.get("Request-Id"),
+        ...(event.provider_status === "FAILED"
+          ? { status: "pending" }
+          : {}),
+      });
       return json({ ok: true });
     }
     if (["reconcile", "expire", "convert"].includes(op)) {
@@ -207,7 +229,13 @@ export async function commerce(req, env, op) {
         return s.reply({ url: ticket });
       }
       if (t.kind !== "order") return s.reply({}, 409);
-      await rpc(await provider(env).status(b.id, op === "expire"));
+      const event = await provider(env).status({
+        invoice: t.provider_invoice || "ZG" + t.number,
+        total: t.total,
+      });
+      if (op === "expire" && event.status === "pending")
+        return s.reply({ status: "pending", attention: true }, 409);
+      await rpc(event);
       return s.reply({ ok: true });
     }
     if (["quote", "order", "mine"].includes(op)) {

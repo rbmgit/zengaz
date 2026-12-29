@@ -311,11 +311,11 @@ function page(path, all) {
       ],
       privacy: [
         "Kebijakan privasi",
-        '<p>Nama, kontak, tujuan dan rincian permintaan digunakan untuk menanggapi pertanyaan, menyiapkan penawaran dan menangani pesanan. Data diproses melalui Cloudflare dan Supabase. Pembayaran diproses oleh Midtrans. Informasi tujuan dibagikan kepada penyedia pengiriman untuk memenuhi pesanan. Akses operasional dibatasi menurut tugas.</p><p>Daftar pilihan disimpan di peramban ini. Hapus pilihan dan data situs pada perangkat bersama. Jangan sertakan data kartu atau dokumen identitas. Hubungi <a href="/contact/">kami</a> untuk koreksi, akses atau penghapusan.</p>',
+        '<p>Nama, kontak, tujuan dan rincian permintaan digunakan untuk menanggapi pertanyaan, menyiapkan penawaran dan menangani pesanan. Data diproses melalui Cloudflare dan Supabase. Pembayaran diproses melalui DOKU Checkout. Informasi tujuan dibagikan kepada penyedia pengiriman untuk memenuhi pesanan. Akses operasional dibatasi menurut tugas.</p><p>Daftar pilihan disimpan di peramban ini. Hapus pilihan dan data situs pada perangkat bersama. Jangan sertakan data kartu atau dokumen identitas. Hubungi <a href="/contact/">kami</a> untuk koreksi, akses atau penghapusan.</p>',
       ],
       terms: [
         "Ketentuan penggunaan",
-        '<p>Katalog ditujukan bagi orang dewasa. Permintaan penawaran tidak mengikat. Harga eceran tercantum dalam rupiah. Periksa ongkos kirim dan total sebelum membayar melalui Midtrans. Untuk pembelian grosir, harga dan jumlah minimum mengikuti penawaran tertulis. Pengiriman memerlukan persetujuan pengangkut.</p><p>Untuk pembatalan, pengembalian atau keluhan, kirim nomor referensi melalui <a href="/contact/">kontak kami</a>. Jangan mengirim balik produk sebelum memperoleh petunjuk pengiriman yang aman. Hak konsumen sesuai ketentuan yang berlaku tetap dilindungi.</p>',
+        '<p>Katalog ditujukan bagi orang dewasa. Permintaan penawaran tidak mengikat. Harga eceran tercantum dalam rupiah. Periksa ongkos kirim dan total sebelum membayar melalui DOKU Checkout. Untuk pembelian grosir, harga dan jumlah minimum mengikuti penawaran tertulis. Pengiriman memerlukan persetujuan pengangkut.</p><p>Untuk pembatalan, pengembalian atau keluhan, kirim nomor referensi melalui <a href="/contact/">kontak kami</a>. Jangan mengirim balik produk sebelum memperoleh petunjuk pengiriman yang aman. Hak konsumen sesuai ketentuan yang berlaku tetap dilindungi.</p>',
       ],
     };
     let p = pages[path.slice(1)];

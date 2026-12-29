@@ -121,15 +121,17 @@ export async function exercise({
   await submit({
     op: "attach",
     id: t.id,
-    url: "https://app.sandbox.midtrans.com/example",
+    url: "https://sandbox.doku.com/checkout-link-v2/example",
   });
   await assert.rejects(submit({ op: "cancel", ticket }));
   const event = {
     op: "provider",
-    id: t.id,
+    invoice: "ZG" + t.number,
     transaction: uuid(),
     amount: t.total,
     status: "paid",
+    provider_status: "SUCCESS",
+    request_id: uuid(),
   };
   await assert.rejects(submit({ ...event, amount: 1 }));
   for (let i = 0; i < 2; i++)
@@ -205,19 +207,27 @@ export async function exercise({
     const ref=uuid(), o = await submit({ ...order, ticket: ref });
     const event = {
       op: "provider",
-      id: o.id,
+      invoice: "ZG" + o.number,
       amount: o.total,
       status: "pending",
       transaction: uuid(),
+      provider_status: "PENDING",
+      request_id: uuid(),
     };
     await submit(event);
     await manage({ op: "note", id: o.id, note: "local review" });
     if (outcome === "refunded") {
-      await submit({ ...event, status: "paid" });
-      await submit({ ...event, status: "refund_review" });
+      await submit({ ...event, status: "paid", provider_status: "SUCCESS", request_id: uuid() });
+      await submit({ ...event, status: "refund_review", provider_status: "REFUNDED", request_id: uuid() });
       await assert.rejects(manage({ op: "processing", id: o.id }));
     }
-    for (let i = 0; i < 2; i++) await submit({ ...event, status: outcome });
+    for (let i = 0; i < 2; i++)
+      await submit({
+        ...event,
+        status: outcome,
+        provider_status: outcome === "denied" ? "FAILED" : outcome.toUpperCase(),
+        request_id: uuid(),
+      });
     assert.deepEqual(await bal(), { sellable: 5, reserved: 0 });
     assert.equal(
       (await submit({ op: "read", ticket: ref })).payment_state,
