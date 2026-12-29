@@ -8,9 +8,9 @@ This repository uses DOKU Checkout as the primary payment provider. The implemen
 2. `POST /api/trade/order` creates one pending order with a unique generated number and atomically reserves stock. The client total is only an expected-value check.
 3. The Worker claims the order and creates a DOKU Checkout session using invoice `ZG<number>`, integer IDR amount, line items, customer data, shipping data, and the allowlisted `DOKU_METHODS`.
 4. The browser redirects to the DOKU-hosted URL. A browser return only opens `/pesanan/` and reads the order; it has no payment authority.
-5. DOKU posts to `/api/trade/notify`. The Worker validates the raw-body HMAC signature and freshness, calls DOKU status using the server credential, compares invoice, amount, currency and transaction ID, then sends an idempotent provider event to Supabase.
+5. DOKU posts to `/api/trade/notify`. The Worker validates the raw-body HMAC signature and freshness, validates the candidate invoice, amount, currency and transaction ID, then queues an idempotent notification candidate. The protected sweep later calls DOKU status using the server credential before sending the provider event to Supabase.
 6. Supabase updates the order and inventory once. A duplicate DOKU `Request-Id` returns the original order status without repeating the movement.
-7. `POST /api/trade/sweep` with `Authorization: Bearer JOB_TOKEN` expires eligible unclaimed orders and releases holds. Claimed orders are reconciled from DOKU status before a hold is released.
+7. `POST /api/trade/sweep` with `Authorization: Bearer JOB_TOKEN` processes due notification candidates and expires only unclaimed eligible orders. Claimed orders remain held until provider reconciliation or an explicit reviewed admin action.
 
 ## Endpoints
 

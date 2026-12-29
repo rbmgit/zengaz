@@ -76,7 +76,7 @@ begin
     return coalesce((select jsonb_agg(jsonb_build_object('number',number,'total',total,'status',status,'tracking',tracking)) from public.trades where customer=(d->>'customer')::uuid),'[]');
   end if;
   if op='sweep' then
-    for t in select * from public.trades where deadline<=now() and (status='quoted' or (status='pending_payment' and (not claimed or claim_until is null or claim_until<=now()))) order by deadline limit 50 for update skip locked loop
+    for t in select * from public.trades where deadline<=now() and (status='quoted' or (status='pending_payment' and not claimed)) order by deadline limit 50 for update skip locked loop
       if t.kind='order' then perform public.move_trade(t,'release',a); end if;
       update public.trades set status=case when kind='order' then 'cancelled' else 'expired' end,updated=now() where id=t.id;
       insert into public.trade_events(trade,action,actor) values(t.id,'expired',a);

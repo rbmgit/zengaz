@@ -19,7 +19,7 @@
   - status endpoint `/orders/v1/status/{invoice_number}`.
 - Request signature memakai `Client-Id`, `Request-Id`, `Request-Timestamp`, `Request-Target`, `Digest`, dan HMAC-SHA256 Base64.
 - Response signature dan digest diverifikasi sebelum response digunakan.
-- Notification memakai raw request body, header signature DOKU, freshness window 10 menit, lalu status transaksi diambil ulang dari endpoint status DOKU.
+- Notification memakai raw request body, header signature DOKU, freshness window 10 menit, lalu menyimpan kandidat terverifikasi ke queue idempotent. Status transaksi authoritative diambil ulang oleh reconciliation sweep sebelum RPC payment dijalankan.
 - Browser return hanya membaca status pesanan. Browser return tidak pernah mengubah order menjadi paid.
 - Invoice provider deterministik: `ZG` + nomor order identity, contoh `ZG12345`.
 - Status mapping:
@@ -128,7 +128,7 @@ npx wrangler deploy --config wrangler.workers.jsonc --name zengaz --dry-run
 - Harga dan shipping berasal dari RPC authoritative, bukan browser.
 - DOKU response signature gagal-closed bila header atau digest tidak valid.
 - Notification signature gagal-closed bila raw body berubah atau timestamp terlalu lama.
-- Notification memanggil status DOKU; payload notification saja bukan sumber paid.
+- Notification hanya memasukkan kandidat setelah signature dan payload checks; status DOKU pada reconciliation sweep tetap menjadi sumber paid.
 - Delivery dengan `Request-Id` sama tidak menggandakan event, status, hold, atau inventory movement.
 - Return URL tidak mengubah status order.
 - `FAILED` tidak membatalkan Checkout order yang masih dapat retry.
