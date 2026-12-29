@@ -94,7 +94,7 @@ Jalankan dari root repository. Perintah `secret put` akan meminta nilai secara i
 
 ```powershell
 $ErrorActionPreference = "Stop"
-Set-Location "C:\Users\JOMOK\Pictures\zengaz"
+Set-Location "E:\GITHUB\zengaz"
 
 npm ci
 npm test

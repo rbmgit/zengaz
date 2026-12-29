@@ -9,6 +9,13 @@
 - Duplicate notification request IDs are idempotent.
 - Automatic expiry now releases only unclaimed orders and expired quotes. A claimed payment hold is fail-closed and requires provider reconciliation or a reviewed admin action.
 
+## Prepared safe execution artifacts
+
+- `ops/run-doku-sandbox.ps1` runs local tests, an ephemeral PostgreSQL migration/RPC suite, and optional Cloudflare dry-run. It refuses production hosts and does not perform a network smoke unless explicitly opted in.
+- `ops/apply-doku-migration-staging.ps1` applies migration `007_doku_checkout.sql` only to a non-production target, prompts for the database password in the terminal, and verifies the created table, index, column, and service RPC grant.
+- `ops/wrangler.staging.example.jsonc` is a no-secret staging template with indexing disabled and sandbox payment mode.
+- `ops/backup-production.ps1` creates a password-prompted PostgreSQL custom-format backup without storing `PGPASSWORD`.
+
 ## Scheduler audit
 
 No Cloudflare Cron trigger or other scheduler is declared in `wrangler.workers.jsonc`. The sweep endpoint exists, but **no scheduled job is provisioned by this repository**.

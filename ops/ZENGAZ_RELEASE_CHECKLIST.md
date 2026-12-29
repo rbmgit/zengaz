@@ -55,4 +55,4 @@ Payment activation is a separate approval from catalogue deployment. Before chan
 - [ ] Provide the isolated staging hostname/Worker, Supabase project, staging `JOB_TOKEN`, and synthetic test data/actor.
 - [ ] Approve a protected scheduler for `/api/trade/sweep` and name the operator who will receive queue/reconciliation alerts.
 - [ ] Approve the exact production Worker target and commit before any deployment; separately approve live payment activation.
-- [ ] After Hermes is shut down in a separate maintenance window, approve quarantine or deletion of the nested `E:\Hermes\hermes` copy. No cleanup was executed by this work.
+
